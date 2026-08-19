@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Environment, ContactShadows, Float, Text } from '@react-three/drei';
 import * as THREE from 'three';
 import './App.css';
+import logoUrl from './assets/logo.png';
 
 function FloatingCoffeeBean() {
   const meshRef = useRef();
@@ -73,7 +74,10 @@ function App() {
     <div className="app-container">
       <div className="overlay">
         <header>
-          <div className="logo">Filter Coffee Co.</div>
+          <div className="logo">
+            <img src={logoUrl} alt="Filter Coffee Co. Logo" className="logo-img" />
+            <span>Filter Coffee Co.</span>
+          </div>
           <nav>
             <a href="#about">About</a>
             <a href="#products">Our Blends</a>
