@@ -10,6 +10,14 @@ import StatsSection from './components/StatsSection';
 import CTASection from './components/CTASection';
 import Footer from './components/Footer';
 import CareersPage from './components/CareersPage';
+import PrivacyPolicyPage from './components/PrivacyPolicyPage';
+import TermsOfServicePage from './components/TermsOfServicePage';
+import NotFound404Page from './components/NotFound404Page';
+import CookiePolicyPage from './components/CookiePolicyPage';
+import AccessibilityStatementPage from './components/AccessibilityStatementPage';
+import MaintenancePage from './components/MaintenancePage';
+import Error500Page from './components/Error500Page';
+import ThankYouPage from './components/ThankYouPage';
 
 function ScrollProgress() {
   const [progress, setProgress] = useState(0);
@@ -51,21 +59,39 @@ function MainSite() {
 }
 
 export default function App() {
-  // Simple hash-based routing — /careers or main site
-  const [page, setPage] = useState(window.location.hash === '#/careers' ? 'careers' : 'home');
+  // Simple hash-based routing
+  const getPageFromHash = (hash) => {
+    if (!hash || hash === '#' || hash === '#/') return 'home';
+    if (hash === '#/careers') return 'careers';
+    if (hash === '#/privacy') return 'privacy';
+    if (hash === '#/terms') return 'terms';
+    if (hash === '#/cookies') return 'cookies';
+    if (hash === '#/accessibility') return 'accessibility';
+    if (hash === '#/maintenance') return 'maintenance';
+    if (hash === '#/500') return '500';
+    if (hash === '#/thank-you') return 'thank-you';
+    
+    // Ignore internal anchor links on the home page
+    if (['#about', '#services', '#work', '#stats', '#contact'].includes(hash)) return 'home';
+    
+    return '404';
+  };
+
+  const [page, setPage] = useState(getPageFromHash(window.location.hash));
 
   useEffect(() => {
     const handleHashChange = () => {
-      setPage(window.location.hash === '#/careers' ? 'careers' : 'home');
+      setPage(getPageFromHash(window.location.hash));
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Expose navigate globally for footer/navbar career links
+  // Expose navigate globally for footer/navbar links
   window.__navigateTo = (p) => {
-    window.location.hash = p === 'careers' ? '#/careers' : '';
+    if (p === 'home') window.location.hash = '';
+    else window.location.hash = `#/${p}`;
     setPage(p);
     window.scrollTo(0, 0);
   };
@@ -81,6 +107,50 @@ export default function App() {
         <>
           <Navbar />
           <CareersPage />
+          <Footer />
+        </>
+      ) : page === 'privacy' ? (
+        <>
+          <Navbar />
+          <PrivacyPolicyPage />
+          <Footer />
+        </>
+      ) : page === 'terms' ? (
+        <>
+          <Navbar />
+          <TermsOfServicePage />
+          <Footer />
+        </>
+      ) : page === '404' ? (
+        <>
+          <Navbar />
+          <NotFound404Page />
+          <Footer />
+        </>
+      ) : page === 'cookies' ? (
+        <>
+          <Navbar />
+          <CookiePolicyPage />
+          <Footer />
+        </>
+      ) : page === 'accessibility' ? (
+        <>
+          <Navbar />
+          <AccessibilityStatementPage />
+          <Footer />
+        </>
+      ) : page === 'maintenance' ? (
+        <MaintenancePage />
+      ) : page === '500' ? (
+        <>
+          <Navbar />
+          <Error500Page />
+          <Footer />
+        </>
+      ) : page === 'thank-you' ? (
+        <>
+          <Navbar />
+          <ThankYouPage />
           <Footer />
         </>
       ) : (

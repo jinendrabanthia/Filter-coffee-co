@@ -3,15 +3,20 @@ import { motion } from 'framer-motion';
 const footerLinks = {
   Services: ['Digital Marketing', 'Social Media', 'Production', 'Influencer Marketing', 'Content', 'Ads', 'Creative', 'Events', 'PR'],
   Company: ['About Us', 'Our Work', 'Stats', 'Careers', 'Contact'],
+  Legal: ['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'Accessibility Statement'],
   Connect: ['Instagram', 'LinkedIn', 'Twitter / X', 'YouTube'],
 };
 
-const companyHrefs = {
+const routeHrefs = {
   'About Us': '#about',
   'Our Work': '#work',
   'Stats': '#stats',
   'Careers': '#/careers',
   'Contact': '#contact',
+  'Privacy Policy': '#/privacy',
+  'Terms of Service': '#/terms',
+  'Cookie Policy': '#/cookies',
+  'Accessibility Statement': '#/accessibility',
 };
 
 const socials = [
@@ -86,15 +91,17 @@ export default function Footer() {
               </h4>
               <ul className="flex flex-col gap-3">
                 {links.map((link) => {
-                  const href = category === 'Company'
-                    ? (companyHrefs[link] || '#')
+                  const href = (category === 'Company' || category === 'Legal')
+                    ? (routeHrefs[link] || '#')
                     : '#';
-                  const isCareer = href === '#/careers';
+                  const isRoute = href.startsWith('#/');
+                  const routeName = href.replace('#/', '');
+                  
                   return (
                     <li key={link}>
                       <a
                         href={href}
-                        onClick={isCareer ? (e) => { e.preventDefault(); window.__navigateTo?.('careers'); } : undefined}
+                        onClick={isRoute ? (e) => { e.preventDefault(); window.__navigateTo?.(routeName); } : undefined}
                         className="font-body text-[#0A0A0A]/60 text-sm hover:text-[#0A0A0A] hover:font-semibold transition-all duration-200"
                         data-cursor="hover"
                       >
