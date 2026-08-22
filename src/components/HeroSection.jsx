@@ -1,0 +1,331 @@
+'use client';
+import { useRef, useEffect, useMemo, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+// ─── Perlin noise simplex approximation ───────────────────────────────────────
+function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+function lerp(t, a, b) { return a + t * (b - a); }
+function grad(hash, x, y, z) {
+  const h = hash & 15;
+  const u = h < 8 ? x : y;
+  const v = h < 4 ? y : h === 12 || h === 14 ? x : z;
+  return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+}
+
+const perm = (() => {
+  const p = Array.from({ length: 256 }, (_, i) => i);
+  for (let i = p.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [p[i], p[j]] = [p[j], p[i]];
+  }
+  return [...p, ...p];
+})();
+
+function noise3D(x, y, z) {
+  const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+  x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+  const u = fade(x), v = fade(y), w = fade(z);
+  const A = perm[X] + Y, AA = perm[A] + Z, AB = perm[A + 1] + Z;
+  const B = perm[X + 1] + Y, BA = perm[B] + Z, BB = perm[B + 1] + Z;
+  return lerp(w,
+    lerp(v, lerp(u, grad(perm[AA], x, y, z), grad(perm[BA], x - 1, y, z)),
+      lerp(u, grad(perm[AB], x, y - 1, z), grad(perm[BB], x - 1, y - 1, z))),
+    lerp(v, lerp(u, grad(perm[AA + 1], x, y, z - 1), grad(perm[BA + 1], x - 1, y, z - 1)),
+      lerp(u, grad(perm[AB + 1], x, y - 1, z - 1), grad(perm[BB + 1], x - 1, y - 1, z - 1))));
+}
+
+// ─── Cloud Particles ──────────────────────────────────────────────────────────
+const PARTICLE_COUNT = 4000;
+
+function CloudParticles({ progressRef }) {
+  const meshRef = useRef(null);
+  const { viewport } = useThree();
+
+  const { positions, origins, velocities, sizes } = useMemo(() => {
+    const positions = new Float32Array(PARTICLE_COUNT * 3);
+    const origins = new Float32Array(PARTICLE_COUNT * 3);
+    const velocities = new Float32Array(PARTICLE_COUNT * 3);
+    const sizes = new Float32Array(PARTICLE_COUNT);
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const i3 = i * 3;
+      // Distribute in a flattened ellipsoid cloud shape
+      const theta = Math.random() * Math.PI * 2;
+      const phi = (Math.random() - 0.5) * Math.PI * 0.5;
+      const r = Math.pow(Math.random(), 0.5) * 5;
+
+      const x = r * Math.cos(phi) * Math.cos(theta);
+      const y = r * Math.sin(phi) * 0.6;
+      const z = r * Math.cos(phi) * Math.sin(theta) * 0.5;
+
+      positions[i3] = origins[i3] = x;
+      positions[i3 + 1] = origins[i3 + 1] = y;
+      positions[i3 + 2] = origins[i3 + 2] = z;
+
+      // Each particle has a unique scatter direction
+      const scatterTheta = Math.random() * Math.PI * 2;
+      const scatterR = 3 + Math.random() * 8;
+      velocities[i3] = Math.cos(scatterTheta) * scatterR;
+      velocities[i3 + 1] = (Math.random() - 0.5) * scatterR * 0.5;
+      velocities[i3 + 2] = Math.sin(scatterTheta) * scatterR * 0.3;
+
+      sizes[i] = 0.015 + Math.random() * 0.04;
+    }
+    return { positions, origins, velocities, sizes };
+  }, []);
+
+  const geometry = useMemo(() => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions.slice(), 3));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+    return geo;
+  }, [positions, sizes]);
+
+  const material = useMemo(() => new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aSize;
+      varying float vAlpha;
+      uniform float uTime;
+      uniform float uProgress;
+
+      // Simple noise
+      float hash(vec3 p) {
+        p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+        p *= 17.0;
+        return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+      }
+
+      void main() {
+        vec3 pos = position;
+
+        // Perlin-like drift at rest
+        float noiseX = sin(uTime * 0.3 + pos.y * 0.8) * 0.15;
+        float noiseY = cos(uTime * 0.25 + pos.x * 0.6) * 0.1;
+        float noiseZ = sin(uTime * 0.2 + pos.z * 0.5) * 0.08;
+        pos += vec3(noiseX, noiseY, noiseZ);
+
+        float progress = uProgress;
+        // Scatter on progress
+        float delay = hash(position) * 0.4;
+        float localProgress = clamp((progress - delay) / (1.0 - delay), 0.0, 1.0);
+        localProgress = localProgress * localProgress * (3.0 - 2.0 * localProgress); // smoothstep
+
+        // Radial scatter
+        vec3 scatterDir = normalize(pos + vec3(0.001));
+        pos += scatterDir * localProgress * 8.0;
+
+        vAlpha = 1.0 - localProgress;
+        vAlpha *= (0.4 + hash(position + vec3(0.5)) * 0.6);
+
+        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mvPosition;
+        gl_PointSize = aSize * (800.0 / -mvPosition.z) * (1.0 - localProgress * 0.5);
+      }
+    `,
+    fragmentShader: `
+      varying float vAlpha;
+
+      void main() {
+        vec2 uv = gl_PointCoord - 0.5;
+        float dist = length(uv);
+        if (dist > 0.5) discard;
+
+        // Soft circle with luminous center
+        float alpha = 1.0 - smoothstep(0.0, 0.5, dist);
+        alpha *= alpha;
+        gl_FragColor = vec4(0.98, 0.96, 0.88, alpha * vAlpha * 0.85);
+      }
+    `,
+    uniforms: {
+      uTime: { value: 0 },
+      uProgress: { value: 0 },
+    },
+  }), []);
+
+  useFrame(({ clock }) => {
+    if (material) {
+      material.uniforms.uTime.value = clock.elapsedTime;
+      material.uniforms.uProgress.value = progressRef.current;
+    }
+  });
+
+  return (
+    <points ref={meshRef} geometry={geometry} material={material} />
+  );
+}
+
+// ─── Floating 3D Decorative Shapes ────────────────────────────────────────────
+function FloatingShape({ position, color, shape = 'sphere', scale = 1 }) {
+  const meshRef = useRef(null);
+  const timeOffset = useMemo(() => Math.random() * Math.PI * 2, []);
+
+  useFrame(({ clock }) => {
+    if (!meshRef.current) return;
+    const t = clock.elapsedTime + timeOffset;
+    meshRef.current.position.y = position[1] + Math.sin(t * 0.5) * 0.3;
+    meshRef.current.rotation.x = t * 0.2;
+    meshRef.current.rotation.y = t * 0.3;
+  });
+
+  return (
+    <mesh ref={meshRef} position={position} scale={scale}>
+      {shape === 'sphere' && <sphereGeometry args={[0.3, 16, 16]} />}
+      {shape === 'box' && <boxGeometry args={[0.4, 0.4, 0.4]} />}
+      {shape === 'torus' && <torusGeometry args={[0.3, 0.1, 12, 30]} />}
+      <meshStandardMaterial color={color} roughness={0.3} metalness={0.6} />
+    </mesh>
+  );
+}
+
+// ─── CSS Fallback for Mobile / Reduced Motion ─────────────────────────────────
+function HeroFallback({ progress }) {
+  return (
+    <div
+      className="absolute inset-0 transition-opacity duration-1000"
+      style={{
+        background: `radial-gradient(ellipse at center, 
+          rgba(247,244,227,${0.15 * (1 - progress)}) 0%, 
+          rgba(28,28,28,${0.5 * (1 - progress)}) 40%, 
+          rgba(10,10,10,1) 100%)`,
+        filter: `blur(${(1 - progress) * 20}px)`,
+      }}
+    />
+  );
+}
+
+// ─── Main Hero Section ────────────────────────────────────────────────────────
+export default function HeroSection() {
+  const sectionRef = useRef(null);
+  const progressRef = useRef(0);
+  const [cssProgress, setCssProgress] = useState(0);
+  const [textVisible, setTextVisible] = useState(false);
+  const isMobile = useRef(false);
+  const prefersReduced = useRef(false);
+
+  useEffect(() => {
+    isMobile.current = window.innerWidth < 768;
+    prefersReduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    // Create the pinned scroll sequence
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: '+=200%',
+        pin: true,
+        scrub: 1.5,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          const p = self.progress;
+          progressRef.current = p;
+          setCssProgress(p);
+          if (p > 0.75 && !textVisible) setTextVisible(true);
+          if (p <= 0.75 && textVisible) setTextVisible(false);
+        },
+      },
+    });
+
+    tl.to(progressRef, { current: 1, duration: 1 });
+
+    return () => ScrollTrigger.getAll().forEach(t => t.kill());
+  }, []);
+
+  const use3D = !isMobile.current && !prefersReduced.current;
+
+  return (
+    <section ref={sectionRef} className="hero-section bg-[#0A0A0A]" id="hero">
+      {/* 3D Canvas or CSS Fallback */}
+      {use3D ? (
+        <div className="hero-canvas">
+          <Canvas
+            camera={{ position: [0, 0, 6], fov: 60 }}
+            dpr={[1, 1.5]}
+            gl={{ antialias: false, alpha: true }}
+          >
+            <ambientLight intensity={0.3} />
+            <pointLight position={[2, 2, 2]} color="#FFD000" intensity={0.5} />
+            <CloudParticles progressRef={progressRef} />
+            <FloatingShape position={[-3, 1, -1]} color="#FFD000" shape="sphere" scale={0.8} />
+            <FloatingShape position={[3.5, -0.5, -2]} color="#FE330A" shape="torus" scale={1.2} />
+            <FloatingShape position={[1.5, 2, -3]} color="#F7F4E3" shape="box" scale={0.6} />
+          </Canvas>
+        </div>
+      ) : (
+        <HeroFallback progress={cssProgress} />
+      )}
+
+      {/* Hero Text Reveal */}
+      <div className="hero-text-reveal px-6">
+        {/* Pre-text label */}
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: textVisible ? 1 : 0, y: textVisible ? 0 : 10 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="tracked-out text-[#888880] mb-6 text-center"
+        >
+          Filter Coffee Co. ✦ Est. 2014
+        </motion.p>
+
+        {/* Main headline */}
+        <motion.h1
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: textVisible ? 1 : 0, scale: textVisible ? 1 : 0.92 }}
+          transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+          className="headline-xl text-[#F7F4E3] text-center max-w-5xl leading-none"
+          style={{ letterSpacing: '0.05em' }}
+        >
+          A Creative{' '}
+          <span className="text-[#FFD000]">World</span>
+          {' '}of
+          <br />
+          Marketing{' '}
+          <span
+            style={{
+              WebkitTextStroke: '2px #F7F4E3',
+              color: 'transparent',
+            }}
+          >
+            Awaits
+          </span>
+        </motion.h1>
+
+        {/* Sub-line */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: textVisible ? 1 : 0, y: textVisible ? 0 : 20 }}
+          transition={{ duration: 0.7, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
+          className="mt-8 text-[#888880] text-base md:text-lg font-body text-center max-w-xl"
+        >
+          Bold ideas. Bolder results. Aam you in?
+        </motion.p>
+
+        {/* Scroll hint (visible before reveal) */}
+        <motion.div
+          animate={{ opacity: textVisible ? 0 : 1 }}
+          transition={{ duration: 0.5 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="tracked-out text-[#888880] text-[10px]">Scroll to Reveal</span>
+          <div className="w-px h-12 bg-gradient-to-b from-[#888880] to-transparent" />
+        </motion.div>
+      </div>
+
+      {/* Yellow accent line bottom */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FFD000] to-transparent opacity-30" />
+    </section>
+  );
+}

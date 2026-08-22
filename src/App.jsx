@@ -1,104 +1,91 @@
-import React, { useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Environment, ContactShadows, Float, Text } from '@react-three/drei';
-import * as THREE from 'three';
-import './App.css';
-import logoUrl from './assets/logo.png';
+import { useState, useEffect } from 'react';
+import CustomCursor from './components/CustomCursor';
+import Navbar from './components/Navbar';
+import HeroSection from './components/HeroSection';
+import MarqueeStrip from './components/MarqueeStrip';
+import AboutSection from './components/AboutSection';
+import ServicesSection from './components/ServicesSection';
+import WorkSection from './components/WorkSection';
+import StatsSection from './components/StatsSection';
+import CTASection from './components/CTASection';
+import Footer from './components/Footer';
+import CareersPage from './components/CareersPage';
 
-function FloatingCoffeeBean() {
-  const meshRef = useRef();
-  
-  useFrame((state, delta) => {
-    meshRef.current.rotation.x += delta * 0.2;
-    meshRef.current.rotation.y += delta * 0.3;
-  });
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <Float speed={2} rotationIntensity={1} floatIntensity={2}>
-      <mesh ref={meshRef} castShadow receiveShadow>
-        {/* Approximating a coffee bean with a sphere, slightly scaled down on one axis */}
-        <sphereGeometry args={[1.2, 64, 64]} />
-        <meshStandardMaterial 
-          color="#3B2F2F" 
-          roughness={0.7}
-          metalness={0.1}
-        />
-      </mesh>
-    </Float>
+    <div
+      className="scroll-progress"
+      style={{ width: `${progress}%`, transition: 'width 0.1s linear' }}
+      aria-hidden="true"
+    />
   );
 }
 
-function Scene() {
+function MainSite() {
   return (
     <>
-      <ambientLight intensity={0.5} />
-      <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} castShadow />
-      
-      <FloatingCoffeeBean />
-      
-      <Environment preset="city" />
-      
-      <ContactShadows 
-        position={[0, -2.5, 0]} 
-        opacity={0.4} 
-        scale={10} 
-        blur={2} 
-        far={4} 
-        color="#2D2323"
-      />
-      
-      <OrbitControls 
-        enableZoom={false}
-        enablePan={false}
-        autoRotate
-        autoRotateSpeed={0.5}
-      />
-      
-      <Text
-        position={[0, 0, -4]}
-        fontSize={2}
-        color="#2D2323"
-        anchorX="center"
-        anchorY="middle"
-        font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
-        letterSpacing={-0.05}
-      >
-        FILTER COFFEE CO.
-      </Text>
+      <Navbar />
+      <main>
+        <HeroSection />
+        <MarqueeStrip />
+        <AboutSection />
+        <ServicesSection />
+        <WorkSection />
+        <StatsSection />
+        <CTASection />
+      </main>
+      <Footer />
     </>
   );
 }
 
-function App() {
+export default function App() {
+  // Simple hash-based routing — /careers or main site
+  const [page, setPage] = useState(window.location.hash === '#/careers' ? 'careers' : 'home');
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setPage(window.location.hash === '#/careers' ? 'careers' : 'home');
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  // Expose navigate globally for footer/navbar career links
+  window.__navigateTo = (p) => {
+    window.location.hash = p === 'careers' ? '#/careers' : '';
+    setPage(p);
+    window.scrollTo(0, 0);
+  };
+
   return (
-    <div className="app-container">
-      <div className="overlay">
-        <header>
-          <div className="logo">
-            <img src={logoUrl} alt="Filter Coffee Co. Logo" className="logo-img" />
-            <span>Filter Coffee Co.</span>
-          </div>
-          <nav>
-            <a href="#about">About</a>
-            <a href="#products">Our Blends</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </header>
-        <main className="hero-content">
-          <h1>Experience the Perfect Brew</h1>
-          <p>Immersive, rich, and carefully crafted. Just like our coffee.</p>
-          <button className="cta-button">Explore Collection</button>
-        </main>
-      </div>
-      
-      <div className="canvas-container">
-        <Canvas shadows camera={{ position: [0, 0, 8], fov: 45 }}>
-          <color attach="background" args={['#F5F0EA']} />
-          <Scene />
-        </Canvas>
-      </div>
-    </div>
+    <>
+      <CustomCursor />
+      <ScrollProgress />
+      {/* Grain overlay */}
+      <div className="grain-overlay" aria-hidden="true" />
+
+      {page === 'careers' ? (
+        <>
+          <Navbar />
+          <CareersPage />
+          <Footer />
+        </>
+      ) : (
+        <MainSite />
+      )}
+    </>
   );
 }
-
-export default App;
