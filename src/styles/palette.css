@@ -1,0 +1,19 @@
+/* src/styles/palette.css */
+:root {
+  /* Base background (dark neutral) */
+  --bg-base: #eef5f6; /* near‑black charcoal */
+
+  /* Primary accent gradient stops */
+  --accent-start: #ff00c8; /* electric magenta */
+  --accent-end: #8a2be2;   /* electric violet */
+  --accent-cyan: #00f5d4;  /* bright cyan */
+  --accent-lime: #a4ff00;  /* neon lime */
+
+  /* Convenience aliases */
+  --color-primary: var(--accent-start);
+  --gradient-primary: linear-gradient(45deg, var(--accent-start), var(--accent-end));
+
+  /* Glass‑morphism panel tint */
+  --glass-bg: rgba(255,255,255,0.12);
+  --glass-glow: rgba(255,255,255,0.2);
+}

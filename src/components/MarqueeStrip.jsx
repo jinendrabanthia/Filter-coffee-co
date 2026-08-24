@@ -17,14 +17,21 @@ export default function MarqueeStrip() {
   const text = marqueeText + marqueeText;
 
   return (
-    <div className="relative overflow-hidden bg-[#FFD000] py-5 -rotate-1 my-0 z-10">
+    <div
+      className="relative overflow-hidden py-5 -rotate-1 my-0 z-10"
+      style={{ backgroundColor: 'var(--accent-primary)' }}
+    >
       <div className="flex whitespace-nowrap">
         <div className="marquee-track">
           {[...Array(3)].map((_, i) => (
             <span
               key={i}
-              className="inline-block font-display font-black text-[#0A0A0A] uppercase tracking-wider"
-              style={{ fontSize: 'clamp(1.2rem, 3vw, 2.5rem)', padding: '0 2rem' }}
+              className="inline-block font-display font-black uppercase tracking-wider"
+              style={{
+                fontSize: 'clamp(1.2rem, 3vw, 2.5rem)',
+                padding: '0 2rem',
+                color: 'var(--bg-base)',
+              }}
             >
               {text}
             </span>

@@ -8,73 +8,73 @@ const services = [
     id: '01',
     title: 'Digital Marketing',
     desc: 'Full-funnel campaigns that actually convert. No fluff.',
-    bg: '#FFD000',
-    text: '#0A0A0A',
-    accent: '#0A0A0A',
+    bg: '#0891b2',          // accent-primary
+    text: '#eef5f6',
+    accent: '#eef5f6',
   },
   {
     id: '02',
     title: 'Social Media',
     desc: 'Content that stops thumbs. Growth that compounds.',
-    bg: '#0A0A0A',
-    text: '#F7F4E3',
-    accent: '#FFD000',
+    bg: '#dce7e9',          // bg-surface
+    text: '#1e293b',
+    accent: '#0891b2',
   },
   {
     id: '03',
     title: 'Production',
     desc: 'Shoots, reels, campaigns. Premium quality, on budget.',
-    bg: '#FE330A',
-    text: '#F7F4E3',
-    accent: '#FFD000',
+    bg: '#0ea5e9',          // accent-secondary (teal)
+    text: '#eef5f6',
+    accent: '#eef5f6',
   },
   {
     id: '04',
     title: 'Influencer Marketing',
     desc: 'Right voices. Real audiences. Authentic reach.',
-    bg: '#1C1C1C',
-    text: '#FFD000',
-    accent: '#F7F4E3',
+    bg: '#c5d8da',          // deep teal-black
+    text: '#0ea5e9',
+    accent: '#1e293b',
   },
   {
     id: '05',
     title: 'Content',
     desc: 'Copy that bites. Visuals that slap. Stories that sell.',
-    bg: '#F7F4E3',
-    text: '#0A0A0A',
-    accent: '#FE330A',
+    bg: '#1e293b',          // warm off-white
+    text: '#eef5f6',
+    accent: '#0891b2',
   },
   {
     id: '06',
     title: 'Ads',
     desc: 'Meta. Google. YouTube. Every rupee working overtime.',
-    bg: '#FFD000',
-    text: '#0A0A0A',
-    accent: '#FE330A',
+    bg: '#0891b2',
+    text: '#eef5f6',
+    accent: '#eef5f6',
   },
   {
     id: '07',
     title: 'Creative',
     desc: 'Branding, design, identity. Loud and unforgettable.',
-    bg: '#0A0A0A',
-    text: '#F7F4E3',
-    accent: '#FFD000',
+    bg: '#dce7e9',
+    text: '#1e293b',
+    accent: '#0ea5e9',
   },
   {
     id: '08',
     title: 'Events',
     desc: 'IRL experiences that live on in timelines for weeks.',
-    bg: '#F7F4E3',
-    text: '#0A0A0A',
-    accent: '#0A0A0A',
+    bg: '#1e293b',
+    text: '#eef5f6',
+    accent: '#eef5f6',
   },
   {
     id: '09',
     title: 'PR',
     desc: 'Press that sticks. Narratives that spread. Clout that lasts.',
-    bg: '#1C1C1C',
-    text: '#FFD000',
-    accent: '#F7F4E3',
+    bg: '#c5d8da',
+    text: '#0ea5e9',
+    accent: '#1e293b',
   },
 ];
 
@@ -167,7 +167,7 @@ export default function ServicesSection() {
   const ref = useRef(null);
 
   return (
-    <section ref={ref} id="services" className="relative bg-[#0A0A0A] py-24 md:py-40 overflow-hidden">
+    <section ref={ref} id="services" className="relative py-24 md:py-40 overflow-hidden" style={{ backgroundColor: 'var(--bg-base)' }}>
       {/* Section label */}
       <div className="max-w-[1600px] mx-auto px-6 md:px-12 mb-16">
         <motion.div
@@ -176,13 +176,13 @@ export default function ServicesSection() {
           transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
           viewport={{ once: true }}
         >
-          <p className="tracked-out text-[#888880] mb-4">✦ What We Do</p>
+          <p className="tracked-out mb-4" style={{ color: 'var(--text-muted)' }}>✦ What We Do</p>
           <div className="flex items-end justify-between flex-wrap gap-6">
-            <h2 className="headline-xl text-[#F7F4E3]">
+            <h2 className="headline-xl" style={{ color: 'var(--text-primary)' }}>
               Our{' '}
-              <span className="text-[#FFD000]">Services</span>
+              <span style={{ color: 'var(--accent-primary)' }}>Services</span>
             </h2>
-            <p className="font-body text-[#888880] max-w-xs text-sm leading-relaxed">
+            <p className="font-body max-w-xs text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
               Nine specialisms. One relentless pursuit — making your brand impossible to ignore.
             </p>
           </div>
@@ -196,7 +196,7 @@ export default function ServicesSection() {
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
           gap: '1px',
-          background: '#222',
+          background: 'var(--bg-surface)',
         }}
       >
         {services.map((service, i) => (
@@ -206,8 +206,8 @@ export default function ServicesSection() {
 
       {/* Floating decorative text */}
       <div
-        className="absolute -right-10 top-1/2 -translate-y-1/2 font-display font-black text-[#1C1C1C] select-none pointer-events-none -rotate-90"
-        style={{ fontSize: '10vw', letterSpacing: '0.3em', whiteSpace: 'nowrap' }}
+        className="absolute -right-10 top-1/2 -translate-y-1/2 font-display font-black select-none pointer-events-none -rotate-90"
+        style={{ fontSize: '10vw', letterSpacing: '0.3em', whiteSpace: 'nowrap', color: 'var(--bg-surface)' }}
       >
         SERVICES ✦ SERVICES
       </div>

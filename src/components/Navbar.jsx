@@ -35,9 +35,12 @@ export default function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled ? 'bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[#FFD000]/10' : 'bg-transparent'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500`}
+        style={scrolled ? {
+          backgroundColor: 'rgba(17,17,16,0.95)',
+          backdropFilter: 'blur(12px)',
+          borderBottom: '1px solid rgba(255,122,69,0.12)',
+        } : {}}
       >
         <div className="max-w-[1600px] mx-auto px-6 md:px-12 py-4 md:py-5 flex items-center justify-between">
           {/* Logo */}
@@ -47,10 +50,13 @@ export default function Navbar() {
             data-cursor="hover"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
           >
-            <div className="w-8 h-8 bg-[#FFD000] rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-              <span className="text-[#0A0A0A] font-bold text-xs font-display leading-none">FC</span>
+            <div
+              className="w-8 h-8 rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
+              style={{ backgroundColor: 'var(--accent-primary)' }}
+            >
+              <span className="font-bold text-xs font-display leading-none" style={{ color: 'var(--bg-base)' }}>FC</span>
             </div>
-            <span className="font-display font-bold text-[#F7F4E3] text-sm tracking-widest uppercase">
+            <span className="font-display font-bold text-sm tracking-widest uppercase" style={{ color: 'var(--text-primary)' }}>
               Filter Coffee Co.
             </span>
           </a>
@@ -61,7 +67,10 @@ export default function Navbar() {
               <li key={link.href}>
                 <button
                   onClick={() => handleNavClick(link.href)}
-                  className="font-display font-semibold text-xs tracking-[0.2em] uppercase text-[#888880] hover:text-[#FFD000] transition-colors duration-300"
+                  className="font-display font-semibold text-xs tracking-[0.2em] uppercase transition-colors duration-300"
+                  style={{ color: 'var(--text-muted)' }}
+                  onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-primary)'}
+                  onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
                   data-cursor="hover"
                 >
                   {link.label}
@@ -73,7 +82,10 @@ export default function Navbar() {
                 href="https://wa.me/919820710033?text=Hi%20Filter%20Coffee%20Co.%2C%20I%20want%20to%20discuss%20a%20project!"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#FFD000] text-[#0A0A0A] font-display font-bold text-xs px-5 py-2.5 tracking-wider uppercase hover:bg-white transition-colors duration-300"
+                className="font-display font-bold text-xs px-5 py-2.5 tracking-wider uppercase transition-all duration-300"
+                style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--bg-base)' }}
+                onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'var(--text-primary)'; }}
+                onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'var(--accent-primary)'; }}
                 data-cursor="hover"
               >
                 Let's Talk →
@@ -88,9 +100,9 @@ export default function Navbar() {
             aria-label="Toggle menu"
             data-cursor="hover"
           >
-            <span className={`block w-6 h-0.5 bg-[#FFD000] transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`block w-6 h-0.5 bg-[#FFD000] transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
-            <span className={`block w-6 h-0.5 bg-[#FFD000] transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            <span className={`block w-6 h-0.5 transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} style={{ backgroundColor: 'var(--accent-primary)' }} />
+            <span className={`block w-6 h-0.5 transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} style={{ backgroundColor: 'var(--accent-primary)' }} />
+            <span className={`block w-6 h-0.5 transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} style={{ backgroundColor: 'var(--accent-primary)' }} />
           </button>
         </div>
       </motion.nav>
@@ -103,7 +115,8 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed top-0 left-0 right-0 bottom-0 z-40 bg-[#0A0A0A] flex flex-col items-center justify-center gap-8"
+            className="fixed top-0 left-0 right-0 bottom-0 z-40 flex flex-col items-center justify-center gap-8"
+            style={{ backgroundColor: 'var(--bg-base)' }}
           >
             {navLinks.map((link, i) => (
               <motion.button
@@ -112,7 +125,10 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
                 onClick={() => handleNavClick(link.href)}
-                className="headline-lg text-[#F7F4E3] hover:text-[#FFD000] transition-colors"
+                className="headline-lg transition-colors"
+                style={{ color: 'var(--text-primary)' }}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-primary)'}
+                onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}
               >
                 {link.label}
               </motion.button>
@@ -124,7 +140,8 @@ export default function Navbar() {
               href="https://wa.me/919820710033?text=Hi%20Filter%20Coffee%20Co.%2C%20I%20want%20to%20discuss%20a%20project!"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#FFD000] text-[#0A0A0A] font-display font-bold text-xl px-8 py-4 uppercase tracking-wider mt-4"
+              className="font-display font-bold text-xl px-8 py-4 uppercase tracking-wider mt-4"
+              style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--bg-base)' }}
             >
               Let's Talk →
             </motion.a>

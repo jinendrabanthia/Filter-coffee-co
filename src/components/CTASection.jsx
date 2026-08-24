@@ -9,23 +9,23 @@ function FloatingBlob3D() {
       <Float speed={1.5} rotationIntensity={0.3} floatIntensity={2}>
         <mesh position={[-2, 0, 0]}>
           <sphereGeometry args={[1, 32, 32]} />
-          <MeshDistortMaterial color="#FFD000" distort={0.5} speed={3} roughness={0.2} metalness={0.4} opacity={0.18} transparent />
+          <MeshDistortMaterial color="#0891b2" distort={0.5} speed={3} roughness={0.2} metalness={0.4} opacity={0.18} transparent />
         </mesh>
       </Float>
       <Float speed={2} rotationIntensity={0.5} floatIntensity={1.5}>
         <mesh position={[2.5, 0.5, -1]}>
           <torusGeometry args={[0.8, 0.25, 16, 60]} />
-          <meshStandardMaterial color="#FE330A" roughness={0.3} metalness={0.5} opacity={0.25} transparent />
+          <meshStandardMaterial color="#0ea5e9" roughness={0.3} metalness={0.5} opacity={0.25} transparent />
         </mesh>
       </Float>
       <Float speed={1.2} floatIntensity={1}>
         <mesh position={[0, -1.5, 0.5]}>
           <boxGeometry args={[0.6, 0.6, 0.6]} />
-          <meshStandardMaterial color="#F7F4E3" roughness={0.4} metalness={0.2} opacity={0.15} transparent />
+          <meshStandardMaterial color="#1e293b" roughness={0.4} metalness={0.2} opacity={0.15} transparent />
         </mesh>
       </Float>
       <ambientLight intensity={0.5} />
-      <pointLight position={[3, 3, 3]} color="#FFD000" intensity={1} />
+      <pointLight position={[3, 3, 3]} color="#0891b2" intensity={1} />
     </>
   );
 }
@@ -59,7 +59,7 @@ export default function CTASection() {
   };
 
   return (
-    <section ref={ref} id="contact" className="relative bg-[#F7F4E3] py-24 md:py-40 overflow-hidden">
+    <section ref={ref} id="contact" className="relative py-24 md:py-40 overflow-hidden" style={{ backgroundColor: '#1e293b' }}>
       {/* 3D background canvas */}
       <div className="absolute inset-0 opacity-50 pointer-events-none">
         <Canvas camera={{ position: [0, 0, 5] }}>
@@ -73,8 +73,8 @@ export default function CTASection() {
         aria-hidden="true"
       >
         <span
-          className="font-display font-black text-[#0A0A0A]/5 whitespace-nowrap"
-          style={{ fontSize: '25vw', letterSpacing: '-0.05em' }}
+          className="font-display font-black whitespace-nowrap"
+          style={{ fontSize: '25vw', letterSpacing: '-0.05em', color: 'rgba(17,17,16,0.05)' }}
         >
           LET'S GO
         </span>
@@ -89,13 +89,13 @@ export default function CTASection() {
             initial="hidden"
             animate={inView ? 'visible' : 'hidden'}
           >
-            <motion.p variants={itemVariants} className="tracked-out text-[#888880] mb-6">
+            <motion.p variants={itemVariants} className="tracked-out mb-6" style={{ color: '#475569' }}>
               ✦ Get in Touch
             </motion.p>
             <motion.h2
               variants={itemVariants}
-              className="font-display font-black text-[#0A0A0A] uppercase leading-none mb-8"
-              style={{ fontSize: 'clamp(2.5rem, 6vw, 7rem)', letterSpacing: '-0.03em' }}
+              className="font-display font-black uppercase leading-none mb-8"
+              style={{ fontSize: 'clamp(2.5rem, 6vw, 7rem)', letterSpacing: '-0.03em', color: '#eef5f6' }}
             >
               Ready to
               <br />
@@ -103,15 +103,15 @@ export default function CTASection() {
               <span className="relative inline-block">
                 Noise?
                 <motion.span
-                  className="absolute bottom-0 left-0 right-0 bg-[#FFD000] -z-10"
+                  className="absolute left-0 right-0 -z-10"
                   initial={{ scaleX: 0 }}
                   animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
                   transition={{ delay: 0.5, duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-                  style={{ height: '35%', bottom: '10%', transformOrigin: 'left' }}
+                  style={{ height: '35%', bottom: '10%', transformOrigin: 'left', backgroundColor: '#0891b2', opacity: 0.75 }}
                 />
               </span>
             </motion.h2>
-            <motion.p variants={itemVariants} className="font-body text-[#1C1C1C] text-lg leading-relaxed mb-10 max-w-md">
+            <motion.p variants={itemVariants} className="font-body text-lg leading-relaxed mb-10 max-w-md" style={{ color: '#dce7e9' }}>
               Let's cook something bold. Whether you're a startup finding your voice or a brand ready to level up — we're in.
             </motion.p>
 
@@ -121,7 +121,10 @@ export default function CTASection() {
                 href="https://wa.me/919820710033"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 font-display font-bold text-sm tracking-wider uppercase text-[#0A0A0A] hover:text-[#FE330A] transition-colors duration-300"
+                className="inline-flex items-center gap-3 font-display font-bold text-sm tracking-wider uppercase transition-colors duration-300"
+                style={{ color: '#eef5f6' }}
+                onMouseEnter={e => e.currentTarget.style.color = '#0891b2'}
+                onMouseLeave={e => e.currentTarget.style.color = '#eef5f6'}
                 data-cursor="hover"
               >
                 <span className="text-2xl">📱</span>
@@ -131,7 +134,10 @@ export default function CTASection() {
                 href="https://www.instagram.com/filtercoffeeco/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 font-display font-bold text-sm tracking-wider uppercase text-[#0A0A0A] hover:text-[#FE330A] transition-colors duration-300"
+                className="inline-flex items-center gap-3 font-display font-bold text-sm tracking-wider uppercase transition-colors duration-300"
+                style={{ color: '#eef5f6' }}
+                onMouseEnter={e => e.currentTarget.style.color = '#0891b2'}
+                onMouseLeave={e => e.currentTarget.style.color = '#eef5f6'}
                 data-cursor="hover"
               >
                 <span className="text-2xl">📸</span>
@@ -153,7 +159,7 @@ export default function CTASection() {
                 { name: 'company', label: 'Company / Brand', type: 'text', required: false, placeholder: 'Your brand name (optional)' },
               ].map((field) => (
                 <div key={field.name}>
-                  <label className="block font-display font-semibold text-xs tracking-widest uppercase text-[#888880] mb-2">
+                  <label className="block font-display font-semibold text-xs tracking-widest uppercase mb-2" style={{ color: '#475569' }}>
                     {field.label}
                   </label>
                   <input
@@ -162,13 +168,19 @@ export default function CTASection() {
                     placeholder={field.placeholder}
                     value={formData[field.name]}
                     onChange={(e) => setFormData(prev => ({ ...prev, [field.name]: e.target.value }))}
-                    className="w-full bg-transparent border-b-2 border-[#0A0A0A]/30 focus:border-[#0A0A0A] outline-none py-3 font-body text-[#0A0A0A] placeholder-[#888880] transition-colors duration-300 text-base"
+                    className="w-full bg-transparent outline-none py-3 font-body text-base transition-colors duration-300"
+                    style={{
+                      borderBottom: '2px solid rgba(17,17,16,0.3)',
+                      color: '#eef5f6',
+                    }}
+                    onFocus={e => e.currentTarget.style.borderBottomColor = '#0891b2'}
+                    onBlur={e => e.currentTarget.style.borderBottomColor = 'rgba(17,17,16,0.3)'}
                   />
                 </div>
               ))}
 
               <div>
-                <label className="block font-display font-semibold text-xs tracking-widest uppercase text-[#888880] mb-2">
+                <label className="block font-display font-semibold text-xs tracking-widest uppercase mb-2" style={{ color: '#475569' }}>
                   Tell us about your project *
                 </label>
                 <textarea
@@ -177,7 +189,13 @@ export default function CTASection() {
                   placeholder="What are you trying to achieve? What's your budget ballpark? Any deadlines?"
                   value={formData.message}
                   onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
-                  className="w-full bg-transparent border-b-2 border-[#0A0A0A]/30 focus:border-[#0A0A0A] outline-none py-3 font-body text-[#0A0A0A] placeholder-[#888880] transition-colors duration-300 resize-none text-base"
+                  className="w-full bg-transparent outline-none py-3 font-body text-base transition-colors duration-300 resize-none"
+                  style={{
+                    borderBottom: '2px solid rgba(17,17,16,0.3)',
+                    color: '#eef5f6',
+                  }}
+                  onFocus={e => e.currentTarget.style.borderBottomColor = '#0891b2'}
+                  onBlur={e => e.currentTarget.style.borderBottomColor = 'rgba(17,17,16,0.3)'}
                 />
               </div>
 
@@ -186,13 +204,22 @@ export default function CTASection() {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="mt-4 w-full bg-[#0A0A0A] text-[#FFD000] font-display font-black text-sm tracking-wider uppercase py-5 flex items-center justify-center gap-3 hover:bg-[#FFD000] hover:text-[#0A0A0A] transition-all duration-300"
+                className="mt-4 w-full font-display font-black text-sm tracking-wider uppercase py-5 flex items-center justify-center gap-3 transition-all duration-300"
+                style={{ backgroundColor: '#eef5f6', color: '#0891b2' }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.backgroundColor = '#0891b2';
+                  e.currentTarget.style.color = '#eef5f6';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.backgroundColor = '#eef5f6';
+                  e.currentTarget.style.color = '#0891b2';
+                }}
                 data-cursor="hover"
               >
                 <span>Send on WhatsApp</span>
                 <span>📲</span>
               </motion.button>
-              <p className="text-[10px] text-[#888880] text-center font-body tracking-wider">
+              <p className="text-[10px] text-center font-body tracking-wider" style={{ color: '#475569' }}>
                 This will open WhatsApp with your message pre-filled.
               </p>
             </form>

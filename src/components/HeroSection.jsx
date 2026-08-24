@@ -142,7 +142,8 @@ function CloudParticles({ progressRef }) {
         // Soft circle with luminous center
         float alpha = 1.0 - smoothstep(0.0, 0.5, dist);
         alpha *= alpha;
-        gl_FragColor = vec4(0.98, 0.96, 0.88, alpha * vAlpha * 0.85);
+        // Warm-tinted cloud — very slight orange warmth
+        gl_FragColor = vec4(0.97, 0.93, 0.90, alpha * vAlpha * 0.85);
       }
     `,
     uniforms: {
@@ -247,7 +248,7 @@ export default function HeroSection() {
   const use3D = !isMobile.current && !prefersReduced.current;
 
   return (
-    <section ref={sectionRef} className="hero-section bg-[#0A0A0A]" id="hero">
+    <section ref={sectionRef} className="hero-section" style={{ backgroundColor: 'var(--bg-base)' }} id="hero">
       {/* 3D Canvas or CSS Fallback */}
       {use3D ? (
         <div className="hero-canvas">
@@ -257,11 +258,11 @@ export default function HeroSection() {
             gl={{ antialias: false, alpha: true }}
           >
             <ambientLight intensity={0.3} />
-            <pointLight position={[2, 2, 2]} color="#FFD000" intensity={0.5} />
+            <pointLight position={[2, 2, 2]} color="#0891b2" intensity={0.6} />
             <CloudParticles progressRef={progressRef} />
-            <FloatingShape position={[-3, 1, -1]} color="#FFD000" shape="sphere" scale={0.8} />
-            <FloatingShape position={[3.5, -0.5, -2]} color="#FE330A" shape="torus" scale={1.2} />
-            <FloatingShape position={[1.5, 2, -3]} color="#F7F4E3" shape="box" scale={0.6} />
+            <FloatingShape position={[-3, 1, -1]} color="#0891b2" shape="sphere" scale={0.8} />
+            <FloatingShape position={[3.5, -0.5, -2]} color="#0ea5e9" shape="torus" scale={1.2} />
+            <FloatingShape position={[1.5, 2, -3]} color="#1e293b" shape="box" scale={0.6} />
           </Canvas>
         </div>
       ) : (
@@ -275,7 +276,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: textVisible ? 1 : 0, y: textVisible ? 0 : 10 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="tracked-out text-[#888880] mb-6 text-center"
+          className="tracked-out text-[#475569] mb-6 text-center"
         >
           Filter Coffee Co. ✦ Est. 2014
         </motion.p>
@@ -285,17 +286,17 @@ export default function HeroSection() {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: textVisible ? 1 : 0, scale: textVisible ? 1 : 0.92 }}
           transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-          className="headline-xl text-[#F7F4E3] text-center max-w-5xl leading-none"
+          className="headline-xl text-[#1e293b] text-center max-w-5xl leading-none"
           style={{ letterSpacing: '0.05em' }}
         >
           A Creative{' '}
-          <span className="text-[#FFD000]">World</span>
+          <span style={{ color: 'var(--accent-primary)' }}>World</span>
           {' '}of
           <br />
           Marketing{' '}
           <span
             style={{
-              WebkitTextStroke: '2px #F7F4E3',
+              WebkitTextStroke: '2px #1e293b',
               color: 'transparent',
             }}
           >
@@ -308,7 +309,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: textVisible ? 1 : 0, y: textVisible ? 0 : 20 }}
           transition={{ duration: 0.7, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
-          className="mt-8 text-[#888880] text-base md:text-lg font-body text-center max-w-xl"
+          className="mt-8 text-[#475569] text-base md:text-lg font-body text-center max-w-xl"
         >
           Bold ideas. Bolder results. Aam you in?
         </motion.p>
@@ -319,13 +320,13 @@ export default function HeroSection() {
           transition={{ duration: 0.5 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="tracked-out text-[#888880] text-[10px]">Scroll to Reveal</span>
-          <div className="w-px h-12 bg-gradient-to-b from-[#888880] to-transparent" />
+          <span className="tracked-out text-[#475569] text-[10px]">Scroll to Reveal</span>
+          <div className="w-px h-12 bg-gradient-to-b from-[#475569] to-transparent" />
         </motion.div>
       </div>
 
       {/* Yellow accent line bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FFD000] to-transparent opacity-30" />
+      <div className="absolute bottom-0 left-0 right-0 h-px from-transparent to-transparent opacity-40" style={{ background: 'linear-gradient(to right, transparent, var(--accent-primary), transparent)' }} />
     </section>
   );
 }

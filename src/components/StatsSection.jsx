@@ -43,9 +43,9 @@ export default function StatsSection() {
   const ref = useRef(null);
 
   return (
-    <section ref={ref} id="stats" className="relative bg-[#0A0A0A] py-24 md:py-40 overflow-hidden">
+    <section ref={ref} id="stats" className="relative py-24 md:py-40 overflow-hidden" style={{ backgroundColor: 'var(--bg-base)' }}>
       {/* Top border accent */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FFD000] to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(to right, transparent, var(--accent-primary), transparent)' }} />
 
       {/* Background text watermark */}
       <div
@@ -53,8 +53,8 @@ export default function StatsSection() {
         aria-hidden="true"
       >
         <span
-          className="font-display font-black text-[#1C1C1C] whitespace-nowrap"
-          style={{ fontSize: '22vw', letterSpacing: '-0.05em', opacity: 0.5 }}
+          className="font-display font-black whitespace-nowrap"
+          style={{ fontSize: '22vw', letterSpacing: '-0.05em', opacity: 0.5, color: 'var(--bg-surface)' }}
         >
           SINCE '14
         </span>
@@ -67,7 +67,8 @@ export default function StatsSection() {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="tracked-out text-[#888880] mb-6"
+            className="tracked-out mb-6"
+            style={{ color: 'var(--text-muted)' }}
           >
             ✦ By the Numbers
           </motion.p>
@@ -76,18 +77,18 @@ export default function StatsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
             viewport={{ once: true }}
-            className="font-display font-black text-[#F7F4E3] uppercase leading-none"
-            style={{ fontSize: 'clamp(2rem, 5.5vw, 6rem)', letterSpacing: '-0.03em' }}
+            className="font-display font-black uppercase leading-none"
+            style={{ fontSize: 'clamp(2rem, 5.5vw, 6rem)', letterSpacing: '-0.03em', color: 'var(--text-primary)' }}
           >
             Making Brands{' '}
-            <span className="text-[#FFD000]">Louder</span>
+            <span style={{ color: 'var(--accent-primary)' }}>Louder</span>
             <br />
             Since 2014
           </motion.h2>
         </div>
 
         {/* Stats grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#1C1C1C]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px" style={{ backgroundColor: 'var(--bg-surface)' }}>
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -95,12 +96,15 @@ export default function StatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1, duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
               viewport={{ once: true }}
-              className="bg-[#0A0A0A] px-8 py-12 flex flex-col gap-3 group hover:bg-[#FFD000] transition-colors duration-500"
+              className="px-8 py-12 flex flex-col gap-3 group transition-colors duration-500"
+              style={{ backgroundColor: 'var(--bg-base)' }}
+              onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--accent-primary)'}
+              onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--bg-base)'}
               data-cursor="hover"
             >
               <div
-                className="font-display font-black text-[#FFD000] group-hover:text-[#0A0A0A] transition-colors duration-500"
-                style={{ fontSize: 'clamp(2.5rem, 4vw, 5rem)', lineHeight: 1, letterSpacing: '-0.04em' }}
+                className="font-display font-black transition-colors duration-500 group-hover:text-[#eef5f6]"
+                style={{ fontSize: 'clamp(2.5rem, 4vw, 5rem)', lineHeight: 1, letterSpacing: '-0.04em', color: 'var(--accent-primary)' }}
               >
                 <AnimatedCounter
                   target={stat.value}
@@ -108,7 +112,7 @@ export default function StatsSection() {
                   prefix={stat.prefix}
                 />
               </div>
-              <p className="font-display font-semibold text-xs tracking-widest uppercase text-[#888880] group-hover:text-[#0A0A0A]/70 transition-colors duration-500">
+              <p className="font-display font-semibold text-xs tracking-widest uppercase transition-colors duration-500 group-hover:text-[#eef5f6]/70" style={{ color: 'var(--text-muted)' }}>
                 {stat.label}
               </p>
             </motion.div>
@@ -123,15 +127,15 @@ export default function StatsSection() {
           viewport={{ once: true }}
           className="mt-16 text-center"
         >
-          <p className="font-body text-[#888880] text-base md:text-lg">
+          <p className="font-body text-base md:text-lg" style={{ color: 'var(--text-muted)' }}>
             Trusted by startups, established brands, and everyone in between.{' '}
-            <span className="text-[#FFD000] font-semibold">Aam you one of them?</span>
+            <span className="font-semibold" style={{ color: 'var(--accent-primary)' }}>Aam you one of them?</span>
           </p>
         </motion.div>
       </div>
 
       {/* Bottom accent */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FFD000] to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(to right, transparent, var(--accent-primary), transparent)' }} />
     </section>
   );
 }
