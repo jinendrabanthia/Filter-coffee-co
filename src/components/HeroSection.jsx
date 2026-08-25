@@ -179,11 +179,81 @@ function FloatingShape({ position, color, shape = 'sphere', scale = 1 }) {
 
   return (
     <mesh ref={meshRef} position={position} scale={scale}>
-      {shape === 'sphere' && <sphereGeometry args={[0.3, 16, 16]} />}
+      {shape === 'sphere' && <sphereGeometry args={[0.3, 32, 32]} />}
       {shape === 'box' && <boxGeometry args={[0.4, 0.4, 0.4]} />}
-      {shape === 'torus' && <torusGeometry args={[0.3, 0.1, 12, 30]} />}
-      <meshStandardMaterial color={color} roughness={0.3} metalness={0.6} />
+      {shape === 'torus' && <torusGeometry args={[0.3, 0.1, 16, 60]} />}
+      <meshStandardMaterial color={color} roughness={0.1} metalness={0.8} />
     </mesh>
+  );
+}
+
+// ─── Premium Elegant Props ────────────────────────────────────────────────────
+function FloatingRing({ position, scale = 1 }) {
+  const groupRef = useRef(null);
+  const timeOffset = useMemo(() => Math.random() * Math.PI * 2, []);
+
+  // Generate speckles/stars inside and around the torus
+  const stars = useMemo(() => {
+    const arr = [];
+    for(let i=0; i<40; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const r = 0.8 + Math.random() * 0.4; 
+      const x = Math.cos(angle) * r;
+      const y = Math.sin(angle) * r;
+      const z = (Math.random() - 0.5) * 0.5;
+      arr.push([x, y, z]);
+    }
+    return arr;
+  }, []);
+
+  useFrame(({ clock }) => {
+    if (!groupRef.current) return;
+    const t = clock.elapsedTime + timeOffset;
+    groupRef.current.position.y = position[1] + Math.sin(t * 0.5) * 0.3;
+    groupRef.current.rotation.x = t * 0.1;
+    groupRef.current.rotation.y = t * 0.15;
+  });
+
+  return (
+    <group ref={groupRef} position={position} scale={scale}>
+      <mesh>
+        <torusGeometry args={[1, 0.3, 32, 64]} />
+        <meshStandardMaterial color="#050505" roughness={0.2} metalness={0.9} />
+      </mesh>
+      {/* Speckles */}
+      {stars.map((pos, i) => (
+        <mesh key={i} position={pos}>
+          <sphereGeometry args={[0.015, 8, 8]} />
+          <meshBasicMaterial color="#ffffff" opacity={0.6} transparent />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function OrangeDot({ position, scale = 1 }) {
+  const groupRef = useRef(null);
+  const timeOffset = useMemo(() => Math.random() * Math.PI * 2, []);
+
+  useFrame(({ clock }) => {
+    if (!groupRef.current) return;
+    const t = clock.elapsedTime + timeOffset;
+    groupRef.current.position.y = position[1] + Math.sin(t * 0.6) * 0.2;
+    groupRef.current.rotation.x = Math.sin(t * 0.3) * 0.2;
+    groupRef.current.rotation.y = Math.cos(t * 0.3) * 0.2;
+  });
+
+  return (
+    <group ref={groupRef} position={position} scale={scale}>
+      <mesh>
+        <sphereGeometry args={[0.08, 32, 32]} />
+        <meshBasicMaterial color="#FF5722" />
+      </mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.22, 0.008, 16, 64]} />
+        <meshBasicMaterial color="#FF5722" opacity={0.8} transparent />
+      </mesh>
+    </group>
   );
 }
 
@@ -268,12 +338,8 @@ export default function HeroSection() {
             dpr={[1, 1.5]}
             gl={{ antialias: false, alpha: true }}
           >
-            <ambientLight intensity={0.3} />
-            <pointLight position={[2, 2, 2]} color="#0891b2" intensity={0.6} />
-            <CloudParticles progressRef={progressRef} />
-            <FloatingShape position={[-3, 1, -1]} color="#0891b2" shape="sphere" scale={0.8} />
-            <FloatingShape position={[3.5, -0.5, -2]} color="#0ea5e9" shape="torus" scale={1.2} />
-            <FloatingShape position={[1.5, 2, -3]} color="#1e293b" shape="box" scale={0.6} />
+            <ambientLight intensity={0.4} />
+            <pointLight position={[2, 2, 2]} color="#ffffff" intensity={0.8} />
           </Canvas>
         </div>
       ) : (
@@ -281,14 +347,15 @@ export default function HeroSection() {
       )}
 
       {/* Center FCC Text */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10" style={{ perspective: '1000px' }}>
         <h2
           ref={fccTextRef}
           style={{
-            fontFamily: '"Cooper Black", Impact, serif',
+            fontFamily: '"Cooper Black", serif',
             fontSize: 'clamp(6rem, 15vw, 15rem)',
-            color: '#000000',
+            color: '#111111',
             lineHeight: 1,
+            textShadow: '0px 1px 0 #333, 0px 2px 0 #2d2d2d, 0px 3px 0 #282828, 0px 4px 0 #222, 0px 5px 0 #1c1c1c, 0px 6px 0 #161616, 0px 7px 0 #111, 0px 8px 0 #0a0a0a, 0px 12px 15px rgba(0,0,0,0.4)',
             transformStyle: 'preserve-3d',
             transformOrigin: 'center center'
           }}
