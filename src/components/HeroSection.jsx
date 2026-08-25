@@ -207,6 +207,7 @@ function HeroFallback({ progress }) {
 export default function HeroSection() {
   const sectionRef = useRef(null);
   const progressRef = useRef(0);
+  const fccTextRef = useRef(null);
   const [cssProgress, setCssProgress] = useState(0);
   const [textVisible, setTextVisible] = useState(false);
   const isMobile = useRef(false);
@@ -234,13 +235,23 @@ export default function HeroSection() {
           const p = self.progress;
           progressRef.current = p;
           setCssProgress(p);
-          if (p > 0.75 && !textVisible) setTextVisible(true);
-          if (p <= 0.75 && textVisible) setTextVisible(false);
+          // Only update state if needed to prevent infinite re-renders
+          setTextVisible(p > 0.75);
         },
       },
     });
 
-    tl.to(progressRef, { current: 1, duration: 1 });
+    tl.to(progressRef, { current: 1, duration: 1 }, 0);
+    
+    if (fccTextRef.current) {
+      tl.to(fccTextRef.current, {
+        rotationX: 360, // Front flip
+        scale: 40,      // Massive zoom in
+        opacity: 0,     // Fade out at the end
+        ease: "power2.inOut",
+        duration: 0.8
+      }, 0);
+    }
 
     return () => ScrollTrigger.getAll().forEach(t => t.kill());
   }, []);
@@ -269,8 +280,25 @@ export default function HeroSection() {
         <HeroFallback progress={cssProgress} />
       )}
 
+      {/* Center FCC Text */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+        <h2
+          ref={fccTextRef}
+          style={{
+            fontFamily: '"Cooper Black", Impact, serif',
+            fontSize: 'clamp(6rem, 15vw, 15rem)',
+            color: '#000000',
+            lineHeight: 1,
+            transformStyle: 'preserve-3d',
+            transformOrigin: 'center center'
+          }}
+        >
+          FCC
+        </h2>
+      </div>
+
       {/* Hero Text Reveal */}
-      <div className="hero-text-reveal px-6">
+      <div className="hero-text-reveal px-6 relative z-20">
         {/* Pre-text label */}
         <motion.p
           initial={{ opacity: 0, y: 10 }}
