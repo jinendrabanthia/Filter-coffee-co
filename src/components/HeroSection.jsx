@@ -371,7 +371,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: textVisible ? 1 : 0, y: textVisible ? 0 : 10 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="tracked-out text-[#475569] mb-6 text-center"
+          className="tracked-out text-[#475569] mb-6 text-left"
         >
           Filter Coffee Co. ✦ Est. 2014
         </motion.p>
@@ -381,7 +381,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: textVisible ? 1 : 0, scale: textVisible ? 1 : 0.92 }}
           transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-          className="headline-xl text-[#1e293b] text-center max-w-5xl leading-none"
+          className="headline-xl text-[#1e293b] text-left leading-none max-w-[760px]"
           style={{ letterSpacing: '0.05em' }}
         >
           A Creative{' '}
@@ -404,7 +404,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: textVisible ? 1 : 0, y: textVisible ? 0 : 20 }}
           transition={{ duration: 0.7, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
-          className="mt-8 text-[#475569] text-base md:text-lg font-body text-center max-w-xl"
+          className="mt-8 text-[#475569] text-base md:text-lg font-body text-left max-w-[620px]"
         >
           Bold ideas. Bolder results. Aam you in?
         </motion.p>

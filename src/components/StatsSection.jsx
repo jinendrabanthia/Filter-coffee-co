@@ -103,8 +103,8 @@ export default function StatsSection() {
               data-cursor="hover"
             >
               <div
-                className="font-display font-black transition-colors duration-500 group-hover:text-[#eef5f6]"
-                style={{ fontSize: 'clamp(2.5rem, 4vw, 5rem)', lineHeight: 1, letterSpacing: '-0.04em', color: 'var(--accent-primary)' }}
+                className="font-display font-black transition-colors duration-500 text-[var(--accent-primary)] group-hover:text-[#eef5f6]"
+                style={{ fontSize: 'clamp(2.5rem, 4vw, 5rem)', lineHeight: 1, letterSpacing: '-0.04em' }}
               >
                 <AnimatedCounter
                   target={stat.value}
@@ -112,7 +112,7 @@ export default function StatsSection() {
                   prefix={stat.prefix}
                 />
               </div>
-              <p className="font-display font-semibold text-xs tracking-widest uppercase transition-colors duration-500 group-hover:text-[#eef5f6]/70" style={{ color: 'var(--text-muted)' }}>
+              <p className="font-display font-semibold text-xs tracking-widest uppercase transition-colors duration-500 text-[var(--text-muted)] group-hover:text-[#eef5f6]/70">
                 {stat.label}
               </p>
             </motion.div>

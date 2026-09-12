@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
   { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
+  { label: 'Services', href: '#/services', external: true },
+  { label: 'Work', href: '#/work', external: true },
   { label: 'Careers', href: '#/careers', external: true },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: '#/contact', external: true },
 ];
 
 export default function Navbar() {
@@ -21,10 +21,12 @@ export default function Navbar() {
 
   const handleNavClick = (href) => {
     setMenuOpen(false);
-    if (href === '#/careers') {
-      window.__navigateTo?.('careers');
-      return;
-    }
+    // Route-based pages
+    if (href === '#/careers') { window.__navigateTo?.('careers'); return; }
+    if (href === '#/services') { window.__navigateTo?.('services'); return; }
+    if (href === '#/work') { window.__navigateTo?.('work'); return; }
+    if (href === '#/contact') { window.__navigateTo?.('contact'); return; }
+    // Scroll-to sections (About)
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
@@ -48,13 +50,13 @@ export default function Navbar() {
             href="#"
             className="flex items-center gap-3 group"
             data-cursor="hover"
-            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onClick={(e) => { e.preventDefault(); window.__navigateTo?.('home'); }}
           >
             <div
               className="w-8 h-8 rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
               style={{ backgroundColor: 'var(--accent-primary)' }}
             >
-              <span className="font-bold text-xs font-display leading-none" style={{ color: 'var(--bg-base)' }}>FC</span>
+              <span className="font-bold text-xs font-display leading-none" style={{ color: 'var(--bg-base)' }}>FCC</span>
             </div>
             <span className="font-display font-bold text-sm tracking-widest uppercase" style={{ color: 'var(--text-primary)' }}>
               Filter Coffee Co.
