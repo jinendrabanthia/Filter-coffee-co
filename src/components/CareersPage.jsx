@@ -1,4 +1,4 @@
-﻿import { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const openRoles = [
@@ -40,55 +40,73 @@ const openRoles = [
   },
 ];
 
-const deptColors = {
-  'Social Media': { bg: '#0891b2', text: '#eef5f6' },
-  'Ads': { bg: '#0ea5e9', text: '#1e293b' },
-  'Production': { bg: '#dce7e9', text: '#0891b2' },
-  'Creative': { bg: '#1e293b', text: '#eef5f6' },
-};
-
-function RoleCard({ role, onApply }) {
+function RoleRow({ role, onApply }) {
   const [expanded, setExpanded] = useState(false);
-  const color = deptColors[role.dept] || { bg: '#0891b2', text: '#eef5f6' };
+  const [isHovered, setIsHovered] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-      className="border border-[#1e293b]/10 bg-[#dce7e9] overflow-hidden"
-    >
-      {/* Card header */}
-      <button
-        className="w-full text-left p-6 md:p-8 flex items-start justify-between gap-6 group"
+    <div className="border-b-2 border-[#1e293b]">
+      <div 
+        className="relative group py-6 px-2 hover:bg-[#dce7e9]/50 transition-colors duration-300 cursor-pointer overflow-hidden"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onMouseMove={handleMouseMove}
         onClick={() => setExpanded(!expanded)}
         data-cursor="hover"
       >
-        <div className="flex-1">
-          <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span
-              className="font-display font-bold text-[10px] tracking-widest uppercase px-3 py-1"
-              style={{ background: color.bg, color: color.text }}
-            >
-              {role.dept}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-20">
+          <div className="flex items-center gap-4">
+            <h3 className="font-display font-black text-[#1e293b] uppercase text-2xl md:text-4xl lg:text-5xl group-hover:text-[#0891b2] transition-colors duration-300 tracking-tighter">
+              {role.title}
+            </h3>
+            {/* Red dot right next to title */}
+            <div className={`w-3 h-3 rounded-full bg-[#ef4444] shadow-[0_0_10px_rgba(239,68,68,0.6)] transition-transform duration-300 ${expanded ? 'scale-125' : 'group-hover:scale-125'}`} />
+          </div>
+          
+          <div className="flex items-center gap-2 md:gap-3 flex-wrap">
+            <span className="font-body text-[10px] tracking-wide capitalize border border-[#1e293b] rounded-full px-3 py-1 text-[#1e293b]">
+              {role.type.toLowerCase()}
             </span>
-            <span className="font-display text-[10px] tracking-widest uppercase text-[#475569] border border-[#475569]/30 px-3 py-1">
-              {role.type}
-            </span>
-            <span className="font-body text-[11px] text-[#475569]">
-              📍 {role.location}
+            <span className="font-body text-[10px] tracking-wide capitalize border border-[#1e293b] rounded-full px-3 py-1 text-[#1e293b]">
+              {role.location.toLowerCase()}
             </span>
           </div>
-          <h3 className="font-display font-black text-[#1e293b] uppercase text-xl md:text-2xl group-hover:text-[#0891b2] transition-colors duration-300" style={{ letterSpacing: '-0.02em' }}>
-            {role.title}
-          </h3>
         </div>
-        <div className={`text-[#0891b2] text-2xl transition-transform duration-300 mt-1 flex-shrink-0 ${expanded ? 'rotate-45' : ''}`}>
-          +
-        </div>
-      </button>
+
+        {/* Hover Image follower */}
+        <AnimatePresence>
+          {isHovered && !expanded && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="absolute z-10 pointer-events-none rounded-full overflow-hidden w-20 h-20 md:w-28 md:h-28 shadow-xl hidden md:block"
+              style={{ 
+                left: mousePos.x, 
+                top: mousePos.y,
+                x: '-50%',
+                y: '-50%'
+              }}
+            >
+              <img 
+                src={`https://i.pravatar.cc/150?u=${role.id}`} 
+                alt="Team member" 
+                className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* Expanded details */}
       <AnimatePresence>
@@ -98,18 +116,19 @@ function RoleCard({ role, onApply }) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+            className="bg-[#dce7e9] overflow-hidden"
           >
-            <div className="px-6 md:px-8 pb-8 border-t border-[#1e293b]/10 pt-6">
-              <p className="font-body text-[#1e293b]/70 text-base leading-relaxed mb-6">
+            <div className="px-6 md:px-8 py-8">
+              <p className="font-body text-[#1e293b] text-lg leading-relaxed mb-6 max-w-4xl font-medium">
                 {role.description}
               </p>
               <div className="mb-8">
-                <p className="font-display font-bold text-xs tracking-widest uppercase text-[#475569] mb-3">
+                <p className="font-display font-bold text-xs tracking-widest uppercase text-[#0891b2] mb-4">
                   What we're looking for:
                 </p>
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col gap-3">
                   {role.requirements.map((req) => (
-                    <li key={req} className="flex items-start gap-3 font-body text-sm text-[#1e293b]/60">
+                    <li key={req} className="flex items-start gap-3 font-body text-base text-[#1e293b]">
                       <span className="text-[#0891b2] mt-0.5 flex-shrink-0">✦</span>
                       {req}
                     </li>
@@ -120,7 +139,7 @@ function RoleCard({ role, onApply }) {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onApply(role)}
-                className="bg-[#0891b2] text-[#eef5f6] font-display font-black text-xs tracking-widest uppercase px-8 py-4 hover:bg-[#0ea5e9] hover:text-white transition-colors duration-300"
+                className="bg-[#0891b2] text-[#eef5f6] font-display font-black text-xs tracking-widest uppercase px-8 py-4 hover:bg-[#0ea5e9] hover:text-white transition-colors duration-300 rounded shadow-[4px_4px_0_#1e293b]"
                 data-cursor="hover"
               >
                 Apply for This Role →
@@ -129,11 +148,58 @@ function RoleCard({ role, onApply }) {
           </motion.div>
         )}
       </AnimatePresence>
+    </div>
+  );
+}
+
+// Sub-component for Bento Perk Card
+function PerkCard({ title, bg, border, text, image, span, isCenter }) {
+  const shadowStyle = isCenter 
+    ? "8px 8px 0px -1px #0f766e" // Solid block shadow for center
+    : "none";
+  
+  const glowStyle = isCenter 
+    ? "0px 0px 30px 10px rgba(20,184,166,0.3)" // Soft teal glow for center
+    : "none";
+
+  return (
+    <motion.div
+      whileHover={{ 
+        y: -4,
+        scale: 1.02
+      }}
+      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+      className={`relative w-full border-[1.5px] overflow-hidden flex items-center justify-center rounded-xl cursor-pointer group ${span ? 'h-full min-h-[160px] md:min-h-[auto]' : 'h-24 md:h-[110px]'}`}
+      style={{ 
+        backgroundColor: bg, 
+        color: text || '#1e293b', 
+        borderColor: border || '#1e293b',
+        boxShadow: isCenter ? `${shadowStyle}, ${glowStyle}` : "none",
+        zIndex: isCenter ? 10 : 1
+      }}
+      data-cursor="hover"
+    >
+      {/* Background Image */}
+      {image && (
+        <div className="absolute inset-0 z-0 flex items-center justify-center">
+          <img 
+            src={image} 
+            alt={title} 
+            className={`w-full h-full object-cover transition-opacity duration-300 ${text === '#eef5f6' ? 'opacity-40 group-hover:opacity-60' : 'opacity-20 group-hover:opacity-30'}`} 
+          />
+        </div>
+      )}
+      
+      {/* Text Content */}
+      <h4 className="relative z-10 font-display font-black uppercase text-xl md:text-2xl lg:text-[28px] leading-[0.9] tracking-tighter text-center">
+        {title.split(' ').map((word, wIdx) => <span key={wIdx} className="block">{word}</span>)}
+      </h4>
     </motion.div>
   );
 }
 
 function ApplicationForm({ role, onClose }) {
+  // ... omitting unchanged code for brevity ...
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -156,7 +222,6 @@ function ApplicationForm({ role, onClose }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const { name, email, phone, portfolio, why } = formData;
-
     const text = encodeURIComponent(
       `🙋 *New Job Application — ${role?.title || 'General'}*\n\n` +
       `*Name:* ${name}\n` +
@@ -167,7 +232,6 @@ function ApplicationForm({ role, onClose }) {
       `*Resume:* ${fileName ? `📎 ${fileName} (please share via WhatsApp file attachment after this message)` : 'Not attached'}\n\n` +
       `Excited to be part of the Filter Coffee Co. team! ☕`
     );
-
     window.open(`https://wa.me/919820710033?text=${text}`, '_blank');
   };
 
@@ -184,7 +248,7 @@ function ApplicationForm({ role, onClose }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 40 }}
         transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-        className="bg-[#1e293b] w-full max-w-2xl max-h-[90vh] overflow-y-auto relative"
+        className="bg-[#1e293b] w-full max-w-2xl max-h-[90vh] overflow-y-auto relative border-4 border-[#0891b2] shadow-[12px_12px_0_#0891b2]"
       >
         {/* Form header */}
         <div className="bg-[#0891b2] px-8 py-6 flex items-start justify-between">
@@ -206,12 +270,12 @@ function ApplicationForm({ role, onClose }) {
         </div>
 
         {/* Form body */}
-        <form onSubmit={handleSubmit} className="p-8 flex flex-col gap-5">
-          {/* Name + Phone row */}
-          <div className="grid grid-cols-2 gap-4">
+        <form onSubmit={handleSubmit} className="p-6 md:p-8 flex flex-col gap-5">
+          {/* Inputs */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
-              { name: 'name', label: 'Full Name *', type: 'text', required: true, placeholder: 'Your name', colSpan: '' },
-              { name: 'phone', label: 'Phone Number *', type: 'tel', required: true, placeholder: '+91 98765 43210', colSpan: '' },
+              { name: 'name', label: 'Full Name *', type: 'text', required: true, placeholder: 'Your name' },
+              { name: 'phone', label: 'Phone Number *', type: 'tel', required: true, placeholder: '+91 98765 43210' },
             ].map((f) => (
               <div key={f.name}>
                 <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">
@@ -228,99 +292,30 @@ function ApplicationForm({ role, onClose }) {
               </div>
             ))}
           </div>
-
-          {/* Email */}
           <div>
-            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">
-              Email Address *
-            </label>
-            <input
-              type="email"
-              required
-              placeholder="you@email.com"
-              value={formData.email}
-              onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-              className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm transition-colors"
-            />
+            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">Email Address *</label>
+            <input type="email" required placeholder="you@email.com" value={formData.email} onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))} className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm transition-colors" />
           </div>
-
-          {/* Portfolio */}
           <div>
-            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">
-              Portfolio / LinkedIn / Work Samples
-            </label>
-            <input
-              type="url"
-              placeholder="https://yourwork.com (optional)"
-              value={formData.portfolio}
-              onChange={(e) => setFormData(prev => ({ ...prev, portfolio: e.target.value }))}
-              className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm transition-colors"
-            />
+            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">Portfolio / LinkedIn / Work Samples</label>
+            <input type="url" placeholder="https://yourwork.com (optional)" value={formData.portfolio} onChange={(e) => setFormData(prev => ({ ...prev, portfolio: e.target.value }))} className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm transition-colors" />
           </div>
-
-          {/* Why FCC */}
           <div>
-            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">
-              Why Filter Coffee Co.? *
-            </label>
-            <textarea
-              required
-              rows={3}
-              placeholder="What excites you about working here? What do you bring to the table?"
-              value={formData.why}
-              onChange={(e) => setFormData(prev => ({ ...prev, why: e.target.value }))}
-              className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm resize-none transition-colors"
-            />
+            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">Why Filter Coffee Co.? *</label>
+            <textarea required rows={3} placeholder="What excites you about working here?" value={formData.why} onChange={(e) => setFormData(prev => ({ ...prev, why: e.target.value }))} className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm resize-none transition-colors" />
           </div>
-
-          {/* Resume Upload */}
           <div>
-            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-3">
-              Attach Resume (PDF / DOC)
-            </label>
-            <input
-              ref={fileRef}
-              type="file"
-              accept=".pdf,.doc,.docx"
-              onChange={handleFile}
-              className="hidden"
-              id="resume-upload"
-            />
-            <button
-              type="button"
-              onClick={() => fileRef.current?.click()}
-              className="w-full border-2 border-dashed border-[#eef5f6]/20 hover:border-[#eef5f6]/50 py-6 flex flex-col items-center gap-2 transition-colors duration-300 group"
-              data-cursor="hover"
-            >
+            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-3">Attach Resume (PDF / DOC)</label>
+            <input ref={fileRef} type="file" accept=".pdf,.doc,.docx" onChange={handleFile} className="hidden" id="resume-upload" />
+            <button type="button" onClick={() => fileRef.current?.click()} className="w-full border-2 border-dashed border-[#eef5f6]/20 hover:border-[#eef5f6]/50 py-6 flex flex-col items-center gap-2 transition-colors duration-300 group" data-cursor="hover">
               <span className="text-2xl">📎</span>
-              <span className="font-display font-semibold text-xs tracking-wider uppercase text-[#475569] group-hover:text-[#eef5f6] transition-colors">
-                {fileName || 'Click to upload resume'}
-              </span>
-              <span className="font-body text-[10px] text-[#475569]/60">
-                PDF, DOC or DOCX — Max 5MB
-              </span>
+              <span className="font-display font-semibold text-xs tracking-wider uppercase text-[#475569] group-hover:text-[#eef5f6] transition-colors">{fileName || 'Click to upload resume'}</span>
+              <span className="font-body text-[10px] text-[#475569]/60">PDF, DOC or DOCX — Max 5MB</span>
             </button>
-            {fileName && (
-              <p className="mt-2 text-xs text-[#0ea5e9] font-body">
-                ✦ Resume selected: {fileName}. After submission, please send it directly in WhatsApp.
-              </p>
-            )}
           </div>
-
-          {/* Submit */}
-          <motion.button
-            type="submit"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="w-full bg-[#eef5f6] text-[#0891b2] font-display font-black text-sm tracking-widest uppercase py-5 flex items-center justify-center gap-3 hover:bg-[#0891b2] hover:text-[#eef5f6] transition-all duration-300 mt-2"
-            data-cursor="hover"
-          >
-            <span>Send Application via WhatsApp</span>
-            <span>📲</span>
+          <motion.button type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full bg-[#eef5f6] text-[#0891b2] font-display font-black text-sm tracking-widest uppercase py-5 flex items-center justify-center gap-3 hover:bg-[#0891b2] hover:text-[#eef5f6] transition-all duration-300 mt-2" data-cursor="hover">
+            <span>Send Application via WhatsApp</span><span>📲</span>
           </motion.button>
-          <p className="text-[10px] text-[#475569] text-center font-body">
-            Your details will open in WhatsApp pre-filled. Please also attach your resume file there.
-          </p>
         </form>
       </motion.div>
     </motion.div>
@@ -337,117 +332,137 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#eef5f6]">
-      {/* Page hero */}
-      <div className="relative pt-32 pb-20 px-6 md:px-12 bg-[#eef5f6] overflow-hidden">
-        {/* BG watermark */}
-        <div
-          className="absolute inset-0 flex items-center justify-center select-none pointer-events-none overflow-hidden"
-          aria-hidden="true"
-        >
-          <span
-            className="font-display font-black text-[#dce7e9]"
-            style={{ fontSize: '22vw', letterSpacing: '-0.05em', whiteSpace: 'nowrap' }}
+    <div className="min-h-screen bg-[#F4F3ED]">
+      {/* 1. Split Hero Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[80vh]">
+        {/* Left: Dark Teal */}
+        <div className="bg-[#0b1f24] flex flex-col justify-center px-8 md:px-16 pt-32 pb-16 lg:py-0">
+          <motion.h1 
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+            className="font-display font-black text-[#eef5f6] uppercase leading-[0.9] tracking-tighter"
+            style={{ fontSize: 'clamp(5rem, 14vw, 15rem)' }}
           >
-            CAREERS
-          </span>
-        </div>
-
-        <div className="max-w-[1600px] mx-auto relative z-10">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="tracked-out text-[#475569] mb-6"
-          >
-            ✦ Join the Crew
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-            className="font-display font-black text-[#1e293b] uppercase leading-none mb-8"
-            style={{ fontSize: 'clamp(3rem, 8vw, 9rem)', letterSpacing: '-0.03em' }}
-          >
-            Work at{' '}
-            <span className="text-[#0891b2]">FCC</span>
+            WORK<br/>AT FCC
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
-            className="font-body text-[#475569] text-lg md:text-xl max-w-2xl leading-relaxed"
+        </div>
+        
+        {/* Right: Video Loop */}
+        <div className="relative h-[40vh] lg:h-auto bg-[#1e293b] overflow-hidden group">
+          <video 
+            autoPlay 
+            muted 
+            loop 
+            playsInline 
+            className="absolute inset-0 w-full h-full object-cover opacity-90 transition-transform duration-[10s] group-hover:scale-105"
           >
-            We're building the loudest, sharpest creative team in the country. If you're hungry, talented, and allergic to mediocrity — you're our people.
-          </motion.p>
-
-          {/* Perks strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35 }}
-            className="mt-10 flex flex-wrap gap-3"
-          >
-            {['Fast Growth', 'Real Projects', 'No BS Culture', 'Learning Budget', 'Creative Freedom', 'Flexible Hours'].map((perk) => (
-              <span
-                key={perk}
-                className="font-display font-bold text-xs tracking-wider uppercase px-4 py-2 border border-[#1e293b]/10 text-[#475569] hover:border-[#0891b2]/50 hover:text-[#0891b2] transition-all duration-300"
-              >
-                {perk}
-              </span>
-            ))}
-          </motion.div>
+            <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c27ee851b9fc55653c0762cfef69e1ab30daeeb2&profile_id=164&oauth2_token_id=57447761" type="video/mp4" />
+          </video>
+          <div className="absolute bottom-6 right-6 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full text-white font-display text-[10px] tracking-widest uppercase flex items-center gap-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.8)]" />
+            VIDEO LOOP
+          </div>
         </div>
       </div>
 
-      {/* Yellow divider marquee */}
-      <div className="bg-[#0891b2] py-4 overflow-hidden -rotate-1 my-0">
+      {/* 2. Dividing Marquee */}
+      <div className="bg-[#2563eb] py-3 overflow-hidden border-y border-[#1e293b]">
         <div className="flex whitespace-nowrap">
-          <div className="marquee-track" style={{ animationDuration: '18s' }}>
-            {[...Array(4)].map((_, i) => (
-              <span key={i} className="inline-block font-display font-black text-[#eef5f6] uppercase text-base tracking-widest mx-6">
-                WE'RE HIRING ✦ JOIN THE CREW ✦ MAKE NOISE ✦ AAM YOU? ✦
+          <div className="marquee-track" style={{ animationDuration: '15s' }}>
+            {[...Array(6)].map((_, i) => (
+              <span key={i} className="inline-block font-display font-black text-[#ffffff] uppercase text-sm md:text-base tracking-widest mx-6">
+                WE'RE HIRING ✦ JOIN THE CREW ✦ MAKE NOISE ✦ 
               </span>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Open roles */}
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 py-20">
-        <div className="mb-10">
-          <p className="tracked-out text-[#475569] mb-4">✦ Open Positions ({openRoles.length})</p>
-          <h2 className="font-display font-black text-[#1e293b] uppercase text-2xl md:text-4xl" style={{ letterSpacing: '-0.02em' }}>
-            Current Openings
+      {/* 3. Perks Bento Grid */}
+      <div className="max-w-[1200px] mx-auto px-6 md:px-8 pt-20 pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 items-stretch">
+          {/* Column 1 */}
+          <div className="flex flex-col gap-3 md:gap-4">
+            <PerkCard 
+              title="REAL PROJECTS" 
+              bg="#eef5f6" 
+              image="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=300&auto=format&fit=crop" 
+            />
+            <PerkCard 
+              title="LEARNING BUDGET" 
+              bg="#231f20" 
+              text="#eef5f6"
+              image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=300&auto=format&fit=crop" 
+            />
+          </div>
+          {/* Column 2 */}
+          <div className="flex">
+            <PerkCard 
+              title="NO BS CULTURE" 
+              bg="#14b8a6" 
+              border="#0f766e" 
+              span={true} 
+              isCenter={true}
+            />
+          </div>
+          {/* Column 3 */}
+          <div className="flex flex-col gap-3 md:gap-4">
+            <PerkCard 
+              title="LEARNING BUDGET" 
+              bg="#eee6d8" 
+            />
+            <PerkCard 
+              title="CREATIVE FREEDOM" 
+              bg="#e5e7eb" 
+              image="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=300&auto=format&fit=crop" 
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* 4. Openings Section */}
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 pb-24">
+        <div className="mb-6 flex justify-center md:justify-start">
+          <h2 
+            className="font-display font-black uppercase tracking-tighter text-transparent break-words w-full text-center md:text-left"
+            style={{ 
+              fontSize: 'clamp(3.5rem, 8vw, 7rem)', 
+              WebkitTextStroke: '1.5px #1e293b',
+              lineHeight: '0.9',
+            }}
+          >
+            CURRENT OPENINGS
           </h2>
         </div>
 
-        <div className="flex flex-col gap-px bg-[#dce7e9]/50">
+        <div className="border-t-[3px] border-[#1e293b]">
           {openRoles.map((role) => (
-            <RoleCard key={role.id} role={role} onApply={handleApply} />
+            <RoleRow key={role.id} role={role} onApply={handleApply} />
           ))}
         </div>
-
+        
         {/* General application CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 bg-[#1e293b] p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+          className="mt-16 bg-[#1e293b] p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 rounded-lg shadow-[6px_6px_0_#0891b2]"
         >
           <div>
-            <h3 className="font-display font-black text-[#eef5f6] uppercase text-xl md:text-3xl mb-2" style={{ letterSpacing: '-0.02em' }}>
+            <h3 className="font-display font-black text-[#eef5f6] uppercase text-2xl md:text-4xl mb-2 tracking-tighter" style={{ letterSpacing: '-0.02em' }}>
               Don't see your role?
             </h3>
-            <p className="font-body text-[#eef5f6]/60 text-base">
+            <p className="font-body text-[#eef5f6]/80 text-base md:text-lg">
               If you're exceptional, we'll find a place for you. Send us your work anyway.
             </p>
           </div>
           <button
             onClick={() => { setSelectedRole({ title: 'General Application' }); setShowForm(true); }}
-            className="flex-shrink-0 bg-[#eef5f6] text-[#0891b2] font-display font-black text-xs tracking-widest uppercase px-8 py-4 hover:bg-[#0891b2] hover:text-[#eef5f6] transition-all duration-300"
+            className="flex-shrink-0 bg-[#14b8a6] text-[#1e293b] font-display font-black text-xs tracking-widest uppercase px-8 py-4 hover:bg-[#eef5f6] transition-all duration-300 shadow-[3px_3px_0_#eef5f6] hover:translate-y-1 hover:shadow-none"
             data-cursor="hover"
           >
-            Send General Application →
+            General Application →
           </button>
         </motion.div>
       </div>

@@ -4,11 +4,11 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import MarqueeStrip from './components/MarqueeStrip';
 import AboutSection from './components/AboutSection';
-import ServicesSection from './components/ServicesSection';
-import WorkSection from './components/WorkSection';
 import StatsSection from './components/StatsSection';
-import CTASection from './components/CTASection';
 import Footer from './components/Footer';
+import ServicesPage from './components/ServicesPage';
+import WorkPage from './components/WorkPage';
+import ContactPage from './components/ContactPage';
 import CareersPage from './components/CareersPage';
 import PrivacyPolicyPage from './components/PrivacyPolicyPage';
 import TermsOfServicePage from './components/TermsOfServicePage';
@@ -48,10 +48,7 @@ function MainSite() {
         <HeroSection />
         <MarqueeStrip />
         <AboutSection />
-        <ServicesSection />
-        <WorkSection />
         <StatsSection />
-        <CTASection />
       </main>
       <Footer />
     </>
@@ -62,6 +59,9 @@ export default function App() {
   // Simple hash-based routing
   const getPageFromHash = (hash) => {
     if (!hash || hash === '#' || hash === '#/') return 'home';
+    if (hash === '#/services') return 'services';
+    if (hash === '#/work') return 'work';
+    if (hash === '#/contact') return 'contact';
     if (hash === '#/careers') return 'careers';
     if (hash === '#/privacy') return 'privacy';
     if (hash === '#/terms') return 'terms';
@@ -72,7 +72,7 @@ export default function App() {
     if (hash === '#/thank-you') return 'thank-you';
     
     // Ignore internal anchor links on the home page
-    if (['#about', '#services', '#work', '#stats', '#contact'].includes(hash)) return 'home';
+    if (['#about', '#stats'].includes(hash)) return 'home';
     
     return '404';
   };
@@ -103,7 +103,25 @@ export default function App() {
       {/* Grain overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 
-      {page === 'careers' ? (
+      {page === 'services' ? (
+        <>
+          <Navbar />
+          <ServicesPage />
+          <Footer />
+        </>
+      ) : page === 'work' ? (
+        <>
+          <Navbar />
+          <WorkPage />
+          <Footer />
+        </>
+      ) : page === 'contact' ? (
+        <>
+          <Navbar />
+          <ContactPage />
+          <Footer />
+        </>
+      ) : page === 'careers' ? (
         <>
           <Navbar />
           <CareersPage />

@@ -169,7 +169,7 @@ export default function AboutSection() {
 
 
       {/* ── Foreground Text ───────────────────────────────────────────────── */}
-      <div className="absolute inset-0 z-20 flex flex-col justify-center px-6 md:px-10 pointer-events-none">
+      <div className="absolute inset-0 z-20 flex flex-col justify-center px-6 md:px-12 lg:px-24 xl:px-32 pointer-events-none">
         <motion.div
           className="max-w-5xl"
           variants={containerVariants}

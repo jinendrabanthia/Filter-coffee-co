@@ -364,59 +364,123 @@ export default function HeroSection() {
         </h2>
       </div>
 
+      {/* Hero Background */}
+      <div className="absolute inset-0 z-0 bg-[#F4F3ED] overflow-hidden">
+        {/* Geometric Mesh Overlay */}
+        <div 
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0L100 100M100 0L0 100' stroke='%23000' stroke-width='1' fill='none'/%3E%3C/svg%3E")`,
+            backgroundSize: '150px 150px'
+          }}
+        />
+        <div 
+          className="absolute inset-0 opacity-[0.05]"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 0L200 100L100 200L0 100Z' stroke='%23000' stroke-width='1' fill='none'/%3E%3C/svg%3E")`,
+            backgroundSize: '300px 300px'
+          }}
+        />
+        
+        {/* Blurred Shadow Blobs */}
+        <div className="absolute top-[20%] left-[10%] w-64 h-64 bg-[#6b7280] rounded-full mix-blend-multiply filter blur-[80px] opacity-20" />
+        <div className="absolute bottom-[20%] right-[10%] w-[30rem] h-[30rem] bg-[#4b5563] rounded-full mix-blend-multiply filter blur-[100px] opacity-15" />
+        <div className="absolute top-[60%] left-[60%] w-80 h-80 bg-[#374151] rounded-full mix-blend-multiply filter blur-[90px] opacity-10" />
+      </div>
+
       {/* Hero Text Reveal */}
-      <div className="hero-text-reveal px-6 relative z-20">
-        {/* Pre-text label */}
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: textVisible ? 1 : 0, y: textVisible ? 0 : 10 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="tracked-out text-[#475569] mb-6 text-center"
-        >
-          Filter Coffee Co. ✦ Est. 2014
-        </motion.p>
-
-        {/* Main headline */}
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: textVisible ? 1 : 0, scale: textVisible ? 1 : 0.92 }}
-          transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-          className="headline-xl text-[#1e293b] text-center max-w-5xl leading-none"
-          style={{ letterSpacing: '0.05em' }}
-        >
-          A Creative{' '}
-          <span style={{ color: 'var(--accent-primary)' }}>World</span>
-          {' '}of
-          <br />
-          Marketing{' '}
-          <span
-            style={{
-              WebkitTextStroke: '2px #1e293b',
-              color: 'transparent',
-            }}
-          >
-            Awaits
-          </span>
-        </motion.h1>
-
-        {/* Sub-line */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: textVisible ? 1 : 0, y: textVisible ? 0 : 20 }}
-          transition={{ duration: 0.7, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
-          className="mt-8 text-[#475569] text-base md:text-lg font-body text-center max-w-xl"
-        >
-          Bold ideas. Bolder results. Aam you in?
-        </motion.p>
-
-        {/* Scroll hint (visible before reveal) */}
+      <div className="hero-text-reveal px-6 relative z-20 w-full h-full flex flex-col justify-center items-center md:items-start md:pl-32 lg:pl-48">
         <motion.div
-          animate={{ opacity: textVisible ? 0 : 1 }}
-          transition={{ duration: 0.5 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          initial="hidden"
+          animate={textVisible ? "visible" : "hidden"}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } }
+          }}
+          className="flex flex-col items-start"
         >
-          <span className="tracked-out text-[#475569] text-[10px]">Scroll to Reveal</span>
-          <div className="w-px h-12 bg-gradient-to-b from-[#475569] to-transparent" />
+          {/* Main headline lines */}
+          <div className="flex flex-col text-left headline-xl text-[#1e293b] leading-[1.05] max-w-[800px] font-bold" style={{ letterSpacing: '0.02em' }}>
+            <div className="py-1">
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: -40, x: 0 },
+                  visible: { 
+                    opacity: [0, 1, 1, 1],
+                    y: [-40, 0, 0, 0],
+                    x: [0, 0, -30, 0],
+                    transition: { duration: 3, times: [0, 0.2, 0.6, 1], ease: "easeInOut" }
+                  }
+                }}
+              >
+                A CREATIVE
+              </motion.div>
+            </div>
+            
+            <div className="py-1">
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: -40, x: 0 },
+                  visible: { 
+                    opacity: [0, 1, 1, 1],
+                    y: [-40, 0, 0, 0],
+                    x: [0, 0, -30, 0],
+                    transition: { duration: 3, times: [0, 0.2, 0.6, 1], ease: "easeInOut" }
+                  }
+                }}
+              >
+                <motion.span 
+                  className="inline-block cursor-pointer transition-colors duration-300 hover:text-[var(--accent-primary)]"
+                  whileHover={{ skewX: -6 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  WORLD OF
+                </motion.span>
+              </motion.div>
+            </div>
+
+            <div className="py-1">
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: -40, x: 0 },
+                  visible: { 
+                    opacity: [0, 1, 1, 1],
+                    y: [-40, 0, 0, 0],
+                    x: [0, 0, -30, 0],
+                    transition: { duration: 3, times: [0, 0.2, 0.6, 1], ease: "easeInOut" }
+                  }
+                }}
+              >
+                MARKETING
+              </motion.div>
+            </div>
+
+            <div className="py-1">
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: -40, x: 0 },
+                  visible: { 
+                    opacity: [0, 1, 1, 1],
+                    y: [-40, 0, 0, 0],
+                    x: [0, 0, -30, 0],
+                    transition: { duration: 3, times: [0, 0.2, 0.6, 1], ease: "easeInOut" }
+                  }
+                }}
+              >
+                AWAITS
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Scroll hint (visible before reveal) */}
+          <motion.div
+            animate={{ opacity: textVisible ? 0 : 1 }}
+            transition={{ duration: 0.5 }}
+            className="absolute -bottom-20 left-6 flex flex-col items-start gap-2 hidden"
+          >
+            <span className="tracked-out text-[#475569] text-[10px]">Scroll to Reveal</span>
+            <div className="w-px h-12 bg-gradient-to-b from-[#475569] to-transparent" />
+          </motion.div>
         </motion.div>
       </div>
 
