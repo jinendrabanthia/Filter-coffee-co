@@ -45,7 +45,6 @@ function MagneticButton({ onClick, children }) {
   return (
     <motion.button
       ref={btnRef}
-      style={{ x, y }}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       onClick={onClick}
