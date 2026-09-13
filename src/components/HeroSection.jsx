@@ -1,5 +1,6 @@
 'use client';
-import { useRef, useEffect, useMemo, useState } from 'react';
+import { useRef, useEffect, useMemo, useState, useCallback } from 'react';
+import creativeVideo from '../creative world video/can_you_make_me_a_video_of_.mp4';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { motion } from 'framer-motion';
@@ -273,6 +274,88 @@ function HeroFallback({ progress }) {
   );
 }
 
+// ─── Video Reveal ─────────────────────────────────────────────────────────────
+function VideoReveal({ visible }) {
+  const videoRef = useRef(null);
+  const [hasPlayed, setHasPlayed] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    // Only play once when it becomes visible
+    if (visible && videoRef.current && !hasPlayed) {
+      videoRef.current.play().catch((e) => console.log('Video play error:', e));
+      setHasPlayed(true);
+    }
+  }, [visible, hasPlayed]);
+
+  const handleVideoEnd = useCallback(() => {
+    // Only auto-scroll the very first time the video finishes
+    if (!hasScrolled) {
+      setHasScrolled(true);
+      
+      const st = ScrollTrigger.getById('hero-st');
+      let targetScroll = st ? st.end : window.scrollY + window.innerHeight * 2;
+      
+      // Calculate exact scroll position for the About Section
+      const aboutEl = document.getElementById('about');
+      if (aboutEl && st) {
+        const marqueeEl = aboutEl.previousElementSibling;
+        if (marqueeEl) {
+          targetScroll = st.end + marqueeEl.offsetHeight;
+        }
+      }
+
+      const startScroll = window.scrollY;
+      const distance = targetScroll - startScroll;
+      const duration = 1500; // 1.5s slightly longer smooth scroll since we cover more distance
+      let startTime = null;
+
+      function easeInOutCubic(t, b, c, d) {
+        t /= d / 2;
+        if (t < 1) return c / 2 * t * t * t + b;
+        t -= 2;
+        return c / 2 * (t * t * t + 2) + b;
+      }
+
+      function animation(currentTime) {
+        if (startTime === null) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const nextScroll = easeInOutCubic(timeElapsed, startScroll, distance, duration);
+        window.scrollTo(0, nextScroll);
+        if (timeElapsed < duration) {
+          requestAnimationFrame(animation);
+        }
+      }
+
+      requestAnimationFrame(animation);
+    }
+    
+    // Manually loop the video so it keeps playing continuously
+    if (videoRef.current) {
+      videoRef.current.play().catch(e => console.log('Video loop error:', e));
+    }
+  }, [hasScrolled]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: visible ? 1 : 0 }}
+      transition={{ duration: 1 }}
+      className="absolute inset-0 z-20 flex items-center justify-center bg-black"
+      style={{ pointerEvents: visible ? 'auto' : 'none' }}
+    >
+      <video
+        ref={videoRef}
+        src={creativeVideo}
+        className="w-full h-full object-cover"
+        muted
+        playsInline
+        onEnded={handleVideoEnd}
+      />
+    </motion.div>
+  );
+}
+
 // ─── Main Hero Section ────────────────────────────────────────────────────────
 export default function HeroSection() {
   const sectionRef = useRef(null);
@@ -295,6 +378,7 @@ export default function HeroSection() {
     // Create the pinned scroll sequence
     const tl = gsap.timeline({
       scrollTrigger: {
+        id: 'hero-st',
         trigger: section,
         start: 'top top',
         end: '+=200%',
@@ -388,101 +472,8 @@ export default function HeroSection() {
         <div className="absolute top-[60%] left-[60%] w-80 h-80 bg-[#374151] rounded-full mix-blend-multiply filter blur-[90px] opacity-10" />
       </div>
 
-      {/* Hero Text Reveal */}
-      <div className="hero-text-reveal px-6 relative z-20 w-full h-full flex flex-col justify-center items-center md:items-start md:pl-32 lg:pl-48">
-        <motion.div
-          initial="hidden"
-          animate={textVisible ? "visible" : "hidden"}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } }
-          }}
-          className="flex flex-col items-start"
-        >
-          {/* Main headline lines */}
-          <div className="flex flex-col text-left headline-xl text-[#1e293b] leading-[1.05] max-w-[800px] font-bold" style={{ letterSpacing: '0.02em' }}>
-            <div className="py-1">
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: -40, x: 0 },
-                  visible: { 
-                    opacity: [0, 1, 1, 1],
-                    y: [-40, 0, 0, 0],
-                    x: [0, 0, -30, 0],
-                    transition: { duration: 3, times: [0, 0.2, 0.6, 1], ease: "easeInOut" }
-                  }
-                }}
-              >
-                A CREATIVE
-              </motion.div>
-            </div>
-            
-            <div className="py-1">
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: -40, x: 0 },
-                  visible: { 
-                    opacity: [0, 1, 1, 1],
-                    y: [-40, 0, 0, 0],
-                    x: [0, 0, -30, 0],
-                    transition: { duration: 3, times: [0, 0.2, 0.6, 1], ease: "easeInOut" }
-                  }
-                }}
-              >
-                <motion.span 
-                  className="inline-block cursor-pointer transition-colors duration-300 hover:text-[var(--accent-primary)]"
-                  whileHover={{ skewX: -6 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  WORLD OF
-                </motion.span>
-              </motion.div>
-            </div>
-
-            <div className="py-1">
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: -40, x: 0 },
-                  visible: { 
-                    opacity: [0, 1, 1, 1],
-                    y: [-40, 0, 0, 0],
-                    x: [0, 0, -30, 0],
-                    transition: { duration: 3, times: [0, 0.2, 0.6, 1], ease: "easeInOut" }
-                  }
-                }}
-              >
-                MARKETING
-              </motion.div>
-            </div>
-
-            <div className="py-1">
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: -40, x: 0 },
-                  visible: { 
-                    opacity: [0, 1, 1, 1],
-                    y: [-40, 0, 0, 0],
-                    x: [0, 0, -30, 0],
-                    transition: { duration: 3, times: [0, 0.2, 0.6, 1], ease: "easeInOut" }
-                  }
-                }}
-              >
-                AWAITS
-              </motion.div>
-            </div>
-          </div>
-
-          {/* Scroll hint (visible before reveal) */}
-          <motion.div
-            animate={{ opacity: textVisible ? 0 : 1 }}
-            transition={{ duration: 0.5 }}
-            className="absolute -bottom-20 left-6 flex flex-col items-start gap-2 hidden"
-          >
-            <span className="tracked-out text-[#475569] text-[10px]">Scroll to Reveal</span>
-            <div className="w-px h-12 bg-gradient-to-b from-[#475569] to-transparent" />
-          </motion.div>
-        </motion.div>
-      </div>
+      {/* Creative World Video Reveal */}
+      <VideoReveal visible={textVisible} />
 
       {/* Yellow accent line bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-px from-transparent to-transparent opacity-40" style={{ background: 'linear-gradient(to right, transparent, var(--accent-primary), transparent)' }} />
