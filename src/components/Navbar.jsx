@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#/services', external: true },
+  { label: 'Gallery', href: '#/gallery', external: true },
   { label: 'Work', href: '#/work', external: true },
   { label: 'Careers', href: '#/careers', external: true },
   { label: 'Contact', href: '#/contact', external: true },
@@ -23,10 +24,27 @@ export default function Navbar() {
     setMenuOpen(false);
     // Route-based pages
     if (href === '#/careers') { window.__navigateTo?.('careers'); return; }
+    if (href === '#/gallery') { window.__navigateTo?.('gallery'); return; }
     if (href === '#/services') { window.__navigateTo?.('services'); return; }
     if (href === '#/work') { window.__navigateTo?.('work'); return; }
     if (href === '#/contact') { window.__navigateTo?.('contact'); return; }
-    // Scroll-to sections (About)
+    // Scroll-to sections (About) — navigate home first if needed, then scroll
+    if (href === '#about') {
+      const el = document.querySelector('#about');
+      if (el) {
+        // Already on home page, just scroll
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        // On a sub-page — go home first, then scroll after mount
+        window.__navigateTo?.('home');
+        setTimeout(() => {
+          const aboutEl = document.querySelector('#about');
+          if (aboutEl) aboutEl.scrollIntoView({ behavior: 'smooth' });
+        }, 600);
+      }
+      return;
+    }
+    // Generic fallback
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
@@ -38,11 +56,12 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500`}
-        style={scrolled ? {
-          backgroundColor: 'rgba(17,17,16,0.95)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid rgba(255,122,69,0.12)',
-        } : {}}
+        style={{
+          backgroundColor: scrolled ? 'rgba(10,12,18,0.98)' : 'rgba(10,12,18,0.85)',
+          backdropFilter: 'blur(16px)',
+          borderBottom: '1px solid rgba(255,255,255,0.1)',
+          boxShadow: scrolled ? '0 4px 24px rgba(0,0,0,0.4)' : '0 2px 12px rgba(0,0,0,0.3)',
+        }}
       >
         <div className="max-w-[1600px] mx-auto px-6 md:px-12 py-4 md:py-5 flex items-center justify-between">
           {/* Logo */}
@@ -53,12 +72,12 @@ export default function Navbar() {
             onClick={(e) => { e.preventDefault(); window.__navigateTo?.('home'); }}
           >
             <div
-              className="w-8 h-8 rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
+              className="w-9 h-9 rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
               style={{ backgroundColor: 'var(--accent-primary)' }}
             >
-              <span className="font-bold text-xs font-display leading-none" style={{ color: 'var(--bg-base)' }}>FCC</span>
+              <span className="font-bold text-xs font-display leading-none" style={{ color: '#fff' }}>FCC</span>
             </div>
-            <span className="font-display font-bold text-sm tracking-widest uppercase" style={{ color: 'var(--text-primary)' }}>
+            <span className="font-display font-bold text-sm tracking-widest uppercase text-white">
               Filter Coffee Co.
             </span>
           </a>
@@ -69,10 +88,9 @@ export default function Navbar() {
               <li key={link.href}>
                 <button
                   onClick={() => handleNavClick(link.href)}
-                  className="font-display font-semibold text-xs tracking-[0.2em] uppercase transition-colors duration-300"
-                  style={{ color: 'var(--text-muted)' }}
+                  className="font-display font-semibold text-xs tracking-[0.2em] uppercase transition-colors duration-300 text-white/80 hover:text-white"
                   onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-primary)'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
+                  onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
                   data-cursor="hover"
                 >
                   {link.label}
