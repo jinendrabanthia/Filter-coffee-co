@@ -228,6 +228,7 @@ function RubiksCubeModel({ targetFace, servicesData }) {
   const targetGroupRef = useRef();
   const spinRef = useRef();
   const rotatingLayerRef = useRef();
+  const tiltGroupRef = useRef();
 
   const [cubies, setCubies] = useState(() => {
     const cubes = [];
@@ -289,9 +290,27 @@ function RubiksCubeModel({ targetFace, servicesData }) {
       orbitRef.current.position.z = Math.cos(t * 0.5) * 0.08;
     }
 
-    // 2. Continuous rotation around Earth's tilted diagonal polar axis
-    if (spinRef.current) {
-      spinRef.current.rotation.y += delta * 0.35;
+    // 2. Continuous rotation around Earth's tilted diagonal polar axis & Tilt handling
+    if (targetFace) {
+      // Bring tilt to flat [0,0,0] so the face is perfectly clear to the camera
+      if (tiltGroupRef.current) {
+        tiltGroupRef.current.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0)), 0.08);
+      }
+      // Bring spin to nearest 360 degree multiple so absolute faces are aligned correctly
+      if (spinRef.current) {
+        const currentY = spinRef.current.rotation.y;
+        const targetY = Math.round(currentY / (Math.PI * 2)) * Math.PI * 2;
+        spinRef.current.rotation.y = THREE.MathUtils.lerp(currentY, targetY, 0.08);
+      }
+    } else {
+      // Restore diagonal tilt
+      if (tiltGroupRef.current) {
+        tiltGroupRef.current.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.26, 0, -0.41)), 0.04);
+      }
+      // Continuous rotation
+      if (spinRef.current) {
+        spinRef.current.rotation.y += delta * 0.35;
+      }
     }
 
     // 3. Smooth face orientation when a service button is clicked
@@ -360,7 +379,7 @@ function RubiksCubeModel({ targetFace, servicesData }) {
   return (
     <group ref={orbitRef}>
       {/* Earth's Axial Tilt: 23.5° (~0.41 rad) diagonal tilt with 15° pitch for rich 3D perspective */}
-      <group rotation={[0.26, 0, -0.41]}>
+      <group ref={tiltGroupRef}>
         <group ref={targetGroupRef}>
           <group ref={spinRef}>
             {cubies.map((cubie) => (

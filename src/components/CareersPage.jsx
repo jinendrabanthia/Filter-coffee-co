@@ -171,8 +171,8 @@ function PerkCard({ title, bg, border, text, image, span, isCenter }) {
       transition={{ type: "spring", stiffness: 400, damping: 25 }}
       className={`relative w-full border-[1.5px] overflow-hidden flex items-center justify-center rounded-xl cursor-pointer group ${span ? 'h-full min-h-[160px] md:min-h-[auto]' : 'h-24 md:h-[110px]'}`}
       style={{ 
-        backgroundColor: bg, 
-        color: text || '#1e293b', 
+        backgroundColor: image ? 'transparent' : bg, 
+        color: image ? '#ffffff' : (text || '#1e293b'), 
         borderColor: border || '#1e293b',
         boxShadow: isCenter ? `${shadowStyle}, ${glowStyle}` : "none",
         zIndex: isCenter ? 10 : 1
@@ -181,17 +181,21 @@ function PerkCard({ title, bg, border, text, image, span, isCenter }) {
     >
       {/* Background Image */}
       {image && (
-        <div className="absolute inset-0 z-0 flex items-center justify-center">
+        <>
           <img 
             src={image} 
             alt={title} 
-            className={`w-full h-full object-cover transition-opacity duration-300 ${text === '#eef5f6' ? 'opacity-40 group-hover:opacity-60' : 'opacity-20 group-hover:opacity-30'}`} 
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 z-0" 
           />
-        </div>
+          <div className="absolute inset-0 bg-black/40 z-[1]" />
+        </>
       )}
       
       {/* Text Content */}
-      <h4 className="relative z-10 font-display font-black uppercase text-xl md:text-2xl lg:text-[28px] leading-[0.9] tracking-tighter text-center">
+      <h4 
+        className="relative z-[2] font-display font-black uppercase text-xl md:text-2xl lg:text-[28px] leading-[0.9] tracking-tighter text-center"
+        style={image ? { textShadow: '0px 2px 16px rgba(0,0,0,1)', color: '#ffffff' } : {}}
+      >
         {title.split(' ').map((word, wIdx) => <span key={wIdx} className="block">{word}</span>)}
       </h4>
     </motion.div>
@@ -248,7 +252,7 @@ function ApplicationForm({ role, onClose }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 40 }}
         transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-        className="bg-[#1e293b] w-full max-w-2xl max-h-[90vh] overflow-y-auto relative border-4 border-[#0891b2] shadow-[12px_12px_0_#0891b2]"
+        className="bg-[#1e293b] w-full max-w-4xl max-h-[90vh] overflow-y-auto relative border-4 border-[#0891b2] shadow-[12px_12px_0_#0891b2]"
       >
         {/* Form header */}
         <div className="bg-[#0891b2] px-8 py-6 flex items-start justify-between">
@@ -272,13 +276,13 @@ function ApplicationForm({ role, onClose }) {
         {/* Form body */}
         <form onSubmit={handleSubmit} className="p-6 md:p-8 flex flex-col gap-5">
           {/* Inputs */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               { name: 'name', label: 'Full Name *', type: 'text', required: true, placeholder: 'Your name' },
               { name: 'phone', label: 'Phone Number *', type: 'tel', required: true, placeholder: '+91 98765 43210' },
             ].map((f) => (
               <div key={f.name}>
-                <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">
+                <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#94a3b8] mb-2">
                   {f.label}
                 </label>
                 <input
@@ -287,30 +291,30 @@ function ApplicationForm({ role, onClose }) {
                   placeholder={f.placeholder}
                   value={formData[f.name]}
                   onChange={(e) => setFormData(prev => ({ ...prev, [f.name]: e.target.value }))}
-                  className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm transition-colors"
+                  className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#eef5f6]/30 text-sm md:text-base transition-colors"
                 />
               </div>
             ))}
           </div>
           <div>
-            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">Email Address *</label>
-            <input type="email" required placeholder="you@email.com" value={formData.email} onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))} className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm transition-colors" />
+            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#94a3b8] mb-2">Email Address *</label>
+            <input type="email" required placeholder="you@email.com" value={formData.email} onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))} className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#eef5f6]/30 text-sm md:text-base transition-colors" />
           </div>
           <div>
-            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">Portfolio / LinkedIn / Work Samples</label>
-            <input type="url" placeholder="https://yourwork.com (optional)" value={formData.portfolio} onChange={(e) => setFormData(prev => ({ ...prev, portfolio: e.target.value }))} className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm transition-colors" />
+            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#94a3b8] mb-2">Portfolio / LinkedIn / Work Samples</label>
+            <input type="url" placeholder="https://yourwork.com (optional)" value={formData.portfolio} onChange={(e) => setFormData(prev => ({ ...prev, portfolio: e.target.value }))} className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#eef5f6]/30 text-sm md:text-base transition-colors" />
           </div>
           <div>
-            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-2">Why Filter Coffee Co.? *</label>
-            <textarea required rows={3} placeholder="What excites you about working here?" value={formData.why} onChange={(e) => setFormData(prev => ({ ...prev, why: e.target.value }))} className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#475569]/60 text-sm resize-none transition-colors" />
+            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#94a3b8] mb-2">Why Filter Coffee Co.? *</label>
+            <textarea required rows={3} placeholder="What excites you about working here?" value={formData.why} onChange={(e) => setFormData(prev => ({ ...prev, why: e.target.value }))} className="w-full bg-transparent border-b-2 border-[#eef5f6]/20 focus:border-[#eef5f6] outline-none py-2 font-body text-[#eef5f6] placeholder-[#eef5f6]/30 text-sm md:text-base resize-none transition-colors" />
           </div>
           <div>
-            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#475569] mb-3">Attach Resume (PDF / DOC)</label>
+            <label className="block font-display font-semibold text-[10px] tracking-widest uppercase text-[#94a3b8] mb-3">Attach Resume (PDF / DOC)</label>
             <input ref={fileRef} type="file" accept=".pdf,.doc,.docx" onChange={handleFile} className="hidden" id="resume-upload" />
             <button type="button" onClick={() => fileRef.current?.click()} className="w-full border-2 border-dashed border-[#eef5f6]/20 hover:border-[#eef5f6]/50 py-6 flex flex-col items-center gap-2 transition-colors duration-300 group" data-cursor="hover">
               <span className="text-2xl">📎</span>
-              <span className="font-display font-semibold text-xs tracking-wider uppercase text-[#475569] group-hover:text-[#eef5f6] transition-colors">{fileName || 'Click to upload resume'}</span>
-              <span className="font-body text-[10px] text-[#475569]/60">PDF, DOC or DOCX — Max 5MB</span>
+              <span className="font-display font-semibold text-sm tracking-wider uppercase text-[#94a3b8] group-hover:text-[#eef5f6] transition-colors">{fileName || 'Click to upload resume'}</span>
+              <span className="font-body text-[11px] text-[#94a3b8]/60">PDF, DOC or DOCX — Max 5MB</span>
             </button>
           </div>
           <motion.button type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full bg-[#eef5f6] text-[#0891b2] font-display font-black text-sm tracking-widest uppercase py-5 flex items-center justify-center gap-3 hover:bg-[#0891b2] hover:text-[#eef5f6] transition-all duration-300 mt-2" data-cursor="hover">
@@ -380,7 +384,7 @@ export default function CareersPage() {
       </div>
 
       {/* 3. Perks Bento Grid */}
-      <div className="max-w-[1200px] mx-auto px-6 md:px-8 pt-20 pb-16">
+      <div className="w-full mx-auto px-6 md:px-8 lg:px-12 pt-20 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 items-stretch">
           {/* Column 1 */}
           <div className="flex flex-col gap-3 md:gap-4">
@@ -409,8 +413,9 @@ export default function CareersPage() {
           {/* Column 3 */}
           <div className="flex flex-col gap-3 md:gap-4">
             <PerkCard 
-              title="LEARNING BUDGET" 
+              title="FLEXIBLE HOURS" 
               bg="#eee6d8" 
+              image="https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=300&auto=format&fit=crop"
             />
             <PerkCard 
               title="CREATIVE FREEDOM" 
@@ -422,7 +427,7 @@ export default function CareersPage() {
       </div>
 
       {/* 4. Openings Section */}
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 pb-24">
+      <div className="w-full mx-auto px-6 md:px-12 lg:px-16 pb-24">
         <div className="mb-6 flex justify-center md:justify-start">
           <h2 
             className="font-display font-black uppercase tracking-tighter text-transparent break-words w-full text-center md:text-left"

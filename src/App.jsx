@@ -10,6 +10,7 @@ import ServicesPage from './components/ServicesPage';
 import WorkPage from './components/WorkPage';
 import ContactPage from './components/ContactPage';
 import CareersPage from './components/CareersPage';
+import GalleryPage from './components/GalleryPage';
 import PrivacyPolicyPage from './components/PrivacyPolicyPage';
 import TermsOfServicePage from './components/TermsOfServicePage';
 import NotFound404Page from './components/NotFound404Page';
@@ -63,6 +64,7 @@ export default function App() {
     if (hash === '#/work') return 'work';
     if (hash === '#/contact') return 'contact';
     if (hash === '#/careers') return 'careers';
+    if (hash === '#/gallery') return 'gallery';
     if (hash === '#/privacy') return 'privacy';
     if (hash === '#/terms') return 'terms';
     if (hash === '#/cookies') return 'cookies';
@@ -119,6 +121,12 @@ export default function App() {
         <>
           <Navbar />
           <ContactPage />
+          <Footer />
+        </>
+      ) : page === 'gallery' ? (
+        <>
+          <Navbar />
+          <GalleryPage />
           <Footer />
         </>
       ) : page === 'careers' ? (
