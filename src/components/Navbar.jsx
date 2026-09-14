@@ -14,6 +14,38 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Custom smooth scroll function for slower, controlled scrolling
+  const smoothScrollTo = (targetSelector) => {
+    const el = document.querySelector(targetSelector);
+    if (!el) return;
+    
+    const targetPosition = el.getBoundingClientRect().top + window.scrollY;
+    const startPosition = window.scrollY;
+    const distance = targetPosition - startPosition;
+    const duration = 2500; // 2.5 seconds - nice and slow
+    let startTime = null;
+
+    function animation(currentTime) {
+      if (startTime === null) startTime = currentTime;
+      const timeElapsed = currentTime - startTime;
+      const progress = Math.min(timeElapsed / duration, 1);
+      
+      // easeInOutQuart easing function
+      const ease = progress < 0.5 
+        ? 8 * progress * progress * progress * progress 
+        : 1 - Math.pow(-2 * progress + 2, 4) / 2;
+        
+      window.scrollTo(0, startPosition + distance * ease);
+      
+      if (timeElapsed < duration) {
+        requestAnimationFrame(animation);
+      }
+    }
+
+    requestAnimationFrame(animation);
+  };
+
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -33,20 +65,18 @@ export default function Navbar() {
       const el = document.querySelector('#about');
       if (el) {
         // Already on home page, just scroll
-        el.scrollIntoView({ behavior: 'smooth' });
+        smoothScrollTo('#about');
       } else {
         // On a sub-page — go home first, then scroll after mount
         window.__navigateTo?.('home');
         setTimeout(() => {
-          const aboutEl = document.querySelector('#about');
-          if (aboutEl) aboutEl.scrollIntoView({ behavior: 'smooth' });
+          smoothScrollTo('#about');
         }, 600);
       }
       return;
     }
     // Generic fallback
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    smoothScrollTo(href);
   };
 
   return (
