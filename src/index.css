@@ -297,13 +297,35 @@ body {
 }
 
 /* ===================== MOBILE REDUCTIONS ===================== */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   body { cursor: auto; }
   .cursor-dot, .cursor-ring { display: none; }
   
   .headline-xl {
     font-size: clamp(2.5rem, 12vw, 5rem);
   }
+
+  /* Consistent 16px horizontal padding safety for all sections */
+  section, .section-pad {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  /* Body copy: slightly more breathing room on small screens */
+  p, .font-body {
+    line-height: 1.75;
+  }
+
+  /* Ensure CTA buttons are always tap-friendly */
+  button, a[role="button"], .btn {
+    min-height: 44px;
+  }
+}
+
+/* Touch devices (includes tablets wider than 768px) */
+@media (hover: none) and (pointer: coarse) {
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none !important; }
 }
 
 /* ===================== REDUCED MOTION ===================== */
@@ -314,4 +336,27 @@ body {
     transition-duration: 0.01ms !important;
   }
   .marquee-track { animation: none; }
+  /* Mobile blobs: no animation when reduced-motion requested */
+  .mobile-blob-1, .mobile-blob-2, .mobile-blob-3 { animation: none !important; }
 }
+
+/* ===================== MOBILE HERO CSS BLOBS ===================== */
+/* Pure CSS animated blobs replacing WebGL particles on mobile */
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(4%, -5%) scale(1.05); }
+  66%       { transform: translate(-3%, 3%) scale(0.97); }
+}
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-5%, 4%) scale(1.04); }
+  66%       { transform: translate(4%, -3%) scale(0.98); }
+}
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(-3%, -4%) scale(1.06); }
+}
+
+.mobile-blob-1 { animation: blob-drift-1 9s ease-in-out infinite; }
+.mobile-blob-2 { animation: blob-drift-2 12s ease-in-out infinite; }
+.mobile-blob-3 { animation: blob-drift-3 7s ease-in-out infinite; }

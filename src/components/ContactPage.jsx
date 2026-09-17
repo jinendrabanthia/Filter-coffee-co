@@ -1,7 +1,21 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { Float, MeshDistortMaterial } from '@react-three/drei';
+
+// Detect mobile for skipping 3D canvas
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const handler = (e) => setIsMobile(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+  return isMobile;
+}
 
 function FloatingBlob3D() {
   return (
@@ -34,6 +48,7 @@ export default function ContactPage() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
   const [formData, setFormData] = useState({ name: '', email: '', company: '', message: '' });
+  const isMobile = useIsMobile();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -116,12 +131,29 @@ export default function ContactPage() {
 
       {/* Contact Form Section */}
       <section ref={ref} className="relative py-20 md:py-32 overflow-hidden" style={{ backgroundColor: '#1e293b' }}>
-        {/* 3D background */}
-        <div className="absolute inset-0 opacity-50 pointer-events-none">
-          <Canvas camera={{ position: [0, 0, 5] }}>
-            <FloatingBlob3D />
-          </Canvas>
-        </div>
+        {/* 3D background — desktop only; CSS gradient fallback on mobile */}
+        {isMobile ? (
+          <div className="absolute inset-0 opacity-40 pointer-events-none" aria-hidden="true">
+            <div style={{
+              position: 'absolute', top: '5%', left: '-15%',
+              width: '65%', height: '65%', borderRadius: '50%',
+              background: 'radial-gradient(circle, rgba(216,18,91,0.15) 0%, transparent 70%)',
+              filter: 'blur(50px)',
+            }} />
+            <div style={{
+              position: 'absolute', bottom: '5%', right: '-10%',
+              width: '55%', height: '55%', borderRadius: '50%',
+              background: 'radial-gradient(circle, rgba(242,63,126,0.10) 0%, transparent 70%)',
+              filter: 'blur(60px)',
+            }} />
+          </div>
+        ) : (
+          <div className="absolute inset-0 opacity-50 pointer-events-none">
+            <Canvas camera={{ position: [0, 0, 5] }} dpr={[1, 1.5]}>
+              <FloatingBlob3D />
+            </Canvas>
+          </div>
+        )}
 
         {/* Large background text */}
         <div

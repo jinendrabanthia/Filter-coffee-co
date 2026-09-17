@@ -1,7 +1,14 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float } from '@react-three/drei';
+
+// Detect touch/hover-none devices for disabling card tilt
+function useIsTouchDevice() {
+  const [isTouch, setIsTouch] = useState(false);
+  useEffect(() => {
+    setIsTouch(window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+  }, []);
+  return isTouch;
+}
 
 const services = [
   {
@@ -81,8 +88,10 @@ const services = [
 function ServiceCard({ service, index }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const cardRef = useRef(null);
+  const isTouch = useIsTouchDevice();
 
   const handleMouseMove = (e) => {
+    if (isTouch) return; // No tilt on touch devices
     const rect = cardRef.current.getBoundingClientRect();
     const x = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
     const y = -(e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
@@ -145,9 +154,10 @@ function ServiceCard({ service, index }) {
           {service.desc}
         </p>
 
-        {/* Arrow on hover */}
+        {/* Arrow — hover on desktop, always visible on mobile/touch */}
         <div
-          className="mt-6 inline-flex items-center gap-2 font-display font-bold text-xs tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="mt-6 inline-flex items-center gap-2 font-display font-bold text-xs tracking-wider uppercase
+            opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"
           style={{ color: service.accent }}
         >
           Explore <span>→</span>
@@ -194,7 +204,8 @@ export default function ServicesSection() {
         className="max-w-[1600px] mx-auto px-6 md:px-12"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+          // min(280px, 100%) ensures single-column on 375px mobile, multi-col on wider screens
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))',
           gap: '1px',
           background: 'var(--bg-surface)',
         }}

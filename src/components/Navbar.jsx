@@ -143,10 +143,10 @@ export default function Navbar() {
             </li>
           </ul>
 
-          {/* Hamburger */}
+          {/* Hamburger — min 44×44px tap target */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-1.5 p-2"
+            className="md:hidden flex flex-col gap-1.5 min-w-[44px] min-h-[44px] items-center justify-center"
             aria-label="Toggle menu"
             data-cursor="hover"
           >
@@ -165,9 +165,18 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed top-0 left-0 right-0 bottom-0 z-40 flex flex-col items-center justify-center gap-8"
+            className="fixed top-0 left-0 right-0 bottom-0 z-[55] flex flex-col items-center justify-center gap-8"
             style={{ backgroundColor: 'var(--bg-base)', paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
           >
+            {/* Visible close × button — large tap target */}
+            <button
+              onClick={() => setMenuOpen(false)}
+              className="absolute top-4 right-4 min-w-[44px] min-h-[44px] flex items-center justify-center text-2xl font-light"
+              style={{ color: 'var(--text-muted)' }}
+              aria-label="Close menu"
+            >
+              ×
+            </button>
             {navLinks.map((link, i) => (
               <motion.button
                 key={link.href}
