@@ -245,7 +245,7 @@ function ApplicationForm({ role, onClose }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-[#eef5f6]/90 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+      className="fixed inset-0 z-[60] bg-[#eef5f6]/90 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <motion.div
@@ -429,7 +429,7 @@ export default function CareersPage() {
 
       {/* 4. Openings Section */}
       <div className="w-full mx-auto px-6 md:px-12 lg:px-16 pb-24">
-        <div className="mb-6 flex justify-center md:justify-start overflow-x-auto">
+        <div className="mb-6 flex justify-center md:justify-start overflow-x-hidden">
           <SplitFlapText
             words={["CURRENT OPENINGS", "JOIN OUR TEAM", "WE ARE HIRING"]}
             flipDuration={0.12}

@@ -123,7 +123,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative w-full h-screen overflow-hidden bg-[#0a0c14]"
+      className="relative w-full min-h-[100dvh] min-h-screen overflow-hidden bg-[#0a0c14]"
       onMouseMove={handleMouseMove}
     >
       {/* ── Background image with parallax ───────────────────────────────── */}
@@ -313,7 +313,7 @@ export default function AboutSection() {
 
       {/* ── Bottom Bar ────────────────────────────────────────────────────── */}
       <motion.div
-        className="absolute bottom-0 left-0 right-0 z-30 flex items-center justify-between px-6 py-3 border-t border-white/10"
+        className="absolute bottom-0 left-0 right-0 z-30 flex flex-wrap items-center justify-between px-6 py-3 border-t border-white/10 overflow-hidden"
         style={{ backdropFilter: 'blur(12px)', backgroundColor: 'rgba(0,0,0,0.45)' }}
         initial={{ y: 40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}

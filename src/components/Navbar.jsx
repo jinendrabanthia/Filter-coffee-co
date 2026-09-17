@@ -102,12 +102,12 @@ export default function Navbar() {
             onClick={(e) => { e.preventDefault(); window.__navigateTo?.('home'); }}
           >
             <div
-              className="w-9 h-9 rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
+              className="w-10 h-10 rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
               style={{ backgroundColor: 'var(--accent-primary)' }}
             >
-              <span className="font-bold text-xs font-display leading-none" style={{ color: '#fff' }}>FCC</span>
+              <span className="font-bold text-[13px] font-display leading-none" style={{ color: '#fff' }}>FCC</span>
             </div>
-            <span className="font-display font-bold text-sm tracking-widest uppercase text-white">
+            <span className="font-display font-bold text-base tracking-widest uppercase text-white">
               Filter Coffee Co.
             </span>
           </a>
@@ -118,7 +118,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <button
                   onClick={() => handleNavClick(link.href)}
-                  className="font-display font-semibold text-xs tracking-[0.2em] uppercase transition-colors duration-300 text-white/80 hover:text-white"
+                  className="font-display font-semibold text-[13px] tracking-[0.18em] uppercase transition-colors duration-300 text-white/80 hover:text-white"
                   onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-primary)'}
                   onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
                   data-cursor="hover"
@@ -132,7 +132,7 @@ export default function Navbar() {
                 href="https://wa.me/919820710033?text=Hi%20Filter%20Coffee%20Co.%2C%20I%20want%20to%20discuss%20a%20project!"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-display font-bold text-xs px-5 py-2.5 tracking-wider uppercase transition-all duration-300"
+                className="font-display font-bold text-[13px] px-5 py-2.5 tracking-wider uppercase transition-all duration-300"
                 style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--bg-base)' }}
                 onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'var(--text-primary)'; }}
                 onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'var(--accent-primary)'; }}
@@ -166,7 +166,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
             className="fixed top-0 left-0 right-0 bottom-0 z-40 flex flex-col items-center justify-center gap-8"
-            style={{ backgroundColor: 'var(--bg-base)' }}
+            style={{ backgroundColor: 'var(--bg-base)', paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
           >
             {navLinks.map((link, i) => (
               <motion.button

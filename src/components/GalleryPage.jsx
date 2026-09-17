@@ -95,7 +95,7 @@ const galleryItems = [
 function GrainOverlay() {
   return (
     <svg
-      className="pointer-events-none fixed inset-0 z-[200] opacity-[0.035]"
+      className="pointer-events-none fixed inset-0 z-[90] opacity-[0.035]"
       style={{ width: '100%', height: '100%' }}
     >
       <filter id="grain">
@@ -185,7 +185,7 @@ function Lightbox({ item, onClose, onPrev, onNext }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.88, y: 30 }}
         transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-        className="relative max-w-5xl w-full mx-20 rounded-2xl overflow-hidden shadow-[0_60px_140px_rgba(0,0,0,0.9)]"
+        className="relative max-w-5xl w-full mx-4 md:mx-20 rounded-2xl overflow-hidden shadow-[0_60px_140px_rgba(0,0,0,0.9)]"
         onClick={(e) => e.stopPropagation()}
       >
         <img src={item.img} alt={item.title} className="w-full max-h-[75vh] object-cover" />
@@ -552,7 +552,7 @@ export default function GalleryPage() {
 
       {/* ── Filter Bar ───────────────────────────────────────────────────── */}
       <section
-        className="sticky top-[64px] z-30 border-b border-white/8 py-4 px-6 md:px-12"
+        className="sticky top-[68px] z-30 border-b border-white/8 py-4 px-6 md:px-12"
         style={{ backgroundColor: 'rgba(7,9,15,0.96)', backdropFilter: 'blur(20px)' }}
       >
         <div className="flex items-center gap-3 overflow-x-auto">
@@ -563,7 +563,7 @@ export default function GalleryPage() {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 whileTap={{ scale: 0.93 }}
-                className="relative flex-shrink-0 font-display font-bold text-xs tracking-widest uppercase px-5 py-2 rounded-full transition-colors duration-300 overflow-hidden"
+                className="relative flex-shrink-0 font-display font-bold text-[13px] tracking-widest uppercase px-5 py-2.5 rounded-full transition-colors duration-300 overflow-hidden"
                 style={{
                   backgroundColor: active ? '#c8a96e' : 'rgba(255,255,255,0.04)',
                   color: active ? '#07090f' : 'rgba(255,255,255,0.45)',
@@ -582,7 +582,7 @@ export default function GalleryPage() {
               </motion.button>
             );
           })}
-          <span className="ml-auto flex-shrink-0 font-body text-xs text-white/25">
+          <span className="ml-auto flex-shrink-0 font-body text-[13px] text-white/25">
             {filteredItems.length} work{filteredItems.length !== 1 ? 's' : ''}
           </span>
         </div>

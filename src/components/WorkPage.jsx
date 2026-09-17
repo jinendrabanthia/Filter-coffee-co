@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 
 const placeholders = [
-  { id: 1, ratio: '4/3', rotate: 1.5, label: 'Brand Campaign', tag: 'Digital Marketing', span: 'col-span-2' },
+  { id: 1, ratio: '4/3', rotate: 1.5, label: 'Brand Campaign', tag: 'Digital Marketing', span: 'md:col-span-2' },
   { id: 2, ratio: '1/1', rotate: -1, label: 'Social Content', tag: 'Social Media', span: '' },
   { id: 3, ratio: '9/16', rotate: 2, label: 'Reels Production', tag: 'Production', span: '' },
-  { id: 4, ratio: '16/9', rotate: -0.5, label: 'Influencer Collab', tag: 'Influencer Marketing', span: 'col-span-2' },
+  { id: 4, ratio: '16/9', rotate: -0.5, label: 'Influencer Collab', tag: 'Influencer Marketing', span: 'md:col-span-2' },
   { id: 5, ratio: '1/1', rotate: 1, label: 'Event Coverage', tag: 'Events', span: '' },
   { id: 6, ratio: '4/3', rotate: -1.5, label: 'Ad Creative', tag: 'Ads', span: '' },
   { id: 7, ratio: '3/4', rotate: 2.5, label: 'PR Launch', tag: 'PR', span: '' },
@@ -121,12 +121,21 @@ export default function WorkPage() {
       <section className="relative py-20 md:py-32 overflow-hidden" style={{ backgroundColor: 'var(--bg-base)' }}>
         <div className="max-w-[1600px] mx-auto px-6 md:px-12">
           <div
-            className="grid gap-3 md:gap-4"
+            className="work-grid grid gap-3 md:gap-4"
             style={{
-              gridTemplateColumns: 'repeat(4, 1fr)',
+              gridTemplateColumns: 'repeat(1, 1fr)',
               gridAutoRows: 'auto',
             }}
           >
+            {/* Responsive grid via media queries */}
+            <style>{`
+              @media (min-width: 768px) {
+                .work-grid { grid-template-columns: repeat(2, 1fr) !important; }
+              }
+              @media (min-width: 1024px) {
+                .work-grid { grid-template-columns: repeat(4, 1fr) !important; }
+              }
+            `}</style>
             {placeholders.map((item, i) => (
               <PlaceholderBlock key={item.id} item={item} index={i} />
             ))}

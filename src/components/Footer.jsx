@@ -62,7 +62,7 @@ export default function Footer() {
               className="flex items-center gap-3 mb-4"
             >
               <div className="w-10 h-10 flex items-center justify-center" style={{ backgroundColor: 'var(--bg-base)' }}>
-                <span className="font-display font-black text-sm leading-none" style={{ color: 'var(--accent-primary)' }}>FC</span>
+                <span className="font-display font-black text-sm leading-none" style={{ color: 'var(--accent-primary)' }}>FCC</span>
               </div>
               <span className="font-display font-black text-xl uppercase tracking-widest" style={{ color: 'var(--bg-base)' }}>
                 Filter Coffee Co.
@@ -223,7 +223,7 @@ export default function Footer() {
             <span>·</span>
             <a
               href="mailto:jinendra.banthia.iter@gmail.com"
-              className="transition-colors"
+              className="transition-colors overflow-hidden text-ellipsis"
               style={{ color: 'rgba(17,17,16,0.4)' }}
               onMouseEnter={e => e.currentTarget.style.color = 'rgba(17,17,16,0.7)'}
               onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.4)'}

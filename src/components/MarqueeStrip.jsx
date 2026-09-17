@@ -18,11 +18,11 @@ export default function MarqueeStrip() {
 
   return (
     <div
-      className="relative overflow-hidden py-5 -rotate-1 my-0 z-10"
+      className="group relative overflow-hidden py-5 -rotate-1 my-0 z-10 -mx-1 cursor-default"
       style={{ backgroundColor: 'var(--accent-primary)' }}
     >
       <div className="flex whitespace-nowrap">
-        <div className="marquee-track">
+        <div className="marquee-track group-hover:[animation-play-state:paused]">
           {[...Array(3)].map((_, i) => (
             <span
               key={i}

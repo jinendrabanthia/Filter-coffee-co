@@ -3,7 +3,7 @@ import gsap from 'gsap';
 
 export default function ServicesMarquee({ services, activeServiceIndex, onServiceClick }) {
   return (
-    <div className="absolute right-0 top-0 w-[300px] md:w-[400px] h-full overflow-hidden flex flex-col justify-center items-end z-10 pointer-events-auto">
+    <div className="absolute right-0 top-0 w-[180px] md:w-[300px] lg:w-[400px] h-full overflow-hidden flex flex-col justify-center items-end z-10 pointer-events-auto">
       <ul className="flex flex-col items-end pr-8 md:pr-12 m-0 p-0">
         {services.map((service, i) => (
           <li 
