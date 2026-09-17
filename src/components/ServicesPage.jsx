@@ -3,12 +3,12 @@ import Services3DGallery from './Services3DGallery';
 import ServicesMarquee from './ServicesMarquee';
 
 const services = [
-  { id: '01', title: 'Digital Marketing', face: 'Front', bg: '#0891b2', text: '#eef5f6' },
+  { id: '01', title: 'Digital Marketing', face: 'Front', bg: '#D8125B', text: '#eef5f6' },
   { id: '02', title: 'Social Media', face: 'Back', bg: '#dce7e9', text: '#1e293b' },
-  { id: '03', title: 'Production', face: 'Right', bg: '#0ea5e9', text: '#eef5f6' },
-  { id: '04', title: 'Influencer', face: 'Left', bg: '#c5d8da', text: '#0ea5e9' },
+  { id: '03', title: 'Production', face: 'Right', bg: '#F23F7E', text: '#eef5f6' },
+  { id: '04', title: 'Influencer', face: 'Left', bg: '#c5d8da', text: '#F23F7E' },
   { id: '05', title: 'Content', face: 'Top', bg: '#1e293b', text: '#eef5f6' },
-  { id: '06', title: 'Ads', face: 'Bottom', bg: '#0891b2', text: '#eef5f6' },
+  { id: '06', title: 'Ads', face: 'Bottom', bg: '#D8125B', text: '#eef5f6' },
 ];
 
 export default function ServicesPage() {

@@ -8,7 +8,7 @@ const services = [
     id: '01',
     title: 'Digital Marketing',
     desc: 'Full-funnel campaigns that actually convert. No fluff.',
-    bg: '#0891b2',          // accent-primary
+    bg: '#D8125B',          // accent-primary
     text: '#eef5f6',
     accent: '#eef5f6',
   },
@@ -18,13 +18,13 @@ const services = [
     desc: 'Content that stops thumbs. Growth that compounds.',
     bg: '#dce7e9',          // bg-surface
     text: '#1e293b',
-    accent: '#0891b2',
+    accent: '#D8125B',
   },
   {
     id: '03',
     title: 'Production',
     desc: 'Shoots, reels, campaigns. Premium quality, on budget.',
-    bg: '#0ea5e9',          // accent-secondary (teal)
+    bg: '#F23F7E',          // accent-secondary (teal)
     text: '#eef5f6',
     accent: '#eef5f6',
   },
@@ -33,7 +33,7 @@ const services = [
     title: 'Influencer Marketing',
     desc: 'Right voices. Real audiences. Authentic reach.',
     bg: '#c5d8da',          // deep teal-black
-    text: '#0ea5e9',
+    text: '#F23F7E',
     accent: '#1e293b',
   },
   {
@@ -42,13 +42,13 @@ const services = [
     desc: 'Copy that bites. Visuals that slap. Stories that sell.',
     bg: '#1e293b',          // warm off-white
     text: '#eef5f6',
-    accent: '#0891b2',
+    accent: '#D8125B',
   },
   {
     id: '06',
     title: 'Ads',
     desc: 'Meta. Google. YouTube. Every rupee working overtime.',
-    bg: '#0891b2',
+    bg: '#D8125B',
     text: '#eef5f6',
     accent: '#eef5f6',
   },
@@ -58,7 +58,7 @@ const services = [
     desc: 'Branding, design, identity. Loud and unforgettable.',
     bg: '#dce7e9',
     text: '#1e293b',
-    accent: '#0ea5e9',
+    accent: '#F23F7E',
   },
   {
     id: '08',
@@ -73,7 +73,7 @@ const services = [
     title: 'PR',
     desc: 'Press that sticks. Narratives that spread. Clout that lasts.',
     bg: '#c5d8da',
-    text: '#0ea5e9',
+    text: '#F23F7E',
     accent: '#1e293b',
   },
 ];

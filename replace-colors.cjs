@@ -4,32 +4,15 @@ const path = require('path');
 const srcDir = path.join(__dirname, 'src');
 
 const replacements = {
-  // Blacks/Dark colors -> Hazy light cyan
-  '#111110': '#eef5f6',
-  '#1c1c1a': '#dce7e9',
-  '#0d1a18': '#c5d8da',
-  '#0d0d0c': '#eef5f6',
-  '#0A0A0A': '#eef5f6',
-  '#0a0a0a': '#eef5f6',
-  '#1C1C1C': '#dce7e9',
-  '#1c1c1c': '#dce7e9',
+  // Current Accents (Cyan/Blue) -> Fuchsia
+  '#0891b2': '#D8125B',
+  '#0891B2': '#D8125B',
+  '#0ea5e9': '#F23F7E',
+  '#0EA5E9': '#F23F7E',
   
-  // Neon Orange -> Cyan
-  '#ff7a45': '#0891b2',
-  '#FF7A45': '#0891b2',
-  
-  // Neon Teal -> Sky Blue
-  '#2dd4bf': '#0ea5e9',
-  '#2DD4BF': '#0ea5e9',
-  
-  // Cream/White -> Dark Slate Gray
-  '#f2ede8': '#1e293b',
-  '#F2EDE8': '#1e293b',
-  '#F7F4E3': '#1e293b',
-  '#f7f4e3': '#1e293b',
-  
-  // Muted Gray -> Muted Slate
-  '#888880': '#475569',
+  // Replace residual RGBA values in index.css (old orange/teal)
+  'rgba\\(255, 122, 69,': 'rgba(216, 18, 91,',
+  'rgba\\(45, 212, 191,': 'rgba(242, 63, 126,'
 };
 
 function processDirectory(dir) {

@@ -5,7 +5,7 @@ export default function Error500Page() {
     <div className="min-h-screen bg-[#eef5f6] flex flex-col items-center justify-center relative overflow-hidden px-6">
       {/* Background Text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5">
-        <span className="font-display font-black text-[#0891b2] text-[30vw] tracking-tighter">
+        <span className="font-display font-black text-[#D8125B] text-[30vw] tracking-tighter">
           500
         </span>
       </div>
@@ -14,7 +14,7 @@ export default function Error500Page() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-display font-bold text-xs tracking-widest uppercase text-[#0891b2] mb-4"
+          className="font-display font-bold text-xs tracking-widest uppercase text-[#D8125B] mb-4"
         >
           ✦ Server Error
         </motion.p>
@@ -42,7 +42,7 @@ export default function Error500Page() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
           href="#/"
-          className="inline-block bg-[#0891b2] text-[#eef5f6] font-display font-bold text-sm px-8 py-4 tracking-wider uppercase hover:bg-white transition-colors duration-300"
+          className="inline-block bg-[#D8125B] text-[#eef5f6] font-display font-bold text-sm px-8 py-4 tracking-wider uppercase hover:bg-white transition-colors duration-300"
           data-cursor="hover"
         >
           Return Home

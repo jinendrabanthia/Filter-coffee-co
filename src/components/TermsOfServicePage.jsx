@@ -14,7 +14,7 @@ export default function TermsOfServicePage() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-display font-bold text-xs tracking-widest uppercase text-[#0ea5e9] mb-4"
+          className="font-display font-bold text-xs tracking-widest uppercase text-[#F23F7E] mb-4"
         >
           ✦ Legal
         </motion.p>

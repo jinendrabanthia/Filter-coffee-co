@@ -9,13 +9,13 @@ function FloatingBlob3D() {
       <Float speed={1.5} rotationIntensity={0.3} floatIntensity={2}>
         <mesh position={[-2, 0, 0]}>
           <sphereGeometry args={[1, 32, 32]} />
-          <MeshDistortMaterial color="#0891b2" distort={0.5} speed={3} roughness={0.2} metalness={0.4} opacity={0.18} transparent />
+          <MeshDistortMaterial color="#D8125B" distort={0.5} speed={3} roughness={0.2} metalness={0.4} opacity={0.18} transparent />
         </mesh>
       </Float>
       <Float speed={2} rotationIntensity={0.5} floatIntensity={1.5}>
         <mesh position={[2.5, 0.5, -1]}>
           <torusGeometry args={[0.8, 0.25, 16, 60]} />
-          <meshStandardMaterial color="#0ea5e9" roughness={0.3} metalness={0.5} opacity={0.25} transparent />
+          <meshStandardMaterial color="#F23F7E" roughness={0.3} metalness={0.5} opacity={0.25} transparent />
         </mesh>
       </Float>
       <Float speed={1.2} floatIntensity={1}>
@@ -25,7 +25,7 @@ function FloatingBlob3D() {
         </mesh>
       </Float>
       <ambientLight intensity={0.5} />
-      <pointLight position={[3, 3, 3]} color="#0891b2" intensity={1} />
+      <pointLight position={[3, 3, 3]} color="#D8125B" intensity={1} />
     </>
   );
 }
@@ -94,7 +94,7 @@ export default function ContactPage() {
               Noise
               <span
                 className="absolute left-0 right-0 -z-10"
-                style={{ height: '35%', bottom: '10%', backgroundColor: '#0891b2', opacity: 0.75 }}
+                style={{ height: '35%', bottom: '10%', backgroundColor: '#D8125B', opacity: 0.75 }}
               />
             </span>
           </motion.h1>
@@ -111,7 +111,7 @@ export default function ContactPage() {
         </div>
 
         {/* Bottom accent */}
-        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(to right, transparent, #0891b2, transparent)' }} />
+        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(to right, transparent, #D8125B, transparent)' }} />
       </section>
 
       {/* Contact Form Section */}
@@ -156,7 +156,7 @@ export default function ContactPage() {
                 Ready to
                 <br />
                 Start{' '}
-                <span style={{ color: '#0891b2' }}>Something?</span>
+                <span style={{ color: '#D8125B' }}>Something?</span>
               </motion.h2>
               <motion.p variants={itemVariants} className="font-body text-lg leading-relaxed mb-10 max-w-md" style={{ color: '#dce7e9' }}>
                 Drop us a message and we'll get back to you faster than your morning filter coffee brews.
@@ -170,7 +170,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 font-display font-bold text-sm tracking-wider uppercase transition-colors duration-300"
                   style={{ color: '#eef5f6' }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#0891b2'}
+                  onMouseEnter={e => e.currentTarget.style.color = '#D8125B'}
                   onMouseLeave={e => e.currentTarget.style.color = '#eef5f6'}
                   data-cursor="hover"
                 >
@@ -183,7 +183,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 font-display font-bold text-sm tracking-wider uppercase transition-colors duration-300"
                   style={{ color: '#eef5f6' }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#0891b2'}
+                  onMouseEnter={e => e.currentTarget.style.color = '#D8125B'}
                   onMouseLeave={e => e.currentTarget.style.color = '#eef5f6'}
                   data-cursor="hover"
                 >
@@ -220,7 +220,7 @@ export default function ContactPage() {
                         borderBottom: '2px solid rgba(17,17,16,0.3)',
                         color: '#eef5f6',
                       }}
-                      onFocus={e => e.currentTarget.style.borderBottomColor = '#0891b2'}
+                      onFocus={e => e.currentTarget.style.borderBottomColor = '#D8125B'}
                       onBlur={e => e.currentTarget.style.borderBottomColor = 'rgba(17,17,16,0.3)'}
                     />
                   </div>
@@ -241,7 +241,7 @@ export default function ContactPage() {
                       borderBottom: '2px solid rgba(17,17,16,0.3)',
                       color: '#eef5f6',
                     }}
-                    onFocus={e => e.currentTarget.style.borderBottomColor = '#0891b2'}
+                    onFocus={e => e.currentTarget.style.borderBottomColor = '#D8125B'}
                     onBlur={e => e.currentTarget.style.borderBottomColor = 'rgba(17,17,16,0.3)'}
                   />
                 </div>
@@ -252,14 +252,14 @@ export default function ContactPage() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="mt-4 w-full font-display font-black text-sm tracking-wider uppercase py-5 flex items-center justify-center gap-3 transition-all duration-300"
-                  style={{ backgroundColor: '#eef5f6', color: '#0891b2' }}
+                  style={{ backgroundColor: '#eef5f6', color: '#D8125B' }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.backgroundColor = '#0891b2';
+                    e.currentTarget.style.backgroundColor = '#D8125B';
                     e.currentTarget.style.color = '#eef5f6';
                   }}
                   onMouseLeave={e => {
                     e.currentTarget.style.backgroundColor = '#eef5f6';
-                    e.currentTarget.style.color = '#0891b2';
+                    e.currentTarget.style.color = '#D8125B';
                   }}
                   data-cursor="hover"
                 >

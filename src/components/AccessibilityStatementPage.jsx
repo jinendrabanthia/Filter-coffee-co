@@ -5,7 +5,7 @@ export default function AccessibilityStatementPage() {
     <div className="min-h-screen bg-[#eef5f6] text-[#1e293b] pt-32 pb-20 px-6 md:px-12 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-center">
-        <span className="font-display font-black text-[#0891b2] text-[18vw] whitespace-nowrap -rotate-6">
+        <span className="font-display font-black text-[#D8125B] text-[18vw] whitespace-nowrap -rotate-6">
           ACCESSIBILITY
         </span>
       </div>
@@ -14,7 +14,7 @@ export default function AccessibilityStatementPage() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-display font-bold text-xs tracking-widest uppercase text-[#0891b2] mb-4"
+          className="font-display font-bold text-xs tracking-widest uppercase text-[#D8125B] mb-4"
         >
           ✦ Commitment
         </motion.p>
@@ -40,27 +40,27 @@ export default function AccessibilityStatementPage() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-display font-bold text-[#0891b2] mb-4">Conformance Status</h2>
+            <h2 className="text-2xl font-display font-bold text-[#D8125B] mb-4">Conformance Status</h2>
             <p>
               The Web Content Accessibility Guidelines (WCAG) defines requirements for designers and developers to improve accessibility for people with disabilities. We strive to be partially conformant with WCAG 2.1 level AA. Partially conformant means that some parts of the content may not fully conform to the accessibility standard.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-display font-bold text-[#0891b2] mb-4">Feedback</h2>
+            <h2 className="text-2xl font-display font-bold text-[#D8125B] mb-4">Feedback</h2>
             <p>
               We welcome your feedback on the accessibility of Filter Coffee Co.'s website. Please let us know if you encounter accessibility barriers:
             </p>
             <ul className="list-disc pl-6 mt-4 space-y-2">
               <li>
                 E-mail:{' '}
-                <a href="mailto:hello@filtercoffeeco.com" className="text-[#0891b2] hover:underline" data-cursor="hover">
+                <a href="mailto:hello@filtercoffeeco.com" className="text-[#D8125B] hover:underline" data-cursor="hover">
                   hello@filtercoffeeco.com
                 </a>
               </li>
               <li>
                 WhatsApp:{' '}
-                <a href="https://wa.me/919820710033" target="_blank" rel="noopener noreferrer" className="text-[#0891b2] hover:underline" data-cursor="hover">
+                <a href="https://wa.me/919820710033" target="_blank" rel="noopener noreferrer" className="text-[#D8125B] hover:underline" data-cursor="hover">
                   +91 9820710033
                 </a>
               </li>
