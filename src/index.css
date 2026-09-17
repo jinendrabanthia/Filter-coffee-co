@@ -3,8 +3,8 @@
 /* ===================== FCC DESIGN SYSTEM ===================== */
 @theme {
   /* New palette tokens */
-  --color-fcc-orange:   #0891b2;
-  --color-fcc-teal:     #0ea5e9;
+  --color-fcc-orange:   #D8125B;
+  --color-fcc-teal:     #F23F7E;
   --color-fcc-black:    #eef5f6;
   --color-fcc-surface:  #dce7e9;
   --color-fcc-cream:    #1e293b;
@@ -22,16 +22,16 @@
   --bg-surface: #dce7e9;
 
   /* Accents */
-  --accent-primary:   #0891b2;
-  --accent-secondary: #0ea5e9;
+  --accent-primary:   #D8125B;
+  --accent-secondary: #F23F7E;
 
   /* Text */
   --text-primary: #1e293b;
   --text-muted:   #475569;
 
   /* Glow auras */
-  --accent-glow-orange: rgba(255, 122, 69, 0.25);
-  --accent-glow-teal:   rgba(45, 212, 191, 0.20);
+  --accent-glow-orange: rgba(216, 18, 91, 0.25);
+  --accent-glow-teal:   rgba(242, 63, 126, 0.20);
 
   /* Legacy aliases (for gradual migration) */
   --fcc-black:   var(--bg-base);
@@ -83,7 +83,7 @@ body {
 .cursor-ring {
   width: 40px;
   height: 40px;
-  border: 1.5px solid rgba(255, 122, 69, 0.6);
+  border: 1.5px solid rgba(216, 18, 91, 0.6);
   border-radius: 50%;
   position: fixed;
   top: 0;
@@ -103,7 +103,7 @@ body {
 .cursor-ring.hovered {
   width: 60px;
   height: 60px;
-  border-color: rgba(45, 212, 191, 0.5);
+  border-color: rgba(242, 63, 126, 0.5);
 }
 
 /* ===================== GRAIN OVERLAY ===================== */
@@ -255,7 +255,7 @@ body {
 
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 20px var(--accent-glow-orange); }
-  50%       { box-shadow: 0 0 60px rgba(255, 122, 69, 0.6); }
+  50%       { box-shadow: 0 0 60px rgba(216, 18, 91, 0.6); }
 }
 
 .animate-float { animation: float-bob 5s ease-in-out infinite; }
@@ -267,8 +267,8 @@ body {
 /* ===================== PLACEHOLDER BLOCKS ===================== */
 .placeholder-block {
   background: rgba(28, 28, 26, 0.65);
-  border: 1px dashed rgba(255, 122, 69, 0.25);
-  box-shadow: 0 0 30px rgba(255, 122, 69, 0.06);
+  border: 1px dashed rgba(216, 18, 91, 0.25);
+  box-shadow: 0 0 30px rgba(216, 18, 91, 0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -279,9 +279,9 @@ body {
 }
 
 .placeholder-block:hover {
-  border-color: rgba(255, 122, 69, 0.6);
+  border-color: rgba(216, 18, 91, 0.6);
   background: rgba(28, 28, 26, 0.85);
-  box-shadow: 0 0 60px rgba(255, 122, 69, 0.18), 0 0 20px rgba(45, 212, 191, 0.08);
+  box-shadow: 0 0 60px rgba(216, 18, 91, 0.18), 0 0 20px rgba(242, 63, 126, 0.08);
 }
 
 /* ===================== MOBILE REDUCTIONS ===================== */

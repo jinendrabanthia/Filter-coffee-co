@@ -213,7 +213,7 @@ function Cubie({ position, textures, onClick }) {
           color="#111111"
           roughness={0.3}
           metalness={0.3}
-          emissive="#0891b2"
+          emissive="#D8125B"
           emissiveIntensity={0}
         />
       </mesh>
@@ -443,7 +443,7 @@ export default function Services3DGallery({ targetFace, servicesData = [] }) {
       <Canvas camera={{ position: [0, 0, 7.5], fov: 40 }}>
         <ambientLight intensity={0.8} />
         <directionalLight position={[10, 10, 10]} intensity={1.5} castShadow />
-        <directionalLight position={[-5, -5, 5]} intensity={0.4} color="#0891b2" />
+        <directionalLight position={[-5, -5, 5]} intensity={0.4} color="#D8125B" />
         <pointLight position={[0, 5, 0]} intensity={0.5} color="#FF3B00" />
         <Environment preset="city" />
 

@@ -5,7 +5,7 @@ export default function ThankYouPage() {
     <div className="min-h-screen bg-[#eef5f6] flex flex-col items-center justify-center relative overflow-hidden px-6">
       {/* Background Text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.02]">
-        <span className="font-display font-black text-[#0891b2] text-[25vw] tracking-tighter whitespace-nowrap">
+        <span className="font-display font-black text-[#D8125B] text-[25vw] tracking-tighter whitespace-nowrap">
           SUCCESS
         </span>
       </div>
@@ -15,7 +15,7 @@ export default function ThankYouPage() {
           initial={{ scale: 0, rotate: -180 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 200, damping: 20 }}
-          className="w-20 h-20 bg-[#0891b2] rounded-full mx-auto mb-8 flex items-center justify-center shadow-[0_0_50px_rgba(255,208,0,0.3)]"
+          className="w-20 h-20 bg-[#D8125B] rounded-full mx-auto mb-8 flex items-center justify-center shadow-[0_0_50px_rgba(255,208,0,0.3)]"
         >
           <svg className="w-10 h-10 text-[#eef5f6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
@@ -28,7 +28,7 @@ export default function ThankYouPage() {
           transition={{ delay: 0.1 }}
           className="text-[#1e293b] font-display font-black uppercase text-4xl md:text-6xl tracking-tight mb-6"
         >
-          Message <span className="text-[#0891b2]">Received</span>
+          Message <span className="text-[#D8125B]">Received</span>
         </motion.h1>
 
         <motion.p
@@ -45,7 +45,7 @@ export default function ThankYouPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
           href="#/"
-          className="inline-block border border-[#0891b2] text-[#0891b2] font-display font-bold text-sm px-8 py-4 tracking-wider uppercase hover:bg-[#0891b2] hover:text-[#eef5f6] transition-colors duration-300"
+          className="inline-block border border-[#D8125B] text-[#D8125B] font-display font-bold text-sm px-8 py-4 tracking-wider uppercase hover:bg-[#D8125B] hover:text-[#eef5f6] transition-colors duration-300"
           data-cursor="hover"
         >
           Return Home

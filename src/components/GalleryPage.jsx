@@ -17,7 +17,7 @@ const galleryItems = [
     img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=85',
     title: 'Morning Ritual Series', client: 'NovaBrew', year: '2024',
     span: 'col-span-1 row-span-1',
-    accent: '#0891b2',
+    accent: '#D8125B',
   },
   {
     id: 3, category: 'Production',
@@ -52,7 +52,7 @@ const galleryItems = [
     img: 'https://images.unsplash.com/photo-1498804103079-a6351b050096?w=800&q=85',
     title: 'Latte Art Reels', client: 'TerraCafe', year: '2023',
     span: 'col-span-1 row-span-1',
-    accent: '#0891b2',
+    accent: '#D8125B',
   },
   {
     id: 8, category: 'Production',
@@ -87,7 +87,7 @@ const galleryItems = [
     img: 'https://images.unsplash.com/photo-1516743619420-154b70a65fea?w=800&q=85',
     title: 'Café Culture Content', client: 'PulseWear x Brew', year: '2024',
     span: 'col-span-2 row-span-1',
-    accent: '#0891b2',
+    accent: '#D8125B',
   },
 ];
 

@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import SplitFlapText from './SplitFlapText';
 
 const openRoles = [
   {
@@ -65,18 +66,18 @@ function RoleRow({ role, onApply }) {
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-20">
           <div className="flex items-center gap-4">
-            <h3 className="font-display font-black text-[#1e293b] uppercase text-2xl md:text-4xl lg:text-5xl group-hover:text-[#0891b2] transition-colors duration-300 tracking-tighter">
+            <h3 className="font-display font-black text-[#1e293b] uppercase text-2xl md:text-4xl lg:text-5xl group-hover:text-[#D8125B] transition-colors duration-300 tracking-tighter">
               {role.title}
             </h3>
             {/* Red dot right next to title */}
             <div className={`w-3 h-3 rounded-full bg-[#ef4444] shadow-[0_0_10px_rgba(239,68,68,0.6)] transition-transform duration-300 ${expanded ? 'scale-125' : 'group-hover:scale-125'}`} />
           </div>
           
-          <div className="flex items-center gap-2 md:gap-3 flex-wrap">
-            <span className="font-body text-[10px] tracking-wide capitalize border border-[#1e293b] rounded-full px-3 py-1 text-[#1e293b]">
+          <div className="flex items-center gap-4 md:gap-5 flex-wrap">
+            <span className="font-body text-[10px] tracking-widest uppercase font-bold px-4 py-1.5 text-[#2C2E39]" style={{ backgroundColor: '#D8125B' }}>
               {role.type.toLowerCase()}
             </span>
-            <span className="font-body text-[10px] tracking-wide capitalize border border-[#1e293b] rounded-full px-3 py-1 text-[#1e293b]">
+            <span className="font-body text-[10px] tracking-widest uppercase font-bold px-4 py-1.5 text-[#2C2E39]" style={{ backgroundColor: '#D8125B' }}>
               {role.location.toLowerCase()}
             </span>
           </div>
@@ -123,13 +124,13 @@ function RoleRow({ role, onApply }) {
                 {role.description}
               </p>
               <div className="mb-8">
-                <p className="font-display font-bold text-xs tracking-widest uppercase text-[#0891b2] mb-4">
+                <p className="font-display font-bold text-xs tracking-widest uppercase text-[#D8125B] mb-4">
                   What we're looking for:
                 </p>
                 <ul className="flex flex-col gap-3">
                   {role.requirements.map((req) => (
                     <li key={req} className="flex items-start gap-3 font-body text-base text-[#1e293b]">
-                      <span className="text-[#0891b2] mt-0.5 flex-shrink-0">✦</span>
+                      <span className="text-[#D8125B] mt-0.5 flex-shrink-0">✦</span>
                       {req}
                     </li>
                   ))}
@@ -139,7 +140,7 @@ function RoleRow({ role, onApply }) {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onApply(role)}
-                className="bg-[#0891b2] text-[#eef5f6] font-display font-black text-xs tracking-widest uppercase px-8 py-4 hover:bg-[#0ea5e9] hover:text-white transition-colors duration-300 rounded shadow-[4px_4px_0_#1e293b]"
+                className="bg-[#D8125B] text-[#eef5f6] font-display font-black text-xs tracking-widest uppercase px-8 py-4 hover:bg-[#F23F7E] hover:text-white transition-colors duration-300 rounded shadow-[4px_4px_0_#1e293b]"
                 data-cursor="hover"
               >
                 Apply for This Role →
@@ -252,10 +253,10 @@ function ApplicationForm({ role, onClose }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 40 }}
         transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-        className="bg-[#1e293b] w-full max-w-4xl max-h-[90vh] overflow-y-auto relative border-4 border-[#0891b2] shadow-[12px_12px_0_#0891b2]"
+        className="bg-[#1e293b] w-full max-w-4xl max-h-[90vh] overflow-y-auto relative border-4 border-[#D8125B] shadow-[12px_12px_0_#D8125B]"
       >
         {/* Form header */}
-        <div className="bg-[#0891b2] px-8 py-6 flex items-start justify-between">
+        <div className="bg-[#D8125B] px-8 py-6 flex items-start justify-between">
           <div>
             <p className="font-display font-bold text-[10px] tracking-widest uppercase text-[#eef5f6]/50 mb-1">
               Applying for
@@ -317,7 +318,7 @@ function ApplicationForm({ role, onClose }) {
               <span className="font-body text-[11px] text-[#94a3b8]/60">PDF, DOC or DOCX — Max 5MB</span>
             </button>
           </div>
-          <motion.button type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full bg-[#eef5f6] text-[#0891b2] font-display font-black text-sm tracking-widest uppercase py-5 flex items-center justify-center gap-3 hover:bg-[#0891b2] hover:text-[#eef5f6] transition-all duration-300 mt-2" data-cursor="hover">
+          <motion.button type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full bg-[#eef5f6] text-[#D8125B] font-display font-black text-sm tracking-widest uppercase py-5 flex items-center justify-center gap-3 hover:bg-[#D8125B] hover:text-[#eef5f6] transition-all duration-300 mt-2" data-cursor="hover">
             <span>Send Application via WhatsApp</span><span>📲</span>
           </motion.button>
         </form>
@@ -428,17 +429,22 @@ export default function CareersPage() {
 
       {/* 4. Openings Section */}
       <div className="w-full mx-auto px-6 md:px-12 lg:px-16 pb-24">
-        <div className="mb-6 flex justify-center md:justify-start">
-          <h2 
-            className="font-display font-black uppercase tracking-tighter text-transparent break-words w-full text-center md:text-left"
-            style={{ 
-              fontSize: 'clamp(3.5rem, 8vw, 7rem)', 
-              WebkitTextStroke: '1.5px #1e293b',
-              lineHeight: '0.9',
-            }}
-          >
-            CURRENT OPENINGS
-          </h2>
+        <div className="mb-6 flex justify-center md:justify-start overflow-x-auto">
+          <SplitFlapText
+            words={["CURRENT OPENINGS", "JOIN OUR TEAM", "WE ARE HIRING"]}
+            flipDuration={0.12}
+            stagger={0.06}
+            cycleDelay={2400}
+            charset="alpha"
+            flipsPerChar={8}
+            tileColor="#1e293b"
+            textColor="#eef5f6"
+            tileRadius={6}
+            gap={4}
+            fontSize="clamp(3.5rem, 8vw, 7rem)"
+            loop
+            padTo={16}
+          />
         </div>
 
         <div className="border-t-[3px] border-[#1e293b]">
@@ -452,7 +458,7 @@ export default function CareersPage() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 bg-[#1e293b] p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 rounded-lg shadow-[6px_6px_0_#0891b2]"
+          className="mt-16 bg-[#1e293b] p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 rounded-lg shadow-[6px_6px_0_#D8125B]"
         >
           <div>
             <h3 className="font-display font-black text-[#eef5f6] uppercase text-2xl md:text-4xl mb-2 tracking-tighter" style={{ letterSpacing: '-0.02em' }}>
@@ -464,7 +470,7 @@ export default function CareersPage() {
           </div>
           <button
             onClick={() => { setSelectedRole({ title: 'General Application' }); setShowForm(true); }}
-            className="flex-shrink-0 bg-[#14b8a6] text-[#1e293b] font-display font-black text-xs tracking-widest uppercase px-8 py-4 hover:bg-[#eef5f6] transition-all duration-300 shadow-[3px_3px_0_#eef5f6] hover:translate-y-1 hover:shadow-none"
+            className="flex-shrink-0 bg-[#D8125B] text-[#eef5f6] font-display font-black text-xs tracking-widest uppercase px-8 py-4 hover:bg-[#eef5f6] hover:text-[#D8125B] transition-all duration-300 shadow-[3px_3px_0_#eef5f6] hover:translate-y-1 hover:shadow-none"
             data-cursor="hover"
           >
             General Application →

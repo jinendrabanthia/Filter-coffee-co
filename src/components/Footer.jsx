@@ -81,7 +81,7 @@ export default function Footer() {
             className="inline-flex items-center gap-4 font-display font-black text-sm tracking-widest uppercase px-8 py-5 transition-colors duration-300 group"
             style={{ backgroundColor: 'var(--bg-base)', color: 'var(--accent-primary)' }}
             onMouseEnter={e => {
-              e.currentTarget.style.backgroundColor = '#0ea5e9';
+              e.currentTarget.style.backgroundColor = '#F23F7E';
               e.currentTarget.style.color = '#eef5f6';
             }}
             onMouseLeave={e => {

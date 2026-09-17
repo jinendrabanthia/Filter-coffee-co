@@ -99,7 +99,7 @@ export default function WorkPage() {
             style={{ fontSize: 'clamp(2.5rem, 7vw, 8rem)', letterSpacing: '-0.03em', color: '#eef5f6' }}
           >
             Our{' '}
-            <span style={{ WebkitTextStroke: '2px #0891b2', color: 'transparent' }}>Work</span>
+            <span style={{ WebkitTextStroke: '2px #D8125B', color: 'transparent' }}>Work</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -114,7 +114,7 @@ export default function WorkPage() {
         </div>
 
         {/* Bottom accent */}
-        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(to right, transparent, #0891b2, transparent)' }} />
+        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(to right, transparent, #D8125B, transparent)' }} />
       </section>
 
       {/* Work Grid */}
