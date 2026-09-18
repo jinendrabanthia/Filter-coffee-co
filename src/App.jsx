@@ -19,6 +19,173 @@ import AccessibilityStatementPage from './components/AccessibilityStatementPage'
 import MaintenancePage from './components/MaintenancePage';
 import Error500Page from './components/Error500Page';
 import ThankYouPage from './components/ThankYouPage';
+import ServiceDetailPage from './components/ServiceDetailPage';
+
+// ─── Service detail data ──────────────────────────────────────────────────────
+const SERVICE_DATA = {
+  'digital-marketing': {
+    id: '01', title: 'Digital Marketing', face: 'Front',
+    accent: '#D8125B',
+    slug: 'digital-marketing',
+    description: 'Data-driven strategies that amplify your reach, engage your audience, and deliver measurable ROI across every digital channel.',
+    heroImg: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1800&q=85',
+    scenes: [
+      {
+        eyebrow: "DATA & ANALYTICS",
+        title: "Measure everything.\nScale confidently.",
+        description: "We dive deep into the metrics that matter. Stop guessing what works and start investing in strategies proven by real user data.",
+        image: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=1200&q=85'
+      },
+      {
+        eyebrow: "PERFORMANCE SEO",
+        title: "Rank higher.\nConvert better.",
+        description: "Technical optimization meets compelling content. We build an organic foundation that brings high-intent customers directly to your door.",
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85'
+      },
+      {
+        eyebrow: "CONVERSION OPTIMIZATION",
+        title: "Turn clicks into\nloyal customers.",
+        description: "Every touchpoint is optimized for conversion. We relentlessly A/B test layouts, copy, and flows to maximize your total revenue.",
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85'
+      }
+    ],
+  },
+  'social-media': {
+    id: '02', title: 'Social Media', face: 'Back',
+    accent: '#7c3aed',
+    slug: 'social-media',
+    description: 'Thumb-stopping content and community management that builds loyal audiences and converts followers into brand evangelists.',
+    heroImg: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1800&q=85',
+    scenes: [
+      {
+        eyebrow: "CONTENT STRATEGY",
+        title: "Stop the scroll.\nStart the conversation.",
+        description: "We craft visually stunning, highly engaging content designed specifically for the unique algorithms of Instagram, TikTok, and LinkedIn.",
+        image: 'https://images.unsplash.com/photo-1498804103079-a6351b050096?w=1200&q=85'
+      },
+      {
+        eyebrow: "COMMUNITY MANAGEMENT",
+        title: "Build loyalty.\nFoster engagement.",
+        description: "We don't just post and ghost. Our team actively engages with your community, responding to comments and nurturing true brand advocates.",
+        image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=85'
+      },
+      {
+        eyebrow: "TREND FORECASTING",
+        title: "Stay relevant.\nMove fast.",
+        description: "We keep our ear to the ground, identifying emerging trends and adapting your strategy in real-time to keep your brand at the forefront.",
+        image: 'https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?w=1200&q=85'
+      }
+    ],
+  },
+  'production': {
+    id: '03', title: 'Production', face: 'Right',
+    accent: '#F23F7E',
+    slug: 'production',
+    description: 'Cinematic-grade video, photography, and creative production that makes your brand impossible to ignore.',
+    heroImg: 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=1800&q=85',
+    scenes: [
+      {
+        eyebrow: "PRE-PRODUCTION",
+        title: "Concept.\nStoryboard. Plan.",
+        description: "Every great visual starts with a solid foundation. We handle the scripting, location scouting, and talent casting to ensure a flawless shoot.",
+        image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=85'
+      },
+      {
+        eyebrow: "CINEMATIC SHOOT",
+        title: "Lights. Camera.\nAction.",
+        description: "Our world-class crew utilizes industry-leading equipment to capture breathtaking 4K footage and stunning high-resolution photography.",
+        image: 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=1200&q=85'
+      },
+      {
+        eyebrow: "POST-PRODUCTION",
+        title: "Edit. Color.\nPerfect.",
+        description: "The magic happens in the edit. We stitch together the narrative with precision color grading, sound design, and crisp visual effects.",
+        image: 'https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?w=1200&q=85'
+      }
+    ],
+  },
+  'influencer': {
+    id: '04', title: 'Influencer', face: 'Left',
+    accent: '#c8a96e',
+    slug: 'influencer',
+    description: 'Strategic partnerships with authentic voices that align with your brand values and reach your ideal customers.',
+    heroImg: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=1800&q=85',
+    scenes: [
+      {
+        eyebrow: "TALENT DISCOVERY",
+        title: "Find your voice.\nMatch your ethos.",
+        description: "We don't just look at follower counts. We handpick creators whose aesthetic and audience perfectly align with your brand's core values.",
+        image: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&q=85'
+      },
+      {
+        eyebrow: "CAMPAIGN MANAGEMENT",
+        title: "Negotiate. Contract.\nExecute.",
+        description: "We handle the entire lifecycle—from initial outreach and rate negotiation to drafting iron-clad contracts and managing deliverables.",
+        image: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=1200&q=85'
+      },
+      {
+        eyebrow: "ROI TRACKING",
+        title: "Track the impact.\nMeasure the success.",
+        description: "Using custom tracking links and promo codes, we provide transparent, actionable reporting on exactly how each partnership performed.",
+        image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=85'
+      }
+    ],
+  },
+  'content': {
+    id: '05', title: 'Content', face: 'Top',
+    accent: '#059669',
+    slug: 'content',
+    description: 'Compelling copy, articles, and creative assets that tell your brand story and keep your audience coming back for more.',
+    heroImg: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1800&q=85',
+    scenes: [
+      {
+        eyebrow: "COPYWRITING",
+        title: "Words that connect.\nStories that sell.",
+        description: "From engaging blog posts to persuasive landing pages, we craft copy that captures your brand's unique voice and drives action.",
+        image: 'https://images.unsplash.com/photo-1542393545-10f5cde2c810?w=1200&q=85'
+      },
+      {
+        eyebrow: "VISUAL DESIGN",
+        title: "Aesthetics with\npurpose.",
+        description: "We design eye-catching infographics, elegant e-books, and cohesive brand assets that elevate your content beyond just plain text.",
+        image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&q=85'
+      },
+      {
+        eyebrow: "CONTENT DISTRIBUTION",
+        title: "Amplify your message.\nReach the masses.",
+        description: "Creating great content is only half the battle. We ensure it gets seen through strategic distribution across email, PR, and social channels.",
+        image: 'https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?w=1200&q=85'
+      }
+    ],
+  },
+  'ads': {
+    id: '06', title: 'Ads', face: 'Bottom',
+    accent: '#FF3B00',
+    slug: 'ads',
+    description: 'Performance-led advertising campaigns across Meta, Google, and beyond — maximising your ad spend with precision targeting.',
+    heroImg: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1800&q=85',
+    scenes: [
+      {
+        eyebrow: "STRATEGY & TARGETING",
+        title: "Find the audience.\nHit the bullseye.",
+        description: "We build advanced audience cohorts using first-party data, lookalike modeling, and hyper-specific behavioral targeting to minimize wasted spend.",
+        image: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=1200&q=85'
+      },
+      {
+        eyebrow: "CREATIVE TESTING",
+        title: "Test rapidly.\nIterate constantly.",
+        description: "We deploy dozens of ad creatives simultaneously, aggressively pausing the losers and scaling the winners to maximize your ROAS.",
+        image: 'https://images.unsplash.com/photo-1562577309-4932fdd64cd1?w=1200&q=85'
+      },
+      {
+        eyebrow: "FUNNEL OPTIMIZATION",
+        title: "Click to cart.\nSeamlessly.",
+        description: "An ad is only as good as its landing page. We analyze the entire user journey to ensure high conversion rates from the first impression to the final sale.",
+        image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=85'
+      }
+    ],
+  },
+};
 
 function ScrollProgress() {
   const [progress, setProgress] = useState(0);
@@ -72,6 +239,10 @@ export default function App() {
     if (hash === '#/maintenance') return 'maintenance';
     if (hash === '#/500') return '500';
     if (hash === '#/thank-you') return 'thank-you';
+
+    // Service detail pages
+    const serviceMatch = hash.match(/^#\/service-(.+)$/);
+    if (serviceMatch && SERVICE_DATA[serviceMatch[1]]) return `service-${serviceMatch[1]}`;
     
     // Ignore internal anchor links on the home page
     if (['#about', '#stats'].includes(hash)) return 'home';
@@ -105,7 +276,19 @@ export default function App() {
       {/* Grain overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 
-      {page === 'services' ? (
+      {page.startsWith('service-') ? (
+        (() => {
+          const slug = page.replace('service-', '');
+          const svc = SERVICE_DATA[slug];
+          return svc ? (
+            <>
+              <Navbar />
+              <ServiceDetailPage service={svc} />
+              <Footer />
+            </>
+          ) : null;
+        })()
+      ) : page === 'services' ? (
         <>
           <Navbar />
           <ServicesPage />
