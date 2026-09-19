@@ -3,12 +3,12 @@ import Services3DGallery from './Services3DGallery';
 import ServicesMarquee from './ServicesMarquee';
 
 const services = [
-  { id: '01', title: 'Digital Marketing', face: 'Front', bg: '#D8125B', text: '#eef5f6' },
-  { id: '02', title: 'Social Media', face: 'Back', bg: '#dce7e9', text: '#1e293b' },
-  { id: '03', title: 'Production', face: 'Right', bg: '#F23F7E', text: '#eef5f6' },
-  { id: '04', title: 'Influencer', face: 'Left', bg: '#c5d8da', text: '#F23F7E' },
-  { id: '05', title: 'Content', face: 'Top', bg: '#1e293b', text: '#eef5f6' },
-  { id: '06', title: 'Ads', face: 'Bottom', bg: '#D8125B', text: '#eef5f6' },
+  { id: '01', title: 'Digital Marketing', face: 'Front', bg: '#D8125B', text: '#eef5f6', slug: 'digital-marketing' },
+  { id: '02', title: 'Social Media', face: 'Back', bg: '#dce7e9', text: '#1e293b', slug: 'social-media' },
+  { id: '03', title: 'Production', face: 'Right', bg: '#F23F7E', text: '#eef5f6', slug: 'production' },
+  { id: '04', title: 'Influencer', face: 'Left', bg: '#c5d8da', text: '#F23F7E', slug: 'influencer' },
+  { id: '05', title: 'Content', face: 'Top', bg: '#1e293b', text: '#eef5f6', slug: 'content' },
+  { id: '06', title: 'Ads', face: 'Bottom', bg: '#D8125B', text: '#eef5f6', slug: 'ads' },
 ];
 
 export default function ServicesPage() {
@@ -24,7 +24,16 @@ export default function ServicesPage() {
     timeoutRef.current = setTimeout(() => {
       setActiveServiceIndex(null);
       setTargetFace(null);
-    }, 4000); // Resume continuous rotation after 4 seconds
+    }, 5000); // Resume continuous rotation after 5 seconds
+  };
+
+  const handleCubeClick = () => {
+    if (activeServiceIndex !== null) {
+      const slug = services[activeServiceIndex].slug;
+      if (window.__navigateTo) {
+        window.__navigateTo(`service-${slug}`);
+      }
+    }
   };
 
   useEffect(() => {
@@ -53,7 +62,11 @@ export default function ServicesPage() {
       </div>
 
       {/* Central 3D Rubik's Cube */}
-      <Services3DGallery targetFace={targetFace} servicesData={services} />
+      <Services3DGallery 
+        targetFace={targetFace} 
+        servicesData={services} 
+        onCubeClick={handleCubeClick} 
+      />
 
       {/* Right Side Vertical Menu */}
       <ServicesMarquee 

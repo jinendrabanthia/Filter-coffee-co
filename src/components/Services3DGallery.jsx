@@ -223,7 +223,7 @@ function Cubie({ position, textures, onClick }) {
 }
 
 // The animated Rubik's cube with Earth-like diagonal rotation and continuous motion
-function RubiksCubeModel({ targetFace, servicesData }) {
+function RubiksCubeModel({ targetFace, servicesData, onCubeClick }) {
   const orbitRef = useRef();
   const targetGroupRef = useRef();
   const spinRef = useRef();
@@ -266,6 +266,12 @@ function RubiksCubeModel({ targetFace, servicesData }) {
   }, []);
 
   const handleCubieClick = useCallback((x, y, z) => {
+    // If a target face is active (a service is selected), clicking the cube acts as a button
+    if (targetFace && onCubeClick) {
+      onCubeClick();
+      return;
+    }
+
     if (x === 1) startFaceRotation('x', 1, 1);
     else if (x === -1) startFaceRotation('x', -1, -1);
     else if (y === 1) startFaceRotation('y', 1, 1);
@@ -278,7 +284,7 @@ function RubiksCubeModel({ targetFace, servicesData }) {
       const randomLayer = Math.random() > 0.5 ? 1 : -1;
       startFaceRotation(randomAxis, randomLayer, 1);
     }
-  }, [startFaceRotation]);
+  }, [startFaceRotation, targetFace, onCubeClick]);
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
@@ -435,7 +441,7 @@ function CoffeeInfoPanel({ coffeeName, visible }) {
   );
 }
 
-export default function Services3DGallery({ targetFace, servicesData = [] }) {
+export default function Services3DGallery({ targetFace, servicesData = [], onCubeClick }) {
   const controlsRef = useRef(null);
 
   return (
@@ -447,7 +453,7 @@ export default function Services3DGallery({ targetFace, servicesData = [] }) {
         <pointLight position={[0, 5, 0]} intensity={0.5} color="#FF3B00" />
         <Environment preset="city" />
 
-        <RubiksCubeModel targetFace={targetFace} servicesData={servicesData} />
+        <RubiksCubeModel targetFace={targetFace} servicesData={servicesData} onCubeClick={onCubeClick} />
 
         <OrbitControls
           ref={controlsRef}
