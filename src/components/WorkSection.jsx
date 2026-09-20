@@ -104,7 +104,7 @@ export default function WorkSection() {
             transition={{ delay: 0.2 }}
             viewport={{ once: true }}
             className="font-body text-sm max-w-xs"
-            style={{ color: 'var(--text-muted)' }}
+            style={{ color: 'var(--text-muted)', paddingLeft: '3ch' }}
           >
             Real projects. Real results. Coming to this space very soon — follow us to stay updated.
           </motion.p>
