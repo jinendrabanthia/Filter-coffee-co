@@ -383,7 +383,7 @@ function RubiksCubeModel({ targetFace, servicesData, onCubeClick }) {
   if (!textures) return null;
 
   return (
-    <group ref={orbitRef}>
+    <group ref={orbitRef} position={[1.2, 0, 0]}>
       {/* Earth's Axial Tilt: 23.5° (~0.41 rad) diagonal tilt with 15° pitch for rich 3D perspective */}
       <group ref={tiltGroupRef}>
         <group ref={targetGroupRef}>
@@ -446,7 +446,7 @@ export default function Services3DGallery({ targetFace, servicesData = [], onCub
 
   return (
     <div className="w-full h-full absolute inset-0 z-0 flex items-center">
-      <Canvas camera={{ position: [0, 0, 7.5], fov: 40 }}>
+      <Canvas camera={{ position: [1.5, 0, 7.5], fov: 40 }}>
         <ambientLight intensity={0.8} />
         <directionalLight position={[10, 10, 10]} intensity={1.5} castShadow />
         <directionalLight position={[-5, -5, 5]} intensity={0.4} color="#D8125B" />

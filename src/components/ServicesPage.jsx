@@ -48,13 +48,14 @@ export default function ServicesPage() {
       <div className="absolute top-0 left-0 w-8 h-full border-r border-white/10 z-10 pointer-events-none" />
 
       {/* Giant Typography Background */}
-      <div className="absolute bottom-10 left-10 z-0 pointer-events-none select-none mix-blend-screen opacity-90">
+      <div className="absolute bottom-10 left-10 z-20 pointer-events-none select-none mix-blend-screen opacity-90">
         <h1 
           className="font-display font-black leading-none m-0" 
           style={{ 
-            fontSize: 'clamp(8rem, 30vw, 35rem)', 
+            fontSize: 'clamp(8rem, 28vw, 32rem)', 
             color: '#FF3B00', 
-            letterSpacing: '-0.05em' 
+            letterSpacing: '-0.05em',
+            lineHeight: 0.85,
           }}
         >
           FCC

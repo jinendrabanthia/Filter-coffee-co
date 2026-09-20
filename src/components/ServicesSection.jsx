@@ -201,7 +201,7 @@ export default function ServicesSection() {
 
       {/* Asymmetric services grid */}
       <div
-        className="max-w-[1600px] mx-auto px-6 md:px-12"
+        className="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20"
         style={{
           display: 'grid',
           // min(280px, 100%) ensures single-column on 375px mobile, multi-col on wider screens

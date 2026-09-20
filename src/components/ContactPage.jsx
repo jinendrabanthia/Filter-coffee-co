@@ -87,7 +87,7 @@ export default function ContactPage() {
           </span>
         </div>
 
-        <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
+        <div className="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20 relative z-10">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

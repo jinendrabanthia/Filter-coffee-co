@@ -589,7 +589,7 @@ export default function GalleryPage() {
       </section>
 
       {/* ── Grid ─────────────────────────────────────────────────────────── */}
-      <section className="px-4 md:px-8 py-14">
+      <section className="px-8 md:px-16 lg:px-20 py-14">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}

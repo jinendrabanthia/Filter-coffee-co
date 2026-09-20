@@ -93,7 +93,7 @@ export default function Navbar() {
           boxShadow: scrolled ? '0 4px 24px rgba(0,0,0,0.4)' : '0 2px 12px rgba(0,0,0,0.3)',
         }}
       >
-        <div className="max-w-[1600px] mx-auto px-6 md:px-12 py-4 md:py-5 flex items-center justify-between">
+        <div className="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20 py-4 md:py-5 flex items-center justify-between">
           {/* Logo */}
           <a
             href="#"
