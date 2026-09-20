@@ -340,7 +340,7 @@ export default function CareersPage() {
   return (
     <div className="min-h-screen bg-[#F4F3ED]">
       {/* 1. Split Hero Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[80vh]">
+      <div className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[80vh]">
         {/* Left: Dark Teal */}
         <div className="bg-[#0b1f24] flex flex-col justify-center px-8 md:px-16 pt-32 pb-16 lg:py-0">
           <motion.h1 
@@ -446,8 +446,8 @@ export default function CareersPage() {
             tileColor="#1e293b"
             textColor="#eef5f6"
             tileRadius={6}
-            gap={4}
-            fontSize="clamp(3.5rem, 8vw, 7rem)"
+            gap={2}
+            fontSize="clamp(1.2rem, 5vw, 6rem)"
             loop
             padTo={16}
           />
