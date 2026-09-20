@@ -126,7 +126,7 @@ export default function PerkDetailPage({ slug }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#111111] overflow-hidden relative pt-20 pb-20">
+    <div className="min-h-screen bg-[#111111] overflow-hidden relative pb-20" style={{ paddingTop: 'max(10rem, 20vh)' }}>
       
       {/* Background Image with dark overlay */}
       {data.bgImage && (

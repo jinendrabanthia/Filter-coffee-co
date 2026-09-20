@@ -1,8 +1,8 @@
-﻿import { motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 export default function AccessibilityStatementPage() {
   return (
-    <div className="min-h-screen bg-[#eef5f6] text-[#1e293b] pt-32 pb-20 px-6 md:px-12 relative overflow-hidden">
+    <div className="min-h-screen bg-[#eef5f6] text-[#1e293b] pb-20 px-6 md:px-12 relative overflow-hidden" style={{ paddingTop: 'max(12rem, 25vh)' }}>
       {/* Background decoration */}
       <div className="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-center">
         <span className="font-display font-black text-[#D8125B] text-[18vw] whitespace-nowrap -rotate-6">
@@ -16,7 +16,7 @@ export default function AccessibilityStatementPage() {
           animate={{ opacity: 1, y: 0 }}
           className="font-display font-bold text-xs tracking-widest uppercase text-[#D8125B] mb-4"
         >
-          ✦ Commitment
+          ? Commitment
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 30 }}

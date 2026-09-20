@@ -1,9 +1,9 @@
-﻿import { motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 export default function TermsOfServicePage() {
   return (
-    <div className="min-h-screen bg-[#1e293b] text-[#eef5f6] pt-32 pb-20 px-6 md:px-12 relative overflow-hidden">
-      {/* Background decoration */}
+    <div className="min-h-screen bg-[#1e293b] text-[#eef5f6] pb-20 px-6 md:px-12 relative overflow-hidden" style={{ paddingTop: 'max(12rem, 25vh)' }}>
+      {/* 3D background — desktop only; CSS gradient fallback on mobile */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center">
         <span className="font-display font-black text-[#eef5f6] text-[20vw] whitespace-nowrap -rotate-6">
           TERMS
@@ -16,7 +16,7 @@ export default function TermsOfServicePage() {
           animate={{ opacity: 1, y: 0 }}
           className="font-display font-bold text-xs tracking-widest uppercase text-[#F23F7E] mb-4"
         >
-          ✦ Legal
+          ? Legal
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 30 }}

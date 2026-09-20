@@ -76,7 +76,7 @@ export default function ContactPage() {
   return (
     <main style={{ backgroundColor: 'var(--bg-base)' }}>
       {/* Hero Banner */}
-      <section className="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden" style={{ backgroundColor: '#1e293b' }}>
+      <section className="relative pb-20 md:pb-28 overflow-hidden" style={{ backgroundColor: '#1e293b', paddingTop: 'max(15rem, 30vh)' }}>
         {/* Background text */}
         <div className="absolute inset-0 flex items-center justify-center select-none pointer-events-none overflow-hidden" aria-hidden="true">
           <span
