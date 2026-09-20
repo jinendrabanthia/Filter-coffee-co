@@ -48,7 +48,7 @@ export default function Footer() {
       </div>
 
       {/* Main footer content */}
-      <div className="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20 pt-16 pb-8">
+      <div className="max-w-[1600px] mx-auto px-12 md:px-16 lg:px-20 pt-16 pb-8">
         {/* Top row — Logo + tagline */}
         <div
           className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 pb-16"
