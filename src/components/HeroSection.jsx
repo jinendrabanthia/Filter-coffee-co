@@ -404,7 +404,7 @@ function VideoReveal({ visible }) {
         src={creativeVideo}
         className="absolute inset-0 w-full h-full"
         style={{
-          objectFit: 'cover',
+          objectFit: 'contain',
           objectPosition: 'center center',
         }}
         muted
