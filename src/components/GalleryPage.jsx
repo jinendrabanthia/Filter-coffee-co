@@ -70,7 +70,7 @@ const galleryItems = [
   },
   {
     id: 10, category: 'Events',
-    img: 'https://images.unsplash.com/photo-1524350467553-a2f63f2aff67?w=800&q=85',
+    img: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=800&q=85',
     title: 'Roaster\'s Open Night', client: 'Meridian Roasts', year: '2023',
     span: 'col-span-1 row-span-1',
     accent: '#7c3aed',
