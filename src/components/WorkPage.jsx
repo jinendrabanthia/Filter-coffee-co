@@ -70,7 +70,7 @@ export default function WorkPage() {
   return (
     <main style={{ backgroundColor: 'var(--bg-base)' }}>
       {/* Hero Banner */}
-      <section className="relative pt-40 pb-20 md:pt-48 md:pb-28 overflow-hidden" style={{ backgroundColor: '#1e293b' }}>
+      <section className="relative pt-56 pb-20 md:pt-64 md:pb-28 overflow-hidden" style={{ backgroundColor: '#1e293b' }}>
         {/* Background text */}
         <div className="absolute inset-0 flex items-center justify-center select-none pointer-events-none overflow-hidden" aria-hidden="true">
           <span
