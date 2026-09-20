@@ -154,7 +154,7 @@ function RoleRow({ role, onApply }) {
 }
 
 // Sub-component for Bento Perk Card
-function PerkCard({ title, bg, border, text, image, span, isCenter }) {
+function PerkCard({ title, bg, border, text, image, span, isCenter, route }) {
   const shadowStyle = isCenter 
     ? "8px 8px 0px -1px #0f766e" // Solid block shadow for center
     : "none";
@@ -165,6 +165,7 @@ function PerkCard({ title, bg, border, text, image, span, isCenter }) {
 
   return (
     <motion.div
+      onClick={() => route && window.__navigateTo(route)}
       whileHover={{ 
         y: -4,
         scale: 1.02
@@ -393,12 +394,14 @@ export default function CareersPage() {
               title="REAL PROJECTS" 
               bg="#eef5f6" 
               image="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=300&auto=format&fit=crop" 
+              route="perk-real-projects"
             />
             <PerkCard 
               title="LEARNING BUDGET" 
               bg="#231f20" 
               text="#eef5f6"
               image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=300&auto=format&fit=crop" 
+              route="perk-learning-budget"
             />
           </div>
           {/* Column 2 */}
@@ -409,6 +412,7 @@ export default function CareersPage() {
               border="#0f766e" 
               span={true} 
               isCenter={true}
+              route="perk-no-bs-culture"
             />
           </div>
           {/* Column 3 */}
@@ -417,11 +421,13 @@ export default function CareersPage() {
               title="FLEXIBLE HOURS" 
               bg="#eee6d8" 
               image="https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=300&auto=format&fit=crop"
+              route="perk-flexible-hours"
             />
             <PerkCard 
               title="CREATIVE FREEDOM" 
               bg="#e5e7eb" 
               image="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=300&auto=format&fit=crop" 
+              route="perk-creative-freedom"
             />
           </div>
         </div>

@@ -20,6 +20,7 @@ import MaintenancePage from './components/MaintenancePage';
 import Error500Page from './components/Error500Page';
 import ThankYouPage from './components/ThankYouPage';
 import ServiceDetailPage from './components/ServiceDetailPage';
+import PerkDetailPage from './components/PerkDetailPage';
 
 // ─── Service detail data ──────────────────────────────────────────────────────
 const SERVICE_DATA = {
@@ -244,6 +245,10 @@ export default function App() {
     const serviceMatch = hash.match(/^#\/service-(.+)$/);
     if (serviceMatch && SERVICE_DATA[serviceMatch[1]]) return `service-${serviceMatch[1]}`;
     
+    // Perk detail pages
+    const perkMatch = hash.match(/^#\/perk-(.+)$/);
+    if (perkMatch) return `perk-${perkMatch[1]}`;
+    
     // Ignore internal anchor links on the home page
     if (['#about', '#stats'].includes(hash)) return 'home';
     
@@ -276,7 +281,17 @@ export default function App() {
       {/* Grain overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 
-      {page.startsWith('service-') ? (
+      {page.startsWith('perk-') ? (
+        (() => {
+          const slug = page.replace('perk-', '');
+          return (
+            <>
+              <Navbar />
+              <PerkDetailPage slug={slug} />
+            </>
+          );
+        })()
+      ) : page.startsWith('service-') ? (
         (() => {
           const slug = page.replace('service-', '');
           const svc = SERVICE_DATA[slug];
