@@ -2,6 +2,17 @@ import { useState, useRef, useEffect } from 'react';
 import Services3DGallery from './Services3DGallery';
 import ServicesMarquee from './ServicesMarquee';
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+  return isMobile;
+}
+
 const services = [
   { id: '01', title: 'Digital Marketing', face: 'Front', bg: '#D8125B', text: '#eef5f6', slug: 'digital-marketing' },
   { id: '02', title: 'Social Media', face: 'Back', bg: '#dce7e9', text: '#1e293b', slug: 'social-media' },
@@ -15,6 +26,7 @@ export default function ServicesPage() {
   const [activeServiceIndex, setActiveServiceIndex] = useState(null);
   const [targetFace, setTargetFace] = useState(null);
   const timeoutRef = useRef(null);
+  const isMobile = useIsMobile();
 
   const handleServiceClick = (serviceIndex) => {
     setActiveServiceIndex(serviceIndex);
@@ -48,11 +60,11 @@ export default function ServicesPage() {
       <div className="absolute top-0 left-0 w-8 h-full border-r border-white/10 z-10 pointer-events-none" />
 
       {/* Giant Typography Background */}
-      <div className="absolute bottom-10 left-10 z-20 pointer-events-none select-none mix-blend-screen opacity-90">
+      <div className="absolute bottom-10 left-10 z-20 pointer-events-none select-none mix-blend-screen opacity-90 md:opacity-100">
         <h1 
           className="font-display font-black leading-none m-0" 
           style={{ 
-            fontSize: 'clamp(8rem, 28vw, 32rem)', 
+            fontSize: isMobile ? 'clamp(5rem, 18vw, 8rem)' : 'clamp(8rem, 28vw, 32rem)', 
             color: '#FF3B00', 
             letterSpacing: '-0.05em',
             lineHeight: 0.85,
@@ -67,6 +79,7 @@ export default function ServicesPage() {
         targetFace={targetFace} 
         servicesData={services} 
         onCubeClick={handleCubeClick} 
+        isMobile={isMobile}
       />
 
       {/* Right Side Vertical Menu */}

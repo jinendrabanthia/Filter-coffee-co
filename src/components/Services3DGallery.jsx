@@ -223,7 +223,7 @@ function Cubie({ position, textures, onClick }) {
 }
 
 // The animated Rubik's cube with Earth-like diagonal rotation and continuous motion
-function RubiksCubeModel({ targetFace, servicesData, onCubeClick }) {
+function RubiksCubeModel({ targetFace, servicesData, onCubeClick, isMobile }) {
   const orbitRef = useRef();
   const targetGroupRef = useRef();
   const spinRef = useRef();
@@ -383,7 +383,11 @@ function RubiksCubeModel({ targetFace, servicesData, onCubeClick }) {
   if (!textures) return null;
 
   return (
-    <group ref={orbitRef} position={[1.2, 0, 0]}>
+    <group 
+      ref={orbitRef} 
+      position={isMobile ? [0, 0, -2.5] : [1.2, 0, 0]} 
+      scale={isMobile ? 0.65 : 1}
+    >
       {/* Earth's Axial Tilt: 23.5° (~0.41 rad) diagonal tilt with 15° pitch for rich 3D perspective */}
       <group ref={tiltGroupRef}>
         <group ref={targetGroupRef}>
@@ -441,7 +445,7 @@ function CoffeeInfoPanel({ coffeeName, visible }) {
   );
 }
 
-export default function Services3DGallery({ targetFace, servicesData = [], onCubeClick }) {
+export default function Services3DGallery({ targetFace, servicesData = [], onCubeClick, isMobile }) {
   const controlsRef = useRef(null);
 
   return (
@@ -453,7 +457,7 @@ export default function Services3DGallery({ targetFace, servicesData = [], onCub
         <pointLight position={[0, 5, 0]} intensity={0.5} color="#FF3B00" />
         <Environment preset="city" />
 
-        <RubiksCubeModel targetFace={targetFace} servicesData={servicesData} onCubeClick={onCubeClick} />
+        <RubiksCubeModel targetFace={targetFace} servicesData={servicesData} onCubeClick={onCubeClick} isMobile={isMobile} />
 
         <OrbitControls
           ref={controlsRef}
