@@ -446,8 +446,8 @@ export default function CareersPage() {
             tileColor="#1e293b"
             textColor="#eef5f6"
             tileRadius={6}
-            gap={2}
-            fontSize="clamp(1.2rem, 5vw, 6rem)"
+            gap={1}
+            fontSize="clamp(1.8rem, 7vw, 6rem)"
             loop
             padTo={16}
           />
