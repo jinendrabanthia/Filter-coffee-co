@@ -1,14 +1,14 @@
 import { motion } from 'framer-motion';
 
 const placeholders = [
-  { id: 1, ratio: '4/3', rotate: 1.5, label: 'Brand Campaign', tag: 'Digital Marketing', span: 'md:col-span-2' },
-  { id: 2, ratio: '1/1', rotate: -1, label: 'Social Content', tag: 'Social Media', span: '' },
-  { id: 3, ratio: '9/16', rotate: 2, label: 'Reels Production', tag: 'Production', span: '' },
-  { id: 4, ratio: '16/9', rotate: -0.5, label: 'Influencer Collab', tag: 'Influencer Marketing', span: 'md:col-span-2' },
-  { id: 5, ratio: '1/1', rotate: 1, label: 'Event Coverage', tag: 'Events', span: '' },
-  { id: 6, ratio: '4/3', rotate: -1.5, label: 'Ad Creative', tag: 'Ads', span: '' },
-  { id: 7, ratio: '3/4', rotate: 2.5, label: 'PR Launch', tag: 'PR', span: '' },
-  { id: 8, ratio: '1/1', rotate: -2, label: 'Content Series', tag: 'Content', span: '' },
+  { id: 1, ratio: '4/3', rotate: 1.5, label: 'Brand Campaign', tag: 'Digital Marketing', span: 'md:col-span-2', image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80' },
+  { id: 2, ratio: '1/1', rotate: -1, label: 'Social Content', tag: 'Social Media', span: '', image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80' },
+  { id: 3, ratio: '9/16', rotate: 2, label: 'Reels Production', tag: 'Production', span: '', image: 'https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?w=800&q=80' },
+  { id: 4, ratio: '16/9', rotate: -0.5, label: 'Influencer Collab', tag: 'Influencer Marketing', span: 'md:col-span-2', image: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&q=80' },
+  { id: 5, ratio: '1/1', rotate: 1, label: 'Event Coverage', tag: 'Events', span: '', image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=800&q=80' },
+  { id: 6, ratio: '4/3', rotate: -1.5, label: 'Ad Creative', tag: 'Ads', span: '', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80' },
+  { id: 7, ratio: '3/4', rotate: 2.5, label: 'PR Launch', tag: 'PR', span: '', image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32b7?w=800&q=80' },
+  { id: 8, ratio: '1/1', rotate: -2, label: 'Content Series', tag: 'Content', span: '', image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80' },
 ];
 
 function PlaceholderBlock({ item, index }) {
@@ -23,44 +23,35 @@ function PlaceholderBlock({ item, index }) {
       style={{ aspectRatio: item.ratio }}
       data-cursor="hover"
     >
+      {/* Background Image */}
+      <img 
+        src={item.image} 
+        alt={item.label} 
+        className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-90 transition-opacity duration-300"
+      />
+      <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
+
       {/* Corner label */}
       <div
-        className="absolute top-3 left-3 font-display font-bold text-[10px] tracking-widest uppercase z-10"
-        style={{ color: 'rgba(8,145,178,0.6)' }}
+        className="absolute top-3 left-3 font-display font-bold text-[10px] tracking-widest uppercase z-10 bg-black/60 px-2 py-1 rounded"
+        style={{ color: '#fff' }}
       >
         {item.tag}
       </div>
 
       {/* Center content */}
-      <div className="flex flex-col items-center justify-center gap-3 text-center px-6">
-        <div
-          className="w-12 h-12 flex items-center justify-center mb-2"
-          style={{ border: '1px solid rgba(8,145,178,0.25)' }}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(8,145,178,0.35)" strokeWidth="1.5">
-            <rect x="3" y="3" width="18" height="18" rx="2" />
-            <circle cx="8.5" cy="8.5" r="1.5" />
-            <path d="M21 15l-5-5L5 21" />
-          </svg>
-        </div>
+      <div className="flex flex-col items-center justify-center gap-3 text-center px-6 relative z-10">
         <p
-          className="font-display font-bold text-xs tracking-widest uppercase"
-          style={{ color: 'rgba(242,237,232,0.35)' }}
+          className="font-display font-black text-xl md:text-2xl tracking-wider uppercase text-white shadow-sm"
         >
           {item.label}
-        </p>
-        <p
-          className="font-body text-[10px] uppercase tracking-wider"
-          style={{ color: 'rgba(136,136,128,0.6)' }}
-        >
-          [ Project Coming Soon ]
         </p>
       </div>
 
       {/* Bottom accent */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-px"
-        style={{ background: 'linear-gradient(to right, transparent, rgba(8,145,178,0.25), transparent)' }}
+        className="absolute bottom-0 left-0 right-0 h-1 z-10"
+        style={{ background: 'var(--accent-primary)' }}
       />
     </motion.div>
   );
@@ -70,7 +61,7 @@ export default function WorkPage() {
   return (
     <main style={{ backgroundColor: 'var(--bg-base)' }}>
       {/* Hero Banner */}
-      <section className="relative pt-56 pb-20 md:pt-64 md:pb-28 overflow-hidden" style={{ backgroundColor: '#1e293b' }}>
+      <section className="relative pb-20 md:pb-28 overflow-hidden" style={{ backgroundColor: '#1e293b', paddingTop: 'max(15rem, 30vh)' }}>
         {/* Background text */}
         <div className="absolute inset-0 flex items-center justify-center select-none pointer-events-none overflow-hidden" aria-hidden="true">
           <span
