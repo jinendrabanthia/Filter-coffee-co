@@ -40,7 +40,7 @@ export default function Footer() {
                 className="inline-block font-display font-black uppercase text-lg tracking-widest mx-8"
                 style={{ color: 'var(--accent-primary)' }}
               >
-                FILTER COFFEE CO. ✦ AAM YOU? ✦ EST. 2014 ✦ MAKING BRANDS LOUDER ✦
+                FILTER COFFEE CO. ✦ ARE YOU IN? ✦ EST. 2014 ✦ MAKING BRANDS LOUDER ✦
               </span>
             ))}
           </div>

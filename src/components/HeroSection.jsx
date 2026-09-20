@@ -443,6 +443,7 @@ function VideoReveal({ visible }) {
         className="w-full h-full object-cover"
         muted
         playsInline
+        preload="auto"
         onEnded={handleVideoEnd}
       />
     </motion.div>
@@ -456,15 +457,12 @@ export default function HeroSection() {
   const fccTextRef = useRef(null);
   const [cssProgress, setCssProgress] = useState(0);
   const [textVisible, setTextVisible] = useState(false);
-  const [mobileVisible, setMobileVisible] = useState(true);
 
   const isMobile = useIsMobile();
   const prefersReduced = usePrefersReducedMotion();
 
-  // ── Desktop: GSAP ScrollTrigger pin + 3D scatter ─────────────────────────
+  // ── GSAP ScrollTrigger pin + FCC scatter — works on both mobile & desktop ──
   useEffect(() => {
-    if (isMobile) return; // Skip entirely on mobile
-
     const section = sectionRef.current;
     if (!section) return;
 
@@ -473,24 +471,24 @@ export default function HeroSection() {
         id: 'hero-st',
         trigger: section,
         start: 'top top',
-        end: '+=200%',
+        end: isMobile ? '+=200%' : '+=300%',
         pin: true,
-        scrub: 1.5,
+        scrub: isMobile ? 1 : 2,
         anticipatePin: 1,
         onUpdate: (self) => {
           const p = self.progress;
           progressRef.current = p;
           setCssProgress(p);
-          setTextVisible(p > 0.75);
+          setTextVisible(p > 0.88);
         },
       },
     });
 
     tl.to(progressRef, { current: 1, duration: 1 }, 0);
-    
+
     if (fccTextRef.current) {
       tl.to(fccTextRef.current, {
-        rotationX: 360,
+        rotationX: isMobile ? 0 : 360,
         scale: 40,
         opacity: 0,
         ease: 'power2.inOut',
@@ -499,23 +497,6 @@ export default function HeroSection() {
     }
 
     return () => ScrollTrigger.getAll().forEach(t => t.kill());
-  }, [isMobile]);
-
-  // ── Mobile: IntersectionObserver fade-out (no GSAP pin, no 100vh jank) ───
-  useEffect(() => {
-    if (!isMobile) return;
-
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setMobileVisible(entry.isIntersecting);
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(section);
-    return () => observer.disconnect();
   }, [isMobile]);
 
   // Desktop: 3D WebGL canvas path
@@ -577,9 +558,6 @@ export default function HeroSection() {
         className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
         style={{
           perspective: '1000px',
-          // Mobile: fade out when scrolled away
-          opacity: isMobile ? (mobileVisible ? 1 : 0) : 1,
-          transition: isMobile ? 'opacity 0.5s ease' : 'none',
         }}
       >
         <h2
@@ -602,8 +580,8 @@ export default function HeroSection() {
         </h2>
       </div>
 
-      {/* ── Creative World Video Reveal (desktop only — too heavy for mobile autoplay) ── */}
-      {!isMobile && <VideoReveal visible={textVisible} />}
+      {/* ── Creative World Video Reveal (all devices) ── */}
+      <VideoReveal visible={textVisible} />
 
       {/* ── Mobile CTA hint ── */}
       {isMobile && (
