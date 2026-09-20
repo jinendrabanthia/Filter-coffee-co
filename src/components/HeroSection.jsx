@@ -292,79 +292,41 @@ function HeroFallback({ progress }) {
   );
 }
 
-// ─── Mobile CSS Blob Fallback — zero WebGL, pure CSS ─────────────────────────
-// Replaces the full 3D particle cloud on mobile for 60fps performance
+// ─── Mobile CSS Background — clean warm gradient ──────────────────────────────
 function MobileHeroBackground({ reduced }) {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Base gradient */}
+      {/* Clean warm base */}
       <div
         className="absolute inset-0"
         style={{
-          background: 'radial-gradient(ellipse 120% 80% at 50% 50%, #f7f3e2 0%, #e8e3d0 35%, #d4cfc0 70%, #c5bfaf 100%)',
+          background: 'linear-gradient(160deg, #f0ede3 0%, #e8e3d5 40%, #ddd8c8 100%)',
         }}
       />
-
-      {/* Animated blob 1 — large warm glow */}
+      {/* Subtle warm glow top-right */}
       <div
-        className={reduced ? '' : 'mobile-blob-1'}
         style={{
           position: 'absolute',
-          top: '15%',
-          left: '5%',
-          width: '60vw',
-          height: '60vw',
-          maxWidth: '320px',
-          maxHeight: '320px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(220,200,160,0.7) 0%, rgba(200,180,140,0.3) 50%, transparent 70%)',
-          filter: 'blur(40px)',
-          willChange: reduced ? 'auto' : 'transform',
-        }}
-      />
-
-      {/* Animated blob 2 — cooler mid tone */}
-      <div
-        className={reduced ? '' : 'mobile-blob-2'}
-        style={{
-          position: 'absolute',
-          bottom: '10%',
-          right: '0%',
+          top: '-10%',
+          right: '-10%',
           width: '70vw',
           height: '70vw',
-          maxWidth: '360px',
-          maxHeight: '360px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(180,165,145,0.5) 0%, rgba(160,150,135,0.2) 50%, transparent 70%)',
-          filter: 'blur(50px)',
-          willChange: reduced ? 'auto' : 'transform',
+          background: 'radial-gradient(circle, rgba(216,18,91,0.07) 0%, transparent 65%)',
+          filter: 'blur(40px)',
         }}
       />
-
-      {/* Animated blob 3 — small accent */}
+      {/* Subtle warm glow bottom-left */}
       <div
-        className={reduced ? '' : 'mobile-blob-3'}
         style={{
           position: 'absolute',
-          top: '50%',
-          left: '40%',
-          width: '40vw',
-          height: '40vw',
-          maxWidth: '200px',
-          maxHeight: '200px',
+          bottom: '0',
+          left: '-10%',
+          width: '60vw',
+          height: '60vw',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(200,185,160,0.4) 0%, transparent 60%)',
-          filter: 'blur(30px)',
-          willChange: reduced ? 'auto' : 'transform',
-        }}
-      />
-
-      {/* Geometric mesh overlay (same as desktop, lightweight SVG) */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0L100 100M100 0L0 100' stroke='%23000' stroke-width='1' fill='none'/%3E%3C/svg%3E")`,
-          backgroundSize: '80px 80px',
+          background: 'radial-gradient(circle, rgba(220,190,140,0.4) 0%, transparent 65%)',
+          filter: 'blur(50px)',
         }}
       />
     </div>
@@ -434,13 +396,17 @@ function VideoReveal({ visible }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: visible ? 1 : 0 }}
       transition={{ duration: 1 }}
-      className="absolute inset-0 z-20 flex items-center justify-center bg-black"
+      className="absolute inset-0 z-20 bg-black flex items-center justify-center"
       style={{ pointerEvents: visible ? 'auto' : 'none' }}
     >
       <video
         ref={videoRef}
         src={creativeVideo}
-        className="w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full"
+        style={{
+          objectFit: 'cover',
+          objectPosition: 'center center',
+        }}
         muted
         playsInline
         preload="auto"
@@ -556,22 +522,18 @@ export default function HeroSection() {
       {/* ── Center FCC Text ── */}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
-        style={{
-          perspective: '1000px',
-        }}
+        style={{ perspective: '1000px' }}
       >
         <h2
           ref={fccTextRef}
           style={{
             fontFamily: '"Cooper Black", serif',
-            // Mobile: smaller clamp so it fits 375px–428px cleanly
             fontSize: isMobile
-              ? 'clamp(3.5rem, 22vw, 7rem)'
+              ? 'clamp(5rem, 28vw, 9rem)'
               : 'clamp(6rem, 15vw, 15rem)',
             color: '#111111',
             lineHeight: 1,
-            textShadow: '0px 1px 0 #333, 0px 2px 0 #2d2d2d, 0px 3px 0 #282828, 0px 4px 0 #222, 0px 5px 0 #1c1c1c, 0px 6px 0 #161616, 0px 7px 0 #111, 0px 8px 0 #0a0a0a, 0px 12px 15px rgba(0,0,0,0.4)',
-            // Mobile: simple fade-scale exit instead of GPU-heavy 3D flip
+            textShadow: '0px 1px 0 #333, 0px 2px 0 #2d2d2d, 0px 4px 0 #222, 0px 8px 0 #0a0a0a, 0px 12px 15px rgba(0,0,0,0.4)',
             transformStyle: isMobile ? 'flat' : 'preserve-3d',
             transformOrigin: 'center center',
           }}
