@@ -186,6 +186,87 @@ const SERVICE_DATA = {
       }
     ],
   },
+  'creative': {
+    id: '07', title: 'Creative & Branding', face: 'Creative',
+    accent: '#d97706',
+    slug: 'creative',
+    description: 'Bold brand identities, iconic design systems, and unforgettable visual experiences that set your brand apart.',
+    heroImg: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1800&q=85',
+    scenes: [
+      {
+        eyebrow: "BRAND IDENTITY",
+        title: "Craft the look.\nOwn the narrative.",
+        description: "From logos to complete design systems, we build brand identities that leave an indelible impression.",
+        image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=1200&q=85'
+      },
+      {
+        eyebrow: "VISUAL SYSTEMS",
+        title: "Consistent.\nCohesive. Iconic.",
+        description: "Design rules, typography scales, and color palettes that make your brand recognizable in a split second.",
+        image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&q=85'
+      },
+      {
+        eyebrow: "PACKAGING & PRINT",
+        title: "Tangible craft.\nShelf standout.",
+        description: "Tactile packaging, merchandise, and collateral that customers want to keep and showcase.",
+        image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=1200&q=85'
+      }
+    ],
+  },
+  'events': {
+    id: '08', title: 'Events & Experiences', face: 'Events',
+    accent: '#7c3aed',
+    slug: 'events',
+    description: 'Immersive brand activations, pop-ups, and experiential events that turn curious attendees into lifelong advocates.',
+    heroImg: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1800&q=85',
+    scenes: [
+      {
+        eyebrow: "EXPERIENTIAL DESIGN",
+        title: "Moments that resonate.\nSpaces that inspire.",
+        description: "We design immersive environments and sensory touchpoints that spark genuine human connection.",
+        image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=1200&q=85'
+      },
+      {
+        eyebrow: "ACTIVATIONS & POP-UPS",
+        title: "Show up loud.\nStay unforgettable.",
+        description: "From product launches to high-energy pop-up cafes, we produce activations that dominate social timelines.",
+        image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=85'
+      },
+      {
+        eyebrow: "EVENT COVERAGE",
+        title: "Capture the buzz.\nExtend the reach.",
+        description: "High-definition photo, video, and live social dispatching ensure the energy reaches millions beyond the venue.",
+        image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1200&q=85'
+      }
+    ],
+  },
+  'pr': {
+    id: '09', title: 'Public Relations', face: 'PR',
+    accent: '#059669',
+    slug: 'pr',
+    description: 'High-impact press features, strategic media outreach, and reputation management that build unshakeable credibility.',
+    heroImg: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1800&q=85',
+    scenes: [
+      {
+        eyebrow: "MEDIA RELATIONS",
+        title: "Top-tier coverage.\nCredible authority.",
+        description: "We land your brand on the covers and columns that decision-makers and tastemakers actually read.",
+        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32b7?w=1200&q=85'
+      },
+      {
+        eyebrow: "NARRATIVE BUILDING",
+        title: "Shape the conversation.\nLead the industry.",
+        description: "We craft compelling thought leadership, founder profiles, and press releases that command attention.",
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=85'
+      },
+      {
+        eyebrow: "CRISIS & REPUTATION",
+        title: "Protect the craft.\nSustain the trust.",
+        description: "Proactive reputation strategies and clear communications that keep your brand standing tall through any storm.",
+        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&q=85'
+      }
+    ],
+  },
 };
 
 function ScrollProgress() {
@@ -243,7 +324,11 @@ export default function App() {
 
     // Service detail pages
     const serviceMatch = hash.match(/^#\/service-(.+)$/);
-    if (serviceMatch && SERVICE_DATA[serviceMatch[1]]) return `service-${serviceMatch[1]}`;
+    if (serviceMatch) {
+      let sSlug = serviceMatch[1];
+      if (sSlug === 'influencer-marketing') sSlug = 'influencer';
+      if (SERVICE_DATA[sSlug]) return `service-${sSlug}`;
+    }
     
     // Perk detail pages
     const perkMatch = hash.match(/^#\/perk-(.+)$/);

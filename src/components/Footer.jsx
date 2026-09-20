@@ -8,15 +8,35 @@ const footerLinks = {
 };
 
 const routeHrefs = {
+  // Services — redirects to each service detail page (same as clicking the 3D cube)
+  'Digital Marketing': '#/service-digital-marketing',
+  'Social Media': '#/service-social-media',
+  'Production': '#/service-production',
+  'Influencer Marketing': '#/service-influencer',
+  'Content': '#/service-content',
+  'Ads': '#/service-ads',
+  'Creative': '#/service-creative',
+  'Events': '#/service-events',
+  'PR': '#/service-pr',
+
+  // Company
   'About Us': '#about',
-  'Our Work': '#work',
+  'Our Work': '#/work',
   'Stats': '#stats',
   'Careers': '#/careers',
-  'Contact': '#contact',
+  'Contact': '#/contact',
+
+  // Legal
   'Privacy Policy': '#/privacy',
   'Terms of Service': '#/terms',
   'Cookie Policy': '#/cookies',
   'Accessibility Statement': '#/accessibility',
+
+  // Connect
+  'Instagram': 'https://www.instagram.com/filtercoffeeco/',
+  'LinkedIn': 'https://www.linkedin.com/company/filter-coffee-co/',
+  'Twitter / X': 'https://x.com/filtercoffeeco',
+  'YouTube': 'https://www.youtube.com/@filtercoffeeco',
 };
 
 const socials = [
@@ -27,6 +47,27 @@ const socials = [
 
 export default function Footer() {
   const year = new Date().getFullYear();
+
+  const handleLinkClick = (e, href) => {
+    if (!href || href === '#') return;
+    if (href.startsWith('http')) return; // External link: default target="_blank" behavior
+
+    e.preventDefault();
+    if (href.startsWith('#/')) {
+      const routeName = href.replace('#/', '');
+      window.__navigateTo?.(routeName);
+    } else if (href.startsWith('#')) {
+      const el = document.querySelector(href);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.__navigateTo?.('home');
+        setTimeout(() => {
+          document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+        }, 400);
+      }
+    }
+  };
 
   return (
     <footer className="relative overflow-hidden" style={{ backgroundColor: 'var(--accent-primary)' }}>
@@ -59,7 +100,9 @@ export default function Footer() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="flex items-center gap-3 mb-4"
+              className="flex items-center gap-3 mb-4 cursor-pointer"
+              onClick={() => window.__navigateTo?.('home')}
+              data-cursor="hover"
             >
               <div className="w-10 h-10 flex items-center justify-center" style={{ backgroundColor: 'var(--bg-base)' }}>
                 <span className="font-display font-black text-sm leading-none" style={{ color: 'var(--accent-primary)' }}>FCC</span>
@@ -105,17 +148,16 @@ export default function Footer() {
                 </h4>
                 <ul className="flex flex-col gap-3">
                   {links.map((link) => {
-                    const href = (category === 'Company' || category === 'Legal')
-                      ? (routeHrefs[link] || '#')
-                      : '#';
-                    const isRoute = href.startsWith('#/');
-                    const routeName = href.replace('#/', '');
-                    
+                    const href = routeHrefs[link] || '#';
+                    const isExternal = href.startsWith('http');
+
                     return (
                       <li key={link}>
                         <a
                           href={href}
-                          onClick={isRoute ? (e) => { e.preventDefault(); window.__navigateTo?.(routeName); } : undefined}
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noopener noreferrer' : undefined}
+                          onClick={(e) => handleLinkClick(e, href)}
                           className="font-body text-sm transition-all duration-200"
                           style={{ color: 'rgba(17,17,16,0.6)' }}
                           onMouseEnter={e => {
