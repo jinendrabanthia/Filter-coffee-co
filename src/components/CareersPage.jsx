@@ -342,7 +342,7 @@ export default function CareersPage() {
       {/* 1. Split Hero Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[80vh]">
         {/* Left: Dark Teal */}
-        <div className="bg-[#0b1f24] flex flex-col justify-center px-8 md:px-16 pt-32 pb-16 lg:py-0">
+        <div className="bg-[#0b1f24] flex flex-col justify-center px-8 md:px-16 pt-56 pb-20 lg:py-0">
           <motion.h1 
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
