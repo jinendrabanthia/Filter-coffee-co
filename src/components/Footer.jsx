@@ -68,7 +68,7 @@ export default function Footer() {
                 Filter Coffee Co.
               </span>
             </motion.div>
-            <p className="font-body text-base max-w-sm leading-relaxed" style={{ color: 'rgba(17,17,16,0.7)' }}>
+            <p className="font-body text-base max-w-sm leading-relaxed text-center" style={{ color: 'rgba(17,17,16,0.7)' }}>
               A full-service creative marketing agency brewing bold ideas since 2014. Young. Loud. Unstoppable.
             </p>
           </div>
@@ -95,142 +95,144 @@ export default function Footer() {
           </a>
         </div>
 
-        {/* Links grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
+        <div style={{ paddingLeft: '3ch' }}>
+          {/* Links grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
+            {Object.entries(footerLinks).map(([category, links]) => (
+              <div key={category}>
+                <h4 className="font-display font-black uppercase text-xs tracking-[0.3em] mb-6" style={{ color: 'var(--bg-base)' }}>
+                  {category}
+                </h4>
+                <ul className="flex flex-col gap-3">
+                  {links.map((link) => {
+                    const href = (category === 'Company' || category === 'Legal')
+                      ? (routeHrefs[link] || '#')
+                      : '#';
+                    const isRoute = href.startsWith('#/');
+                    const routeName = href.replace('#/', '');
+                    
+                    return (
+                      <li key={link}>
+                        <a
+                          href={href}
+                          onClick={isRoute ? (e) => { e.preventDefault(); window.__navigateTo?.(routeName); } : undefined}
+                          className="font-body text-sm transition-all duration-200"
+                          style={{ color: 'rgba(17,17,16,0.6)' }}
+                          onMouseEnter={e => {
+                            e.currentTarget.style.color = 'var(--bg-base)';
+                            e.currentTarget.style.fontWeight = '600';
+                          }}
+                          onMouseLeave={e => {
+                            e.currentTarget.style.color = 'rgba(17,17,16,0.6)';
+                            e.currentTarget.style.fontWeight = '400';
+                          }}
+                          data-cursor="hover"
+                        >
+                          {link}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+
+            {/* Social icons column */}
+            <div>
               <h4 className="font-display font-black uppercase text-xs tracking-[0.3em] mb-6" style={{ color: 'var(--bg-base)' }}>
-                {category}
+                Socials
               </h4>
-              <ul className="flex flex-col gap-3">
-                {links.map((link) => {
-                  const href = (category === 'Company' || category === 'Legal')
-                    ? (routeHrefs[link] || '#')
-                    : '#';
-                  const isRoute = href.startsWith('#/');
-                  const routeName = href.replace('#/', '');
-                  
-                  return (
-                    <li key={link}>
-                      <a
-                        href={href}
-                        onClick={isRoute ? (e) => { e.preventDefault(); window.__navigateTo?.(routeName); } : undefined}
-                        className="font-body text-sm transition-all duration-200"
-                        style={{ color: 'rgba(17,17,16,0.6)' }}
-                        onMouseEnter={e => {
-                          e.currentTarget.style.color = 'var(--bg-base)';
-                          e.currentTarget.style.fontWeight = '600';
-                        }}
-                        onMouseLeave={e => {
-                          e.currentTarget.style.color = 'rgba(17,17,16,0.6)';
-                          e.currentTarget.style.fontWeight = '400';
-                        }}
-                        data-cursor="hover"
-                      >
-                        {link}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-
-          {/* Social icons column */}
-          <div>
-            <h4 className="font-display font-black uppercase text-xs tracking-[0.3em] mb-6" style={{ color: 'var(--bg-base)' }}>
-              Socials
-            </h4>
-            <div className="flex flex-col gap-3">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={s.title}
-                  className="inline-flex items-center gap-3 font-display font-bold text-xs tracking-widest uppercase transition-colors duration-200 group"
-                  style={{ color: 'rgba(17,17,16,0.6)' }}
-                  onMouseEnter={e => e.currentTarget.style.color = 'var(--bg-base)'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.6)'}
-                  data-cursor="hover"
-                >
-                  <span
-                    className="w-8 h-8 flex items-center justify-center text-[10px] transition-all duration-300 group-hover:text-[var(--accent-primary)]"
-                    style={{ border: '1px solid rgba(17,17,16,0.3)' }}
-                    onMouseEnter={e => {
-                      e.currentTarget.style.backgroundColor = 'var(--bg-base)';
-                      e.currentTarget.style.color = 'var(--accent-primary)';
-                    }}
-                    onMouseLeave={e => {
-                      e.currentTarget.style.backgroundColor = 'transparent';
-                      e.currentTarget.style.color = '';
-                    }}
+              <div className="flex flex-col gap-3">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={s.title}
+                    className="inline-flex items-center gap-3 font-display font-bold text-xs tracking-widest uppercase transition-colors duration-200 group"
+                    style={{ color: 'rgba(17,17,16,0.6)' }}
+                    onMouseEnter={e => e.currentTarget.style.color = 'var(--bg-base)'}
+                    onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.6)'}
+                    data-cursor="hover"
                   >
-                    {s.label}
-                  </span>
-                  <span>{s.title}</span>
-                </a>
-              ))}
+                    <span
+                      className="w-8 h-8 flex items-center justify-center text-[10px] transition-all duration-300 group-hover:text-[var(--accent-primary)]"
+                      style={{ border: '1px solid rgba(17,17,16,0.3)' }}
+                      onMouseEnter={e => {
+                        e.currentTarget.style.backgroundColor = 'var(--bg-base)';
+                        e.currentTarget.style.color = 'var(--accent-primary)';
+                      }}
+                      onMouseLeave={e => {
+                        e.currentTarget.style.backgroundColor = 'transparent';
+                        e.currentTarget.style.color = '';
+                      }}
+                    >
+                      {s.label}
+                    </span>
+                    <span>{s.title}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Address / contact strip */}
-        <div
-          className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8"
-          style={{ borderBottom: '1px solid rgba(17,17,16,0.2)' }}
-        >
-          <div className="flex flex-wrap gap-6">
-            <a
-              href="https://wa.me/919820710033"
-              className="font-body text-sm transition-colors"
-              style={{ color: 'rgba(17,17,16,0.6)' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--bg-base)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.6)'}
-              data-cursor="hover"
-            >
-              📱 +91 98207 10033
-            </a>
-            <span className="font-body text-sm" style={{ color: 'rgba(17,17,16,0.6)' }}>
-              📍 India
-            </span>
+          {/* Address / contact strip */}
+          <div
+            className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8"
+            style={{ borderBottom: '1px solid rgba(17,17,16,0.2)' }}
+          >
+            <div className="flex flex-wrap gap-6">
+              <a
+                href="https://wa.me/919820710033"
+                className="font-body text-sm transition-colors"
+                style={{ color: 'rgba(17,17,16,0.6)' }}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--bg-base)'}
+                onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.6)'}
+                data-cursor="hover"
+              >
+                📱 +91 98207 10033
+              </a>
+              <span className="font-body text-sm" style={{ color: 'rgba(17,17,16,0.6)' }}>
+                📍 India
+              </span>
+            </div>
+            <p className="font-body text-xs" style={{ color: 'rgba(17,17,16,0.5)' }}>
+              © {year} Filter Coffee Co. All rights reserved. Don't be basic.
+            </p>
           </div>
-          <p className="font-body text-xs" style={{ color: 'rgba(17,17,16,0.5)' }}>
-            © {year} Filter Coffee Co. All rights reserved. Don't be basic.
-          </p>
-        </div>
 
-        {/* Developer credits */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-3 pt-2">
-          <p className="font-body text-[11px] tracking-wide text-center md:text-left" style={{ color: 'rgba(17,17,16,0.4)' }}>
-            Website designed &amp; developed by{' '}
-            <span className="font-semibold" style={{ color: 'rgba(17,17,16,0.6)' }}>Jinendra Banthia</span>
-            {' '}&amp;{' '}
-            <span className="font-semibold" style={{ color: 'rgba(17,17,16,0.6)' }}>Arnav Sharma</span>
-          </p>
-          <div className="flex items-center gap-4 text-[11px] font-body" style={{ color: 'rgba(17,17,16,0.4)' }}>
-            <a
-              href="tel:+919124483008"
-              className="transition-colors"
-              style={{ color: 'rgba(17,17,16,0.4)' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'rgba(17,17,16,0.7)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.4)'}
-              data-cursor="hover"
-            >
-              +91 91244 83008
-            </a>
-            <span>·</span>
-            <a
-              href="mailto:jinendra.banthia.iter@gmail.com"
-              className="transition-colors overflow-hidden text-ellipsis"
-              style={{ color: 'rgba(17,17,16,0.4)' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'rgba(17,17,16,0.7)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.4)'}
-              data-cursor="hover"
-            >
-              jinendra.banthia.iter@gmail.com
-            </a>
+          {/* Developer credits */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3 pt-2">
+            <p className="font-body text-[11px] tracking-wide text-center md:text-left" style={{ color: 'rgba(17,17,16,0.4)' }}>
+              Website designed &amp; developed by{' '}
+              <span className="font-semibold" style={{ color: 'rgba(17,17,16,0.6)' }}>Jinendra Banthia</span>
+              {' '}&amp;{' '}
+              <span className="font-semibold" style={{ color: 'rgba(17,17,16,0.6)' }}>Arnav Sharma</span>
+            </p>
+            <div className="flex items-center gap-4 text-[11px] font-body" style={{ color: 'rgba(17,17,16,0.4)' }}>
+              <a
+                href="tel:+919124483008"
+                className="transition-colors"
+                style={{ color: 'rgba(17,17,16,0.4)' }}
+                onMouseEnter={e => e.currentTarget.style.color = 'rgba(17,17,16,0.7)'}
+                onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.4)'}
+                data-cursor="hover"
+              >
+                +91 91244 83008
+              </a>
+              <span>·</span>
+              <a
+                href="mailto:jinendra.banthia.iter@gmail.com"
+                className="transition-colors overflow-hidden text-ellipsis"
+                style={{ color: 'rgba(17,17,16,0.4)' }}
+                onMouseEnter={e => e.currentTarget.style.color = 'rgba(17,17,16,0.7)'}
+                onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.4)'}
+                data-cursor="hover"
+              >
+                jinendra.banthia.iter@gmail.com
+              </a>
+            </div>
           </div>
         </div>
       </div>
