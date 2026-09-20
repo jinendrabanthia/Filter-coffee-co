@@ -97,7 +97,7 @@ export default function WorkPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
             className="font-body text-lg md:text-xl max-w-2xl leading-relaxed"
-            style={{ color: '#dce7e9' }}
+            style={{ color: '#dce7e9', paddingLeft: '3ch' }}
           >
             Real projects. Real results. Coming to this space very soon —
             follow us to stay updated on our latest campaigns and creative work.
