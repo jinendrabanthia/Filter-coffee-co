@@ -87,7 +87,7 @@ export default function ContactPage() {
           </span>
         </div>
 
-        <div className="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20 relative z-10">
+        <div className="max-w-[1600px] mx-auto pl-8 pr-4 md:pl-20 md:pr-10 lg:pl-32 lg:pr-12 relative z-10">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -168,7 +168,7 @@ export default function ContactPage() {
           </span>
         </div>
 
-        <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
+        <div className="max-w-[1600px] mx-auto pl-6 pr-6 md:pl-20 md:pr-10 lg:pl-32 lg:pr-12 relative z-10">
           <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
 
             {/* Left — Contact info */}
@@ -309,7 +309,7 @@ export default function ContactPage() {
 
       {/* Back home CTA */}
       <section className="py-16 md:py-20 text-center" style={{ backgroundColor: 'var(--bg-base)' }}>
-        <div className="max-w-[1600px] mx-auto px-6 md:px-12">
+        <div className="max-w-[1600px] mx-auto pl-6 pr-4 md:pl-20 md:pr-10 lg:pl-32 lg:pr-12">
           <a
             href="#"
             onClick={(e) => { e.preventDefault(); window.__navigateTo?.('home'); }}

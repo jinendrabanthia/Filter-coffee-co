@@ -71,7 +71,7 @@ function PlaceholderBlock({ item, index }) {
 export default function WorkSection() {
   return (
     <section id="work" className="relative py-24 md:py-40 overflow-hidden" style={{ backgroundColor: 'var(--bg-base)' }}>
-      <div className="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20">
+      <div className="max-w-[1600px] mx-auto pl-8 pr-4 md:pl-12 md:pr-20 lg:pl-20 lg:pr-32">
         {/* Section header */}
         <div className="mb-16 flex items-end justify-between flex-wrap gap-6">
           <div>

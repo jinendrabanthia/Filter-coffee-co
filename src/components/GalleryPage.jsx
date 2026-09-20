@@ -480,7 +480,7 @@ export default function GalleryPage() {
 
         <FloatingBeans />
 
-        <motion.div className="relative z-10 w-full px-8 md:px-16 pb-20" style={{ opacity: heroOpacity }}>
+        <motion.div className="relative z-10 w-full pl-8 pr-4 md:pl-20 md:pr-10 pb-20" style={{ opacity: heroOpacity }}>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -552,7 +552,7 @@ export default function GalleryPage() {
 
       {/* ── Filter Bar ───────────────────────────────────────────────────── */}
       <section
-        className="sticky top-[68px] z-30 border-b border-white/8 py-4 px-6 md:px-12"
+        className="sticky top-[68px] z-30 border-b border-white/8 py-4 pl-6 pr-4 md:pl-20 md:pr-8"
         style={{ backgroundColor: 'rgba(7,9,15,0.96)', backdropFilter: 'blur(20px)' }}
       >
         <div className="flex items-center gap-3 overflow-x-auto">
@@ -589,7 +589,7 @@ export default function GalleryPage() {
       </section>
 
       {/* ── Grid ─────────────────────────────────────────────────────────── */}
-      <section className="px-8 md:px-16 lg:px-20 py-14">
+      <section className="pl-4 pr-8 md:pl-10 md:pr-24 lg:pl-16 lg:pr-32 py-14">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -607,7 +607,7 @@ export default function GalleryPage() {
       </section>
 
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
-      <section className="relative px-8 md:px-16 py-28 border-t border-white/8 text-center overflow-hidden">
+      <section className="relative pl-6 pr-4 md:pl-24 md:pr-10 py-28 border-t border-white/8 text-center overflow-hidden">
         {/* Background glow */}
         <div
           className="absolute inset-0 pointer-events-none"

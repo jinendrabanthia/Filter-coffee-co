@@ -179,7 +179,7 @@ export default function ServicesSection() {
   return (
     <section ref={ref} id="services" className="relative py-24 md:py-40 overflow-hidden" style={{ backgroundColor: 'var(--bg-base)' }}>
       {/* Section label */}
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 mb-16">
+      <div className="max-w-[1600px] mx-auto pl-10 pr-4 md:pl-24 md:pr-8 lg:pl-40 lg:pr-12 mb-16">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -201,7 +201,7 @@ export default function ServicesSection() {
 
       {/* Asymmetric services grid */}
       <div
-        className="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20"
+        className="max-w-[1600px] mx-auto pl-4 pr-10 md:pl-8 md:pr-24 lg:pl-12 lg:pr-32"
         style={{
           display: 'grid',
           // min(280px, 100%) ensures single-column on 375px mobile, multi-col on wider screens

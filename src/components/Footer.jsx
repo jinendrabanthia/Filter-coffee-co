@@ -31,7 +31,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden" style={{ backgroundColor: 'var(--accent-primary)' }}>
       {/* Top decorative band */}
-      <div className="py-6 px-8 md:px-16 lg:px-20 overflow-hidden" style={{ backgroundColor: 'var(--bg-base)' }}>
+      <div className="py-6 pl-4 pr-4 md:pl-10 md:pr-10 overflow-hidden" style={{ backgroundColor: 'var(--bg-base)' }}>
         <div className="flex whitespace-nowrap">
           <div className="marquee-track" style={{ animationDuration: '20s' }}>
             {[...Array(4)].map((_, i) => (
@@ -48,7 +48,7 @@ export default function Footer() {
       </div>
 
       {/* Main footer content */}
-      <div className="max-w-[1600px] mx-auto px-12 md:px-16 lg:px-20 pt-16 pb-8">
+      <div className="max-w-[1600px] mx-auto pl-10 pr-6 md:pl-20 md:pr-10 lg:pl-32 lg:pr-16 pt-16 pb-8">
         {/* Top row — Logo + tagline */}
         <div
           className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 pb-16"

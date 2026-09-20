@@ -119,7 +119,7 @@ function RoleRow({ role, onApply }) {
             transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
             className="bg-[#dce7e9] overflow-hidden"
           >
-            <div className="px-6 md:px-8 py-8">
+            <div className="pl-6 pr-4 md:pl-12 md:pr-6 py-8">
               <p className="font-body text-[#1e293b] text-lg leading-relaxed mb-6 max-w-4xl font-medium">
                 {role.description}
               </p>
@@ -342,7 +342,7 @@ export default function CareersPage() {
       {/* 1. Split Hero Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[80vh]">
         {/* Left: Dark Teal */}
-        <div className="bg-[#0b1f24] flex flex-col justify-center px-8 md:px-16 pb-20 lg:pb-0" style={{ paddingTop: 'max(15rem, 30vh)' }}>
+        <div className="bg-[#0b1f24] flex flex-col justify-center pl-8 pr-4 md:pl-24 md:pr-12 pb-20 lg:pb-0" style={{ paddingTop: 'max(15rem, 30vh)' }}>
           <motion.h1 
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -386,7 +386,7 @@ export default function CareersPage() {
       </div>
 
       {/* 3. Perks Bento Grid */}
-      <div className="w-full mx-auto px-6 md:px-8 lg:px-12 pt-20 pb-16">
+      <div className="w-full mx-auto pl-6 pr-4 md:pl-12 md:pr-6 lg:pl-20 lg:pr-10 pt-20 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 items-stretch">
           {/* Column 1 */}
           <div className="flex flex-col gap-3 md:gap-4">
@@ -434,7 +434,7 @@ export default function CareersPage() {
       </div>
 
       {/* 4. Openings Section */}
-      <div className="w-full mx-auto px-6 md:px-12 lg:px-16 pb-24">
+      <div className="w-full mx-auto pl-6 pr-4 md:pl-16 md:pr-8 lg:pl-32 lg:pr-12 pb-24">
         <div className="mb-6 flex justify-center md:justify-start overflow-x-hidden">
           <SplitFlapText
             words={["CURRENT OPENINGS", "JOIN OUR TEAM", "WE ARE HIRING"]}
