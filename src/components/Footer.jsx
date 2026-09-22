@@ -245,34 +245,45 @@ export default function Footer() {
           </div>
 
           {/* Developer credits */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3 pt-2">
-            <p className="font-body text-[11px] tracking-wide text-center md:text-left" style={{ color: 'rgba(17,17,16,0.4)' }}>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-4">
+            <p className="font-body text-[13px] md:text-[14px] tracking-wide text-center md:text-left" style={{ color: 'rgba(17,17,16,0.5)' }}>
               Website designed &amp; developed by{' '}
-              <span className="font-semibold" style={{ color: 'rgba(17,17,16,0.6)' }}>Jinendra Banthia</span>
+              <span className="font-bold" style={{ color: '#1e293b' }}>Jinendra Banthia</span>
               {' '}&amp;{' '}
-              <span className="font-semibold" style={{ color: 'rgba(17,17,16,0.6)' }}>Arnav Sharma</span>
+              <span className="font-bold" style={{ color: '#1e293b' }}>Arnab Sharma</span>
             </p>
-            <div className="flex items-center gap-4 text-[11px] font-body" style={{ color: 'rgba(17,17,16,0.4)' }}>
+            <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5 text-[13px] md:text-[14px] font-body">
               <a
                 href="tel:+919124483008"
-                className="transition-colors"
-                style={{ color: 'rgba(17,17,16,0.4)' }}
-                onMouseEnter={e => e.currentTarget.style.color = 'rgba(17,17,16,0.7)'}
-                onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.4)'}
+                className="font-semibold transition-colors duration-200"
+                style={{ color: '#1e293b' }}
+                onMouseEnter={e => e.currentTarget.style.color = '#fff'}
+                onMouseLeave={e => e.currentTarget.style.color = '#1e293b'}
                 data-cursor="hover"
               >
                 +91 91244 83008
               </a>
-              <span>·</span>
+              <span style={{ color: 'rgba(17,17,16,0.35)' }}>·</span>
               <a
                 href="mailto:jinendra.banthia.iter@gmail.com"
-                className="transition-colors overflow-hidden text-ellipsis"
-                style={{ color: 'rgba(17,17,16,0.4)' }}
-                onMouseEnter={e => e.currentTarget.style.color = 'rgba(17,17,16,0.7)'}
-                onMouseLeave={e => e.currentTarget.style.color = 'rgba(17,17,16,0.4)'}
+                className="font-semibold transition-colors duration-200"
+                style={{ color: '#1e293b' }}
+                onMouseEnter={e => e.currentTarget.style.color = '#fff'}
+                onMouseLeave={e => e.currentTarget.style.color = '#1e293b'}
                 data-cursor="hover"
               >
                 jinendra.banthia.iter@gmail.com
+              </a>
+              <span style={{ color: 'rgba(17,17,16,0.35)' }}>·</span>
+              <a
+                href="mailto:arnabsharma44@gmail.com"
+                className="font-semibold transition-colors duration-200"
+                style={{ color: '#1e293b' }}
+                onMouseEnter={e => e.currentTarget.style.color = '#fff'}
+                onMouseLeave={e => e.currentTarget.style.color = '#1e293b'}
+                data-cursor="hover"
+              >
+                arnabsharma44@gmail.com
               </a>
             </div>
           </div>

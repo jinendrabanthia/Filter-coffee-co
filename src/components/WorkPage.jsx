@@ -175,14 +175,14 @@ export default function WorkPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-20 md:py-28 text-center" style={{ backgroundColor: 'var(--bg-base)' }}>
+      <section className="relative z-10 py-20 md:py-28 text-center" style={{ backgroundColor: 'var(--bg-base)' }}>
         <div className="max-w-[1600px] mx-auto px-6 md:px-12">
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="font-display font-black uppercase leading-none mb-6"
-            style={{ fontSize: 'clamp(1.8rem, 4vw, 4rem)', letterSpacing: '-0.03em', color: 'var(--text-primary)' }}
+            style={{ fontSize: 'clamp(1.8rem, 4vw, 4rem)', letterSpacing: '-0.03em', color: 'var(--text-primary)', textAlign: 'center' }}
           >
             Like What You{' '}
             <span style={{ color: 'var(--accent-primary)' }}>See</span>?
@@ -192,8 +192,8 @@ export default function WorkPage() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             viewport={{ once: true }}
-            className="font-body text-base md:text-lg mb-10 max-w-lg mx-auto"
-            style={{ color: 'var(--text-muted)' }}
+            className="font-body text-base md:text-lg mb-10 text-center"
+            style={{ color: 'var(--text-muted)', maxWidth: '32rem', marginLeft: 'auto', marginRight: 'auto', textAlign: 'center' }}
           >
             Let's make your brand the next case study. We're ready when you are.
           </motion.p>
